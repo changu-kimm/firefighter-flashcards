@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>법규2 (소방시설법 p.390~420) 복습 플래시카드</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --accent: #0f172a;
+    --good: #16a34a;
+    --good-soft: #f0fdf4;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --bad: #dc2626;
+    --bad-soft: #fef2f2;
+    --easy: #0284c7;
+    --easy-soft: #f0f9ff;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 40px;
+  }
+  .container { max-width: 780px; margin: 0 auto; padding: 16px 14px; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 18px 20px;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.22);
+    margin-bottom: 14px;
+  }
+  header h1 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+  header p { margin: 0; font-size: 0.84rem; opacity: 0.9; }
+  .header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .btn-reset {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-reset:hover { background: rgba(255,255,255,0.26); }
+
+  /* 4 Counters */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+  .stat-val { font-size: 1.08rem; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
+  .stat-val.good { color: var(--good); }
+  .stat-val.bad { color: var(--bad); }
+  .stat-val.blue { color: var(--primary); }
+
+  /* 3 Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #e2e8f0;
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    gap: 4px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 9px 6px;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+  }
+
+  /* Filter Panel */
+  .filters {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .filter-group { margin-bottom: 8px; }
+  .filter-group:last-child { margin-bottom: 0; }
+  .filter-title { font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; display: block; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chip {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: #334155;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .chip.toggle-review.active {
+    background: var(--bad);
+    border-color: var(--bad);
+    color: #fff;
+  }
+  .chip.shuffle-btn {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .chip.shuffle-btn:active { transform: scale(0.96); }
+
+  /* Card Area */
+  .progress-wrap {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #16a34a);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .card-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    min-height: 270px;
+    padding: 20px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .card-box:hover { border-color: #cbd5e1; }
+  .card-box.flipped { background: #fcfdff; border-color: #93c5fd; }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .badge.type-ox { background: #f3e8ff; color: #7e22ce; }
+  .badge.status-done { background: var(--good-soft); color: var(--good); }
+  .badge.status-review { background: var(--bad-soft); color: var(--bad); }
+  .badge.tag { background: #f1f5f9; color: #475569; }
+  .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    padding: 6px 0 12px;
+  }
+  .q-text {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.65;
+    word-break: keep-all;
+  }
+  .blank {
+    display: inline-block;
+    min-width: 68px;
+    padding: 0 8px;
+    margin: 0 2px;
+    border-bottom: 2.5px solid var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 4px 4px 0 0;
+    font-weight: 800;
+    text-align: center;
+  }
+  .answer-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--good-soft);
+    border: 1px solid #bbf7d0;
+  }
+  .answer-label { font-size: 0.72rem; font-weight: 800; color: var(--good); margin-bottom: 4px; text-transform: uppercase; }
+  .answer-text { font-size: 1.02rem; font-weight: 800; color: #14532d; word-break: keep-all; }
+  .explain-text {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #334155;
+    background: #f8fafc;
+    border-left: 3px solid var(--primary);
+    padding: 8px 10px;
+    border-radius: 0 8px 8px 0;
+    word-break: keep-all;
+  }
+  .tap-hint {
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* Rating Buttons */
+  .rate-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .rate-btn {
+    border: 1px solid transparent;
+    border-radius: 11px;
+    padding: 10px 4px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+  }
+  .rate-btn:active { transform: scale(0.96); }
+  .rate-btn small { display: block; font-size: 0.68rem; font-weight: 600; opacity: 0.85; margin-top: 2px; }
+  .rate-again { background: var(--bad-soft); color: var(--bad); border-color: #fecaca; }
+  .rate-hard { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
+  .rate-good { background: var(--good-soft); color: var(--good); border-color: #bbf7d0; }
+  .rate-easy { background: var(--easy-soft); color: var(--easy); border-color: #bae6fd; }
+
+  /* Nav Buttons */
+  .nav-row {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .nav-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 11px;
+    padding: 11px 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .nav-btn.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* O/X Quiz */
+  .ox-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+  }
+  .ox-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .ox-btn {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 10px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.15s ease;
+  }
+  .ox-btn.o-btn { color: var(--primary); border-color: #bfdbfe; background: #eff6ff; }
+  .ox-btn.x-btn { color: var(--bad); border-color: #fecaca; background: #fef2f2; }
+  .ox-btn.selected-correct { background: var(--good); color: #fff; border-color: var(--good); }
+  .ox-btn.selected-wrong { background: var(--bad); color: #fff; border-color: var(--bad); }
+  .ox-btn:disabled { cursor: default; opacity: 0.92; }
+  .ox-feedback {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    word-break: keep-all;
+  }
+  .ox-feedback.correct { background: var(--good-soft); border: 1px solid #bbf7d0; color: #14532d; }
+  .ox-feedback.wrong { background: var(--bad-soft); border: 1px solid #fecaca; color: #7f1d1d; }
+
+  /* Summary Table */
+  .search-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 0.88rem;
+    margin-bottom: 10px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    box-shadow: var(--shadow);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 520px; }
+  th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: #f8fafc; font-weight: 800; color: #334155; position: sticky; top: 0; }
+  tr:last-child td { border-bottom: none; }
+  .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: #eef2ff; color: #3730a3; white-space: nowrap; }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 16px;
+    background: var(--surface);
+    border: 1px dashed #cbd5e1;
+    border-radius: 16px;
+    color: var(--muted);
+  }
+  .hidden { display: none !important; }
+  @media (max-width: 480px) {
+    .stats { gap: 6px; }
+    .stat-label { font-size: 0.67rem; }
+    .stat-val { font-size: 0.96rem; }
+    .q-text { font-size: 1rem; }
+    .card-box { padding: 16px; min-height: 245px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-row">
+      <div>
+        <h1>법규2 (소방시설법 p.390~420) 복습 플래시카드</h1>
+        <p>제5장~제7장 · 별표 8·10 (스캔 포함: p.390~412, 418~420 / p.413~417 미포함)</p>
+      </div>
+      <button class="btn-reset" id="resetBtn">초기화</button>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat-card">
+      <div class="stat-label">현재 카드</div>
+      <div class="stat-val blue" id="statCurrent">0 / 0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">암기 완료</div>
+      <div class="stat-val good" id="statMastered">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">복습 필요</div>
+      <div class="stat-val bad" id="statReview">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">O/X 정답률</div>
+      <div class="stat-val" id="statOxRate">-</div>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="flashcard">플래시카드</button>
+    <button class="tab-btn" data-tab="ox">O/X 퀴즈</button>
+    <button class="tab-btn" data-tab="summary">전체 요약표</button>
+  </nav>
+
+  <section class="filters" id="filterPanel">
+    <div class="filter-group">
+      <span class="filter-title">파트 필터</span>
+      <div class="chip-row" id="partChips"></div>
+    </div>
+    <div class="filter-group" id="typeFilterGroup">
+      <span class="filter-title">유형 및 보기</span>
+      <div class="chip-row">
+        <button class="chip active" data-type="all">전체 유형</button>
+        <button class="chip" data-type="cloze">빈칸(Cloze)</button>
+        <button class="chip" data-type="ox">O/X</button>
+        <button class="chip toggle-review" id="reviewOnlyBtn">복습 필요만</button>
+        <button class="chip shuffle-btn" id="shuffleBtn">순서 섞기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1: Flashcards -->
+  <main id="tabFlashcard">
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div id="cardContainer"></div>
+    <div class="rate-row" id="rateRow">
+      <button class="rate-btn rate-again" data-rate="again">다시<small>복습 필요</small></button>
+      <button class="rate-btn rate-hard" data-rate="hard">어려움<small>복습 필요</small></button>
+      <button class="rate-btn rate-good" data-rate="good">좋음<small>암기 완료</small></button>
+      <button class="rate-btn rate-easy" data-rate="easy">쉬움<small>암기 완료</small></button>
+    </div>
+    <div class="nav-row" id="navRow">
+      <button class="nav-btn" id="prevBtn">이전</button>
+      <button class="nav-btn primary" id="flipBtn">뒤집기</button>
+      <button class="nav-btn" id="nextBtn">다음</button>
+    </div>
+  </main>
+
+  <!-- TAB 2: O/X Quiz -->
+  <main id="tabOx" class="hidden">
+    <div id="oxContainer"></div>
+    <div class="nav-row" id="oxNavRow" style="grid-template-columns: 1fr 1fr;">
+      <button class="nav-btn" id="oxPrevBtn">이전 문제</button>
+      <button class="nav-btn primary" id="oxNextBtn">다음 문제</button>
+    </div>
+  </main>
+
+  <!-- TAB 3: Summary Table -->
+  <main id="tabSummary" class="hidden">
+    <input type="text" class="search-input" id="summarySearch" placeholder="키워드 검색 (예: 30일, 소방청장, 과태료, 방염...)">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">파트</th>
+            <th style="width:24%;">주제</th>
+            <th style="width:58%;">핵심 정리</th>
+          </tr>
+        </thead>
+        <tbody id="summaryBody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = "firelaw_p390_420_v1";
+  const CARDS = [
+  {
+    "id": "c01",
+    "part": "소방용품 품질관리",
+    "type": "cloze",
+    "tag": "형식승인 · p.390",
+    "q": "대통령령으로 정하는 소방용품을 제조하거나 수입하려는 자는 {{소방청장}}의 형식승인을 받아야 한다. 다만, 연구개발 목적으로 제조·수입하는 소방용품은 예외다.",
+    "a": "소방청장",
+    "exp": "법 제37조. 형식승인권자는 소방청장이며, 연구개발 목적 제조·수입품은 형식승인 대상에서 제외된다."
+  },
+  {
+    "id": "c02",
+    "part": "소방용품 품질관리",
+    "type": "cloze",
+    "tag": "형식승인 · p.390",
+    "q": "형식승인을 받으려는 자는 {{행정안전부령}}으로 정하는 기준에 따라 시험시설을 갖추고 소방청장의 심사를 받아야 한다.",
+    "a": "행정안전부령",
+    "exp": "판매 목적이 아니고 자신의 건축물에 직접 설치·사용하기 위해 수입하는 경우 등에는 시험시설을 갖추지 않을 수 있다."
+  },
+  {
+    "id": "c03",
+    "part": "소방용품 품질관리",
+    "type": "cloze",
+    "tag": "형식승인 대상 · p.390",
+    "q": "형식승인 대상 자동소화장치 중 {{상업용 주방자동소화장치}}는 제외된다. (단, 그 소화약제는 형식승인 대상)",
+    "a": "상업용 주방자동소화장치",
+    "exp": "영 제46조 [별표 3]. 기출 단골 함정! 상업용 주방자동소화장치는 형식승인 제외(성능인증 대상), 주거용 주방·캐비닛형·분말 자동소화장치는 형식승인 대상이다."
+  },
+  {
+    "id": "c04",
+    "part": "소방용품 품질관리",
+    "type": "cloze",
+    "tag": "제품검사 · p.391",
+    "q": "형식승인을 받은 자는 그 소방용품에 대하여 소방청장이 실시하는 {{제품검사}}를 받아야 한다.",
+    "a": "제품검사",
+    "exp": "절차: 제조·수입 → 형식승인(소방청장) → 제품검사(소방청장) → 합격표시 → 판매."
+  },
+  {
+    "id": "c05",
+    "part": "소방용품 품질관리",
+    "type": "cloze",
+    "tag": "판매절차 · p.391",
+    "q": "형식승인의 방법·절차, 제품검사의 구분·방법·순서·합격표시는 {{행정안전부령}}으로 정하고, 형상등의 기술기준은 {{소방청장}}이 정하여 고시한다.",
+    "a": "행정안전부령 / 소방청장",
+    "exp": "절차·방법·합격표시 = 행정안전부령, 기술기준 = 소방청장 고시."
+  },
+  {
+    "id": "c06",
+    "part": "소방용품 품질관리",
+    "type": "cloze",
+    "tag": "수거·폐기·교체 · p.391",
+    "q": "위반한 소방용품에 대하여 수거·폐기 또는 교체 등의 조치를 명할 수 있는 권한자는 {{소방청장, 소방본부장, 소방서장}}이다.",
+    "a": "소방청장, 소방본부장, 소방서장",
+    "exp": "대상자: 제조자·수입자·판매자 또는 시공자."
+  },
+  {
+    "id": "c07",
+    "part": "소방용품 품질관리",
+    "type": "cloze",
+    "tag": "형식승인 취소 · p.392",
+    "q": "형식승인이 취소된 자는 그 취소된 날부터 {{2년}} 이내에는 동일한 품목에 대하여 형식승인을 받을 수 없다.",
+    "a": "2년",
+    "exp": "법 제39조. 형식승인 취소 후 동일 품목 재승인 금지 기간 = 2년 (성능인증 취소도 동일하게 2년)."
+  },
+  {
+    "id": "c08",
+    "part": "소방용품 품질관리",
+    "type": "cloze",
+    "tag": "제품검사 중지 · p.392",
+    "q": "소방청장은 형식승인·제품검사 위반 시 형식승인을 취소하거나 {{6개월 이내}}의 기간을 정하여 제품검사의 중지를 명할 수 있다.",
+    "a": "6개월 이내",
+    "exp": "거짓·부정한 방법으로 형식승인·제품검사·변경승인을 받거나 변경승인 없이 변경한 경우(①·②·③)에는 필수 취소!"
+  },
+  {
+    "id": "c09",
+    "part": "소방용품 품질관리",
+    "type": "cloze",
+    "tag": "성능인증 · p.393",
+    "q": "소방청장은 제조자 또는 수입자 등의 요청이 있는 경우 소방용품에 대하여 {{성능인증}}을 할 수 있다.",
+    "a": "성능인증",
+    "exp": "법 제40조. 형식승인은 의무(받아야 한다), 성능인증은 요청 시 임의(할 수 있다)."
+  },
+  {
+    "id": "c10",
+    "part": "소방용품 품질관리",
+    "type": "cloze",
+    "tag": "성능인증 결합 · p.393",
+    "q": "하나의 소방용품에 성능인증 사항이 두 가지 이상 결합된 경우에는 해당 성능인증 시험을 {{모두}} 실시하고 하나의 성능인증을 할 수 있다.",
+    "a": "모두",
+    "exp": "기출 포인트(21번 ③)! '일부 실시'가 아니라 '모두 실시'하고 하나의 성능인증을 할 수 있다."
+  },
+  {
+    "id": "c11",
+    "part": "소방용품 품질관리",
+    "type": "cloze",
+    "tag": "우수품질인증 · p.395",
+    "q": "소방청장은 {{형식승인}}의 대상이 되는 소방용품 중 품질이 우수하다고 인정하는 소방용품에 대하여 우수품질인증을 할 수 있다.",
+    "a": "형식승인",
+    "exp": "법 제43조. 함정 주의! '성능인증 대상'이 아니라 '형식승인 대상' 소방용품 중 품질이 우수한 것."
+  },
+  {
+    "id": "c12",
+    "part": "소방용품 품질관리",
+    "type": "cloze",
+    "tag": "우수품질인증 · p.395",
+    "q": "우수품질인증의 유효기간은 {{5년}}의 범위에서 행정안전부령으로 정한다.",
+    "a": "5년",
+    "exp": "법 제43조제4항. 거짓·부정한 방법으로 받은 경우 필수 취소, 타인의 산업재산권 침해 시 임의 취소."
+  },
+  {
+    "id": "c13",
+    "part": "소방용품 품질관리",
+    "type": "cloze",
+    "tag": "수집검사 · p.396",
+    "q": "소방청장은 소방용품의 품질관리를 위하여 필요하면 {{유통 중}}인 소방용품을 수집하여 검사할 수 있다.",
+    "a": "유통 중",
+    "exp": "법 제45조. 기출 함정! '개발 또는 제작 중인' 소방용품이 아니라 '유통 중인' 소방용품."
+  },
+  {
+    "id": "c14",
+    "part": "소방용품 품질관리",
+    "type": "cloze",
+    "tag": "수집검사 공표 · p.396",
+    "q": "수집검사 결과 중대한 결함으로 회수·교환·폐기·판매중지를 명하거나 형식승인·성능인증을 취소한 때에는 그 사실을 {{소방청 홈페이지 등}}에 공표하여야 한다.",
+    "a": "소방청 홈페이지 등",
+    "exp": "법 제45조제4항. 판매중지 명령을 받은 제조자·수입자가 이미 판매된 경우 구매자에게 알리고 필요한 조치를 해야 하며, 위반 시 3년 이하 징역 또는 3천만원 이하 벌금."
+  },
+  {
+    "id": "c15",
+    "part": "보칙·청문·위임위탁",
+    "type": "cloze",
+    "tag": "전문기관 지정 · p.397",
+    "q": "제품검사 전문기관의 지정권자는 {{소방청장}}이며, 지정이 취소된 경우 취소된 날부터 {{2년}}이 경과해야 다시 지정받을 수 있다.",
+    "a": "소방청장 / 2년",
+    "exp": "법 제46조. 거짓·부정한 방법으로 전문기관 지정을 받은 자는 3년 이하 징역 또는 3천만원 이하 벌금."
+  },
+  {
+    "id": "c16",
+    "part": "보칙·청문·위임위탁",
+    "type": "cloze",
+    "tag": "전문기관 취소 · p.398",
+    "q": "정당한 사유 없이 {{1년 이상}} 계속하여 제품검사 또는 실무교육 등 지정받은 업무를 수행하지 아니한 경우 지정취소 또는 {{6개월 이내}} 업무정지를 명할 수 있다.",
+    "a": "1년 이상 / 6개월 이내",
+    "exp": "법 제47조. ① 거짓·부정한 방법으로 지정받은 경우는 반드시 지정을 취소해야 한다."
+  },
+  {
+    "id": "c17",
+    "part": "보칙·청문·위임위탁",
+    "type": "cloze",
+    "tag": "전산시스템 · p.399",
+    "q": "소방시설법상 설계도면 및 자체점검 결과 정보가 포함된 전산시스템을 구축·운영하여야 하는 자는 {{소방청장, 소방본부장, 소방서장}}이다.",
+    "a": "소방청장, 소방본부장, 소방서장",
+    "exp": "법 제48조. 비교: 일반(소방청장), 소방시설법 전산시스템(청장·본부장·서장), 소방기본법 정보통신망(청장·시·도지사)."
+  },
+  {
+    "id": "c18",
+    "part": "보칙·청문·위임위탁",
+    "type": "cloze",
+    "tag": "청문 · p.399",
+    "q": "관리사 자격의 취소·정지 처분 청문 실시권자는 {{소방청장}}이고, 관리업의 등록취소·영업정지 처분 청문 실시권자는 {{시·도지사}}이다.",
+    "a": "소방청장 / 시·도지사",
+    "exp": "법 제49조. 형식승인 취소·검사중지, 성능인증 취소, 우수품질인증 취소, 전문기관 지정취소·업무정지는 모두 소방청장."
+  },
+  {
+    "id": "c19",
+    "part": "보칙·청문·위임위탁",
+    "type": "cloze",
+    "tag": "청문 제외 · p.399",
+    "q": "청문 대상에는 성능인증의 {{취소}}와 우수품질인증의 {{취소}}가 포함되며, 소방시설설계업 등록취소·영업정지는 포함되지 않는다.",
+    "a": "취소 / 취소",
+    "exp": "기출 25번! 성능인증·우수품질인증의 정지나 변경승인(인증), 소방시설공사업법상 설계업 처분은 이 법 청문 대상이 아니다."
+  },
+  {
+    "id": "c20",
+    "part": "보칙·청문·위임위탁",
+    "type": "cloze",
+    "tag": "권한의 위임 · p.400",
+    "q": "소방청장은 화재안전기준 중 {{기술기준}}에 대한 화재안전기준의 관리·운영 권한을 {{국립소방연구원장}}에게 위임한다.",
+    "a": "기술기준 / 국립소방연구원장",
+    "exp": "영 제48조(기출 27번!). 한국소방산업기술원장이나 한국소방안전원장이 아님에 주의!"
+  },
+  {
+    "id": "c21",
+    "part": "보칙·청문·위임위탁",
+    "type": "cloze",
+    "tag": "업무의 위탁 · p.400",
+    "q": "소방청장이 한국소방산업기술원에 위탁하는 업무 중 방염성능검사 업무에서 {{설치하는 현장에서 방염처리를 하는 합판·목재}}의 방염성능검사는 제외된다.",
+    "a": "설치하는 현장에서 방염처리를 하는 합판·목재",
+    "exp": "현장 방염처리 합판·목재는 시·도지사(소방본부장·서장) 관할이다."
+  },
+  {
+    "id": "c22",
+    "part": "보칙·청문·위임위탁",
+    "type": "cloze",
+    "tag": "업무의 위탁 · p.401",
+    "q": "표준자체점검비 산정·공표, 소방시설관리사증 발급·재발급, 점검능력 평가·공시, 데이터베이스 구축·운영 업무는 {{소방기술과 관련된 법인 또는 단체}}에 위탁한다.",
+    "a": "소방기술과 관련된 법인 또는 단체",
+    "exp": "참고: 건축 환경 및 화재위험특성 변화 추세 연구는 화재안전 관련 전문연구기관에 위탁할 수 있다."
+  },
+  {
+    "id": "c23",
+    "part": "보칙·청문·위임위탁",
+    "type": "cloze",
+    "tag": "비밀누설 벌칙 · p.401~402",
+    "q": "위탁업무 수행 중 알게 된 비밀을 누설한 자는 {{300만원 이하 벌금}}, 감독 출입·검사 업무 중 알게 된 비밀을 누설한 자는 {{1년 이하 징역 또는 1천만원 이하 벌금}}이다.",
+    "a": "300만원 이하 벌금 / 1년 이하 징역 또는 1천만원 이하 벌금",
+    "exp": "법 제50조 vs 제52조. 일반 위탁·평가단 비밀누설=300만 벌금, 소방시설법 감독/화재예방법 조사=1년/1천만."
+  },
+  {
+    "id": "c24",
+    "part": "보칙·청문·위임위탁",
+    "type": "cloze",
+    "tag": "공무원 의제 · p.401",
+    "q": "형법 제129조~제132조(수뢰죄 등) 적용 시 공무원으로 의제되는 사람은 평가단 구성원, 중앙·지방위원회 위원, {{위탁업무를 수행하는 기관·단체의 담당 임직원}}이다.",
+    "a": "위탁업무를 수행하는 기관·단체의 담당 임직원",
+    "exp": "법 제51조. 공무원 의제 대상 3가지 모두 공무원이 아닌 사람이 해당."
+  },
+  {
+    "id": "c25",
+    "part": "보칙·청문·위임위탁",
+    "type": "cloze",
+    "tag": "감독권자 · p.402",
+    "q": "소방시설법상 감독(보고·자료제출 명령, 출입·검사·질문)의 권한자는 {{소방청장, 시·도지사, 소방본부장, 소방서장}}이다.",
+    "a": "소방청장, 시·도지사, 소방본부장, 소방서장",
+    "exp": "법 제52조. 관계 공무원은 권한을 표시하는 증표를 지니고 관계인에게 내보여야 한다."
+  },
+  {
+    "id": "c26",
+    "part": "보칙·청문·위임위탁",
+    "type": "cloze",
+    "tag": "수수료 반환 · p.403",
+    "q": "관리사시험 응시 수수료는 시험시행일 {{20일}} 전까지 취소 시 전부 반환, {{10일}} 전까지 취소 시 {{100분의 50}}(50%) 반환한다.",
+    "a": "20일 / 10일 / 100분의 50",
+    "exp": "규칙 제41조. 원서접수기간 철회·과오납·시험기관 책임·직계가족 사망 등은 전부 반환."
+  },
+  {
+    "id": "c27",
+    "part": "기간연장·신고포상금",
+    "type": "cloze",
+    "tag": "조치명령등 연기 · p.404",
+    "q": "소방시설법에서 기간연장을 신청할 수 있는 '조치명령등'은 {{조치명령 또는 이행명령}}을 말한다.",
+    "a": "조치명령 또는 이행명령",
+    "exp": "법 제54조. 비교: 화재예방법의 '조치명령등'에는 선임명령이 추가(3가지)."
+  },
+  {
+    "id": "c28",
+    "part": "기간연장·신고포상금",
+    "type": "cloze",
+    "tag": "연기 사유 · p.404",
+    "q": "조치명령등 기간연장 사유(영 제49조): 재난, 경매 등으로 소유권 변동, 관계인의 질병·사고·장기출장, {{관계인이 여러 명으로 의견 조정이 어려운 경우}}, 사업의 부도·도산 등 중대한 위기.",
+    "a": "관계인이 여러 명으로 의견 조정이 어려운 경우",
+    "exp": "암기법: '재질 + 여러 경매중' (재난·질병·여러 명·경매·중대한 위기)."
+  },
+  {
+    "id": "c29",
+    "part": "기간연장·신고포상금",
+    "type": "cloze",
+    "tag": "연기 기한 · p.405",
+    "q": "조치명령등 연기를 신청하려는 관계인은 이행기간 만료일 {{5일 전}}까지 신청해야 하며, 소방관서장은 신청받은 날부터 {{3일 이내}}에 승인 여부를 통지해야 한다.",
+    "a": "5일 전 / 3일 이내",
+    "exp": "규칙 제42조. 비교: 자체점검·이행계획 연기신청은 3일 이내(통보 3일 이내), 화재안전조사 연기신청은 3일 전(통보 3일 이내)."
+  },
+  {
+    "id": "c30",
+    "part": "기간연장·신고포상금",
+    "type": "cloze",
+    "tag": "위반행위 신고 · p.406",
+    "q": "누구든지 소방시설 미설치·폐쇄·차단 등 위반행위를 {{소방본부장 또는 소방서장}}에게 신고할 수 있으며, 처리한 날부터 {{10일 이내}}에 결과를 신고자에게 통지해야 한다.",
+    "a": "소방본부장 또는 소방서장 / 10일 이내",
+    "exp": "법 제55조, 규칙 제43조. 통지 방법: 우편·팩스·정보통신망·전자우편·문자메시지."
+  },
+  {
+    "id": "c31",
+    "part": "기간연장·신고포상금",
+    "type": "cloze",
+    "tag": "신고포상금 · p.406",
+    "q": "위반행위 신고포상금의 지급권자는 {{소방본부장 또는 소방서장}}이며, 지급대상·지급기준·지급절차 등은 {{시·도의 조례}}로 정한다.",
+    "a": "소방본부장 또는 소방서장 / 시·도의 조례",
+    "exp": "법 제55조제2항. 예산의 범위에서 지급할 수 있다."
+  },
+  {
+    "id": "c32",
+    "part": "벌칙·양벌·과태료",
+    "type": "cloze",
+    "tag": "폐쇄·차단 벌칙 · p.407",
+    "q": "소방시설 폐쇄·차단 등의 행위를 한 자: 위험발생 시 {{5년 이하 징역 / 5천만원 이하 벌금}}, 사람 상해 시 {{7년 이하 / 7천만원 이하}}, 사람 사망 시 {{10년 이하 / 1억원 이하}}.",
+    "a": "5년/5천 · 7년/7천 · 10년/1억",
+    "exp": "법 제56조. 가장 무거운 형벌 구간! 5-7-10 법칙."
+  },
+  {
+    "id": "c33",
+    "part": "벌칙·양벌·과태료",
+    "type": "cloze",
+    "tag": "3년/3천 벌칙 · p.407",
+    "q": "정당한 사유 없이 조치명령(소방시설·임시소방·피난/방화·방염·이행계획·수거/폐기/교체·회수/교환/판매중지)을 위반한 자는 {{3년 이하의 징역 또는 3천만원 이하의 벌금}}이다.",
+    "a": "3년 이하의 징역 또는 3천만원 이하의 벌금",
+    "exp": "법 제57조. 암기법: '사기꾼·조치명령 등'은 3년/3천만원."
+  },
+  {
+    "id": "c34",
+    "part": "벌칙·양벌·과태료",
+    "type": "cloze",
+    "tag": "3년/3천 벌칙 · p.407",
+    "q": "등록하지 않고 관리업 영업을 한 자, 형식승인 없이 제조·수입한 자, 거짓·부정한 방법으로 전문기관 지정을 받은 자는 {{3년 이하 징역 또는 3천만원 이하 벌금}}이다.",
+    "a": "3년 이하 징역 또는 3천만원 이하 벌금",
+    "exp": "법 제57조. 구매자에게 회수·교환·폐기·판매중지 명령 사실을 알리지 않거나 필요조치를 하지 않은 자도 3년/3천."
+  },
+  {
+    "id": "c35",
+    "part": "벌칙·양벌·과태료",
+    "type": "cloze",
+    "tag": "1년/1천 벌칙 · p.408",
+    "q": "소방시설관리사증 또는 관리업 등록증·등록수첩을 빌려주거나 빌리거나 알선한 자, 정지기간 중 업무를 한 자는 {{1년 이하 징역 또는 1천만원 이하 벌금}}이다.",
+    "a": "1년 이하 징역 또는 1천만원 이하 벌금",
+    "exp": "법 제58조. 관리사가 동시에 둘 이상의 업체에 취업한 경우도 1년/1천만원."
+  },
+  {
+    "id": "c36",
+    "part": "벌칙·양벌·과태료",
+    "type": "cloze",
+    "tag": "1년/1천 벌칙 · p.408",
+    "q": "형식승인의 변경승인 또는 성능인증의 변경인증을 받지 않거나, 합격표시·인증표시를 위조·변조해 사용한 자는 {{1년 이하 징역 또는 1천만원 이하 벌금}}이다.",
+    "a": "1년 이하 징역 또는 1천만원 이하 벌금",
+    "exp": "법 제58조. 스스로 점검하지 않거나 정기적으로 점검하게 하지 않은 자도 1년/1천만원."
+  },
+  {
+    "id": "c37",
+    "part": "벌칙·양벌·과태료",
+    "type": "cloze",
+    "tag": "300만원 벌금 · p.408",
+    "q": "방염성능검사에 합격하지 않은 물품에 합격표시를 하거나 위조·변조해 사용한 자, 거짓 시료를 제출한 자는 {{300만원 이하의 벌금}}이다.",
+    "a": "300만원 이하의 벌금",
+    "exp": "법 제59조. 필요한 조치를 하지 않은 관계인이나 중대위반사항을 알리지 않은 관리업자등도 300만원 이하 벌금."
+  },
+  {
+    "id": "c38",
+    "part": "벌칙·양벌·과태료",
+    "type": "cloze",
+    "tag": "양벌규정 · p.408",
+    "q": "양벌규정(법 제60조): 위반행위자를 벌하는 외에 법인 또는 개인에게도 해당 조문의 {{벌금형}}을 과(科)한다. 단, {{상당한 주의와 감독}}을 게을리하지 않은 경우 면책.",
+    "a": "벌금형 / 상당한 주의와 감독",
+    "exp": "법인·개인에게는 징역형이 아닌 벌금형만 부과하며, 법 제56조~제59조 위반이 대상이다."
+  },
+  {
+    "id": "c39",
+    "part": "벌칙·양벌·과태료",
+    "type": "cloze",
+    "tag": "과태료 부과권자 · p.409",
+    "q": "소방시설법상 과태료 부과·징수권자는 {{소방청장, 시·도지사, 소방본부장, 소방서장}}이다.",
+    "a": "소방청장, 시·도지사, 소방본부장, 소방서장",
+    "exp": "법 제61조. 비교: 소방기본법·공사업법·위험물법(시·도지사, 본부장, 서장), 화재조사법(서장, 경찰서장)."
+  },
+  {
+    "id": "c40",
+    "part": "벌칙·양벌·과태료",
+    "type": "cloze",
+    "tag": "과태료 감경 · p.410",
+    "q": "과태료 가중기준은 최근 {{1년간}} 같은 위반행위에 적용하며, 부과권자는 해당 사유 시 과태료의 {{2분의 1}} 범위에서 줄일 수 있다(체납자 제외).",
+    "a": "1년간 / 2분의 1",
+    "exp": "영 [별표 10]. 처음 위반으로서 3년 이상 모범적으로 영위한 경우 감경 가능 (행정처분 모범은 5년 이상!)."
+  },
+  {
+    "id": "c41",
+    "part": "벌칙·양벌·과태료",
+    "type": "cloze",
+    "tag": "별표 10 개별 · p.411",
+    "q": "과태료 개별기준: 소방시설 미설치 {{300만원}}, 고장상태 방치(펌프·수신기·소화수 미방수 등) {{200만원}}, 임시소방시설 미설치·관리 {{300만원}}.",
+    "a": "300만원 / 200만원 / 300만원",
+    "exp": "영 [별표 10]. 최근 1년 이내 2회 이상 화재안전기준 위반 관리는 100만원."
+  },
+  {
+    "id": "c42",
+    "part": "벌칙·양벌·과태료",
+    "type": "cloze",
+    "tag": "별표 10 개별 · p.411",
+    "q": "피난시설·방화구획·방화시설 폐쇄·훼손·변경 행위의 과태료는 1차 {{100만원}}, 2차 {{200만원}}, 3차 이상 {{300만원}}이다.",
+    "a": "100만원 / 200만원 / 300만원",
+    "exp": "점검기록표 미기록·미게시(법 제24조)도 1차 100 / 2차 200 / 3차 300만원."
+  },
+  {
+    "id": "c43",
+    "part": "벌칙·양벌·과태료",
+    "type": "cloze",
+    "tag": "별표 10 개별 · p.411",
+    "q": "방염대상물품을 방염성능기준 이상으로 설치하지 않은 경우 {{200만원}}, 아파트등 세대별 자체점검을 하지 않은 경우 {{50만원}}의 과태료다.",
+    "a": "200만원 / 50만원",
+    "exp": "세대별 외 자체점검 준수사항 위반은 300만원."
+  },
+  {
+    "id": "c44",
+    "part": "벌칙·양벌·과태료",
+    "type": "cloze",
+    "tag": "별표 10 지연보고 · p.411~412",
+    "q": "자체점검 결과 지연보고: 10일 미만 {{50만원}}, 10일 이상 1개월 미만 {{100만원}}, 1개월 이상/미보고 {{200만원}}, 거짓 보고 {{300만원}}.",
+    "a": "50 / 100 / 200 / 300만원",
+    "exp": "이행계획 미완료·지연보고도 동일하게 50 → 100 → 200 → 300만원."
+  },
+  {
+    "id": "c45",
+    "part": "벌칙·양벌·과태료",
+    "type": "cloze",
+    "tag": "별표 10 신고지연 · p.412",
+    "q": "관리업 변경신고·지위승계신고 지연: 1개월 미만 {{50만원}}, 1개월 이상 3개월 미만 {{100만원}}, 3개월 이상/미신고 {{200만원}}, 거짓 신고 {{300만원}}.",
+    "a": "50 / 100 / 200 / 300만원",
+    "exp": "감독 명령 위반(보고·자료제출·출입검사 거부)은 1차 50 / 2차 100 / 3차 300만원."
+  },
+  {
+    "id": "c46",
+    "part": "행정처분 기준",
+    "type": "cloze",
+    "tag": "일반기준 · p.418",
+    "q": "행정처분 횟수 가중은 최근 {{1년간}} 같은 위반행위에 적용하며, 영업·자격정지는 처분기준의 {{2분의 1}} 범위에서 가중·감경할 수 있다.",
+    "a": "1년간 / 2분의 1",
+    "exp": "규칙 [별표 8]. 위반행위가 둘 이상이면 무거운 기준에 따르고, 모두 정지처분이면 무거운 기준 + 나머지 각각의 1/2 가중(합산 초과 불가)."
+  },
+  {
+    "id": "c47",
+    "part": "행정처분 기준",
+    "type": "cloze",
+    "tag": "감경사유 · p.418",
+    "q": "행정처분 감경사유 중 모범 종사 기간은 {{5년 이상}}이며, 경미한 위반인 자동화재탐지설비 감지기 미설치는 {{2개 이하}}까지 해당한다.",
+    "a": "5년 이상 / 2개 이하",
+    "exp": "비교: 과태료 모범 감경은 3년 이상, 행정처분 모범 감경은 5년 이상! 기타 경미: 스프링클러 헤드 살수반경 미달, 유도등 일시 미점등, 유도표지 위치 이탈."
+  },
+  {
+    "id": "c48",
+    "part": "행정처분 기준",
+    "type": "cloze",
+    "tag": "소상공인 감경 · p.419",
+    "q": "고의·중과실 없는 소상공인 위반자의 영업정지는 {{100분의 70}} 범위에서 감경할 수 있고, 등록취소(제1·4·5호 제외)는 {{3개월}} 영업정지로 감경할 수 있다.",
+    "a": "100분의 70 / 3개월",
+    "exp": "규칙 [별표 8] 일반기준 바. 마목(1/2 감경)과 중복 적용하지 않는다."
+  },
+  {
+    "id": "c49",
+    "part": "행정처분 기준",
+    "type": "cloze",
+    "tag": "관리사 처분 · p.419",
+    "q": "소방시설관리사가 자체점검을 '하지 않은 경우' 1차 {{자격정지 1개월}} → 2차 {{자격정지 6개월}} → 3차 취소, '거짓으로 점검한 경우' 1차 {{경고(시정명령)}} → 2차 자격정지 6개월 → 3차 취소.",
+    "a": "자격정지 1개월 / 자격정지 6개월 / 경고(시정명령)",
+    "exp": "부정합격, 자격증 대여, 이중취업, 결격사유 해당은 1차부터 바로 자격취소!"
+  },
+  {
+    "id": "c50",
+    "part": "행정처분 기준",
+    "type": "cloze",
+    "tag": "관리업 처분 · p.420",
+    "q": "소방시설관리업자가 자체점검을 '하지 않은 경우' 1차 {{영업정지 1개월}} → 2차 {{영업정지 3개월}} → 3차 등록취소다.",
+    "a": "영업정지 1개월 / 영업정지 3개월",
+    "exp": "비교: 관리사는 2차 6개월, 관리업자는 2차 3개월! 거짓점검·등록기준 미달 1차는 경고, 2차 3개월, 3차 취소. 결격사유 임원은 2개월 이내 교체 선임 시 예외."
+  },
+  {
+    "id": "x01",
+    "part": "소방용품 품질관리",
+    "type": "ox",
+    "tag": "형식승인 · p.390",
+    "q": "상업용 주방자동소화장치는 소방청장의 형식승인을 받아야 하는 소방용품에 해당한다.",
+    "a": false,
+    "exp": "영 제46조 [별표 3]. 상업용 주방자동소화장치는 형식승인 대상에서 제외된다(단, 소화약제는 대상)."
+  },
+  {
+    "id": "x02",
+    "part": "소방용품 품질관리",
+    "type": "ox",
+    "tag": "형식승인 · p.390",
+    "q": "연구개발 목적으로 제조하거나 수입하는 소방용품은 소방청장의 형식승인을 받지 않아도 된다.",
+    "a": true,
+    "exp": "법 제37조 단서. 연구개발 목적 제조·수입품은 형식승인 면제."
+  },
+  {
+    "id": "x03",
+    "part": "소방용품 품질관리",
+    "type": "ox",
+    "tag": "형식승인 · p.391",
+    "q": "외국의 공인기관으로부터 인정받은 신기술 제품은 형식승인을 위한 시험 중 일부를 생략하여 형식승인을 할 수 있다.",
+    "a": true,
+    "exp": "법 제37조 신기술 제품 특례."
+  },
+  {
+    "id": "x04",
+    "part": "소방용품 품질관리",
+    "type": "ox",
+    "tag": "형식승인 · p.391",
+    "q": "형식승인을 받지 않은 소방용품을 판매 목적으로 진열하는 것은 허용된다.",
+    "a": false,
+    "exp": "판매, 판매 목적 진열, 소방시설공사에 사용 모두 금지되며 위반 시 3년 이하 징역 또는 3천만원 이하 벌금."
+  },
+  {
+    "id": "x05",
+    "part": "소방용품 품질관리",
+    "type": "ox",
+    "tag": "형식승인 취소 · p.392",
+    "q": "변경승인을 받지 않고 형상등을 변경한 경우 소방청장은 형식승인을 취소할 수 있으나 반드시 취소해야 하는 것은 아니다.",
+    "a": false,
+    "exp": "법 제39조. 거짓·부정 형식승인/제품검사/변경승인 또는 변경승인 미취득(①·②·③)은 반드시 취소하여야 한다."
+  },
+  {
+    "id": "x06",
+    "part": "소방용품 품질관리",
+    "type": "ox",
+    "tag": "성능인증 · p.393",
+    "q": "하나의 소방용품에 성능인증 사항이 두 가지 이상 결합된 경우 시험 중 일부만 실시하고 하나의 성능인증을 할 수 있다.",
+    "a": false,
+    "exp": "기출 21번 ③! '일부'가 아니라 시험을 '모두' 실시하고 하나의 성능인증을 할 수 있다."
+  },
+  {
+    "id": "x07",
+    "part": "소방용품 품질관리",
+    "type": "ox",
+    "tag": "성능인증 취소 · p.394",
+    "q": "성능인증이 취소된 자는 취소된 날부터 2년 이내에 동일 품목에 대해 성능인증을 받을 수 없다.",
+    "a": true,
+    "exp": "법 제42조. 형식승인 취소·성능인증 취소 모두 2년 이내 재취득 제한."
+  },
+  {
+    "id": "x08",
+    "part": "소방용품 품질관리",
+    "type": "ox",
+    "tag": "우수품질인증 · p.395",
+    "q": "소방청장은 성능인증 대상 소방용품 중 품질이 우수하다고 인정하는 것에 우수품질인증을 할 수 있다.",
+    "a": false,
+    "exp": "법 제43조. '성능인증 대상'이 아니라 '형식승인 대상' 소방용품만 해당한다."
+  },
+  {
+    "id": "x09",
+    "part": "소방용품 품질관리",
+    "type": "ox",
+    "tag": "우수품질인증 · p.395",
+    "q": "우수품질인증의 유효기간은 3년의 범위에서 행정안전부령으로 정한다.",
+    "a": false,
+    "exp": "법 제43조제4항. 3년이 아니라 5년의 범위다."
+  },
+  {
+    "id": "x10",
+    "part": "소방용품 품질관리",
+    "type": "ox",
+    "tag": "우수품질인증 · p.395",
+    "q": "중앙행정기관·지자체는 건축물 신축으로 소방용품을 신규 비치하는 경우 우수품질인증 소방용품을 우선 구매·사용하도록 노력하여야 한다.",
+    "a": true,
+    "exp": "법 제44조. 강제 의무('사용하여야 한다')가 아니라 노력 의무('노력하여야 한다')."
+  },
+  {
+    "id": "x11",
+    "part": "소방용품 품질관리",
+    "type": "ox",
+    "tag": "수집검사 · p.396",
+    "q": "소방청장은 품질관리를 위해 개발 또는 제작 중인 소방용품을 수집하여 검사할 수 있다.",
+    "a": false,
+    "exp": "법 제45조(기출 23번 ①). '개발 또는 제작 중인'이 아니라 '유통 중인' 소방용품이 대상이다."
+  },
+  {
+    "id": "x12",
+    "part": "보칙·청문·위임위탁",
+    "type": "ox",
+    "tag": "전문기관 · p.398",
+    "q": "전문기관은 제품검사 실시 현황을 소방청장에게 보고하여야 한다.",
+    "a": true,
+    "exp": "법 제46조. 소방청장은 평가 및 확인검사를 실시하고 결과를 공표할 수 있다."
+  },
+  {
+    "id": "x13",
+    "part": "보칙·청문·위임위탁",
+    "type": "ox",
+    "tag": "전문기관 취소 · p.398",
+    "q": "전문기관이 정당한 사유 없이 1년 이상 계속 지정 업무를 수행하지 않으면 반드시 지정을 취소해야 한다.",
+    "a": false,
+    "exp": "법 제47조. 필수 취소는 ① 거짓·부정 지정뿐이고, ② 1년 이상 미수행은 임의 취소 또는 6개월 이내 업무정지다."
+  },
+  {
+    "id": "x14",
+    "part": "보칙·청문·위임위탁",
+    "type": "ox",
+    "tag": "전산시스템 · p.399",
+    "q": "소방시설법상 전산시스템은 소방청장만 구축·운영하여야 한다.",
+    "a": false,
+    "exp": "법 제48조. 소방청장, 소방본부장 또는 소방서장이 구축·운영하여야 한다."
+  },
+  {
+    "id": "x15",
+    "part": "보칙·청문·위임위탁",
+    "type": "ox",
+    "tag": "청문 · p.399",
+    "q": "소방시설관리업의 등록취소 및 영업정지 처분 청문 실시권자는 소방청장이다.",
+    "a": false,
+    "exp": "법 제49조(기출 26번 ①). 관리업 등록취소·영업정지는 시·도지사 소관이다."
+  },
+  {
+    "id": "x16",
+    "part": "보칙·청문·위임위탁",
+    "type": "ox",
+    "tag": "청문 · p.399",
+    "q": "소방시설설계업의 등록취소 및 영업정지는 소방시설법상 청문 대상이다.",
+    "a": false,
+    "exp": "기출 25번 ④! 소방시설설계업은 소방시설공사업법 대상이다."
+  },
+  {
+    "id": "x17",
+    "part": "보칙·청문·위임위탁",
+    "type": "ox",
+    "tag": "위임 · p.400",
+    "q": "소방청장은 화재안전기준 중 기술기준의 관리·운영 권한을 국립소방연구원장에게 위임한다.",
+    "a": true,
+    "exp": "영 제48조(기출 27번 ③)."
+  },
+  {
+    "id": "x18",
+    "part": "보칙·청문·위임위탁",
+    "type": "ox",
+    "tag": "비밀누설 · p.401~402",
+    "q": "위탁업무 수행 중 알게 된 비밀을 누설한 자와 감독 출입·검사 중 알게 된 비밀을 누설한 자의 벌칙은 동일하다.",
+    "a": false,
+    "exp": "위탁업무 비밀누설 = 300만원 이하 벌금(법 제50조), 감독 출입·검사 비밀누설 = 1년 이하 징역 또는 1천만원 이하 벌금(법 제52조)."
+  },
+  {
+    "id": "x19",
+    "part": "보칙·청문·위임위탁",
+    "type": "ox",
+    "tag": "수수료 · p.403",
+    "q": "시험시행일 10일 전까지 접수를 취소하는 경우 납입한 수수료의 전부를 반환한다.",
+    "a": false,
+    "exp": "규칙 제41조. 20일 전까지 취소 = 전부 반환, 10일 전까지 취소 = 100분의 50 반환."
+  },
+  {
+    "id": "x20",
+    "part": "기간연장·신고포상금",
+    "type": "ox",
+    "tag": "연기신청 · p.405",
+    "q": "소방시설법상 조치명령등의 연기는 이행기간 만료일 5일 전까지 신청해야 하고, 소방관서장은 신청받은 날부터 3일 이내에 통지해야 한다.",
+    "a": true,
+    "exp": "규칙 제42조."
+  },
+  {
+    "id": "x21",
+    "part": "기간연장·신고포상금",
+    "type": "ox",
+    "tag": "위반신고 · p.406",
+    "q": "소방본부장 또는 소방서장은 위반행위 신고를 처리한 경우 처리한 날부터 10일 이내에 결과를 신고자에게 통지해야 한다.",
+    "a": true,
+    "exp": "규칙 제43조."
+  },
+  {
+    "id": "x22",
+    "part": "기간연장·신고포상금",
+    "type": "ox",
+    "tag": "신고포상금 · p.406",
+    "q": "위반행위 신고포상금의 지급대상·기준·절차는 대통령령으로 정한다.",
+    "a": false,
+    "exp": "법 제55조제2항. 대통령령이 아니라 '시·도의 조례'로 정한다."
+  },
+  {
+    "id": "x23",
+    "part": "벌칙·양벌·과태료",
+    "type": "ox",
+    "tag": "폐쇄·차단 · p.407",
+    "q": "소방시설 폐쇄·차단 행위로 사람을 사망에 이르게 한 자는 10년 이하의 징역 또는 1억원 이하의 벌금에 처한다.",
+    "a": true,
+    "exp": "법 제56조. 위험발생 5년/5천, 상해 7년/7천, 사망 10년/1억."
+  },
+  {
+    "id": "x24",
+    "part": "벌칙·양벌·과태료",
+    "type": "ox",
+    "tag": "벌칙 · p.407",
+    "q": "소방시설관리업 등록증이나 등록수첩을 다른 자에게 빌려준 자는 3년 이하의 징역 또는 3천만원 이하의 벌금에 처한다.",
+    "a": false,
+    "exp": "기출 29번 ③! 대여·차용·알선은 1년 이하 징역 또는 1천만원 이하 벌금(법 제58조)."
+  },
+  {
+    "id": "x25",
+    "part": "벌칙·양벌·과태료",
+    "type": "ox",
+    "tag": "양벌규정 · p.408",
+    "q": "양벌규정에 따라 법인 또는 개인에게도 행위자와 동일하게 징역형과 벌금형을 모두 부과할 수 있다.",
+    "a": false,
+    "exp": "법 제60조. 법인 또는 개인에게는 해당 조문의 '벌금형'만 과(科)한다."
+  },
+  {
+    "id": "x26",
+    "part": "벌칙·양벌·과태료",
+    "type": "ox",
+    "tag": "과태료 · p.409",
+    "q": "공사 현장에 임시소방시설을 설치·관리하지 않은 경우 과태료는 200만원이다.",
+    "a": false,
+    "exp": "영 [별표 10](기출 31번 ②). 임시소방시설 미설치·관리는 300만원이다."
+  },
+  {
+    "id": "x27",
+    "part": "벌칙·양벌·과태료",
+    "type": "ox",
+    "tag": "과태료 · p.411",
+    "q": "소화펌프를 고장 상태로 방치하거나 소화수가 방수되지 않는 상태로 방치한 경우 과태료는 200만원이다.",
+    "a": true,
+    "exp": "영 [별표 10]. 고장방치(펌프·수신기·제어반·전원·소화수/약제) = 200만원, 미설치 = 300만원."
+  },
+  {
+    "id": "x28",
+    "part": "벌칙·양벌·과태료",
+    "type": "ox",
+    "tag": "과태료 · p.410",
+    "q": "과태료를 체납하고 있는 위반행위자에게도 사소한 부주의인 경우 과태료를 2분의 1 범위에서 줄여 부과할 수 있다.",
+    "a": false,
+    "exp": "영 [별표 10] 일반기준 다목 단서. 과태료 체납자에게는 감경하지 않는다."
+  },
+  {
+    "id": "x29",
+    "part": "행정처분 기준",
+    "type": "ox",
+    "tag": "감경사유 · p.418",
+    "q": "위반행위가 사소한 부주의나 오류가 아닌 고의에 의한 것으로 인정되는 경우 행정처분 감경사유가 될 수 있다.",
+    "a": false,
+    "exp": "기출 32번 ③! 고의·중과실은 '가중' 사유다."
+  },
+  {
+    "id": "x30",
+    "part": "행정처분 기준",
+    "type": "ox",
+    "tag": "감경사유 · p.418",
+    "q": "자동화재탐지설비 감지기 2개 이하가 설치되지 않은 경우는 경미한 위반사항으로 감경사유에 해당한다.",
+    "a": true,
+    "exp": "규칙 [별표 8]. 2개 이하 미설치, 유도등 일시 미점등, 유도표지 위치 이탈, 헤드 살수반경 미달."
+  },
+  {
+    "id": "x31",
+    "part": "행정처분 기준",
+    "type": "ox",
+    "tag": "관리사 처분 · p.419",
+    "q": "소방시설관리사가 자체점검을 거짓으로 한 경우 1차 위반 처분은 자격정지 1개월이다.",
+    "a": false,
+    "exp": "규칙 [별표 8]. '점검을 하지 않은 경우' 1차 = 자격정지 1개월, '거짓으로 점검한 경우' 1차 = 경고(시정명령)."
+  },
+  {
+    "id": "x32",
+    "part": "행정처분 기준",
+    "type": "ox",
+    "tag": "관리업 처분 · p.420",
+    "q": "소방시설관리업자의 기술인력이 퇴직하여 등록기준에 미달되더라도 30일 이내에 재선임하여 신고하면 행정처분 대상에서 제외된다.",
+    "a": true,
+    "exp": "규칙 [별표 8] 나목 3). 결격사유 임원은 2개월 이내 교체 선임 시 예외."
+  }
+];
+  const SUMMARY = [
+  {
+    "part": "소방용품 품질관리",
+    "topic": "형식승인 vs 성능인증",
+    "text": "형식승인(의무·상업용주방자동소화 제외·연구개발 제외) / 성능인증(요청 시 임의·결합 시 시험 모두 실시) · 취소 후 2년 제한 · 검사중지 6개월 이내"
+  },
+  {
+    "part": "소방용품 품질관리",
+    "topic": "우수품질인증 (법 제43~44조)",
+    "text": "소방청장 · 대상: 형식승인 대상 소방용품(성능인증 X) · 유효기간: 5년 범위 · 공공기관 등 우선구매 노력 의무"
+  },
+  {
+    "part": "소방용품 품질관리",
+    "topic": "수집검사 (법 제45조)",
+    "text": "유통 중인 소방용품 대상(개발·제작 중 X) · 중대한 결함 시 회수/교환/폐기/판매중지 + 공표(소방청 홈페이지 등) · 미통지/미조치 시 3년/3천"
+  },
+  {
+    "part": "보칙·청문·위임위탁",
+    "topic": "제품검사 전문기관 (법 제46~47조)",
+    "text": "지정권자: 소방청장 · 취소 후 2년 경과 · 1년 이상 미수행 시 취소/6개월 업무정지 · 거짓지정 필수 취소 + 3년/3천"
+  },
+  {
+    "part": "보칙·청문·위임위탁",
+    "topic": "전산시스템 구축·운영 (법 제48조)",
+    "text": "소방청장·소방본부장·소방서장 (설계도면 + 자체점검 결과 관리)"
+  },
+  {
+    "part": "보칙·청문·위임위탁",
+    "topic": "청문 (법 제49조)",
+    "text": "관리업 등록취소·영업정지 = 시·도지사 / 관리사·형식승인·성능인증·우수품질인증·전문기관 = 소방청장 (인증정지·설계업 제외)"
+  },
+  {
+    "part": "보칙·청문·위임위탁",
+    "topic": "권한 위임·위탁 (법 제50조)",
+    "text": "기술기준 관리·운영 위임 → 국립소방연구원장 / 현장 방염처리 합판·목재 검사 제외 / 표준자체점검비·관리사증·평가·DB → 소방기술 법인·단체"
+  },
+  {
+    "part": "보칙·청문·위임위탁",
+    "topic": "비밀누설 벌칙 비교",
+    "text": "위탁업무 비밀누설 = 300만 벌금 / 감독 출입·검사 비밀누설 = 1년 징역 또는 1천만 벌금"
+  },
+  {
+    "part": "보칙·청문·위임위탁",
+    "topic": "관리사시험 수수료 반환 (규칙 제41조)",
+    "text": "원서접수기간·과오납·기관책임·20일 전 취소 = 전부 / 10일 전 취소 = 50%"
+  },
+  {
+    "part": "기간연장·신고포상금",
+    "topic": "조치명령등 기간연장 (법 제54조)",
+    "text": "사유: 재질+여러 경매중 · 만료일 5일 전까지 신청 → 3일 이내 통지 (자체점검·이행계획은 3일 이내 신청)"
+  },
+  {
+    "part": "기간연장·신고포상금",
+    "topic": "위반신고·포상금 (법 제55조)",
+    "text": "누구든지 → 본부장·서장 · 처리 후 10일 이내 결과 통지 · 포상금 기준은 시·도의 조례"
+  },
+  {
+    "part": "벌칙·양벌·과태료",
+    "topic": "폐쇄·차단 벌칙 (법 제56조)",
+    "text": "위험발생 5년/5천 · 상해 7년/7천 · 사망 10년/1억"
+  },
+  {
+    "part": "벌칙·양벌·과태료",
+    "topic": "주요 벌칙 구간 (법 제57~59조)",
+    "text": "3년/3천(조치명령 위반·무등록 영업·부정 지정·구매자 미통지) / 1년/1천(대여·알선·이중취업·정지 중 업무·변경승인 미취득·위조) / 300만 벌금(방염 위조·거짓시료·중대위반 미통지)"
+  },
+  {
+    "part": "벌칙·양벌·과태료",
+    "topic": "양벌규정·과태료 일반 (법 제60~61조)",
+    "text": "양벌: 법인·개인에게 벌금형만(상당한 주의·감독 시 면책) / 과태료: 최근 1년 가중 · 1/2 감경(체납자 제외, 3년 모범)"
+  },
+  {
+    "part": "벌칙·양벌·과태료",
+    "topic": "별표 10 과태료 금액",
+    "text": "미설치·임시소방 300 / 고장방치·방염미달 200 / 피난·방화·점검기록표 100·200·300 / 세대별점검 50 / 결과지연 50·100·200·300 / 신고지연(1·3개월) 50·100·200·300 / 감독거부 50·100·300"
+  },
+  {
+    "part": "행정처분 기준",
+    "topic": "별표 8 일반·감경",
+    "text": "최근 1년 가중 · 1/2 가중/감경 · 모범 5년 이상 · 경미(감지기 2개 이하, 헤드 미달, 유도등 일시 미점등, 유도표지 이탈) · 소상공인 70% 감경(등록취소는 3개월 정지)"
+  },
+  {
+    "part": "행정처분 기준",
+    "topic": "관리사 vs 관리업 (미점검·거짓)",
+    "text": "미점검: 관리사(1월→6월→취소) / 관리업(1월→3월→취소) · 거짓점검: 관리사(경고→6월→취소) / 관리업(경고→3월→취소)"
+  },
+  {
+    "part": "행정처분 기준",
+    "topic": "관리업 예외 기한",
+    "text": "기술인력 퇴직·해임 등록기준 미달: 30일 이내 재선임 신고 제외 / 결격사유 임원: 2개월 이내 교체 선임 제외"
+  }
+];
+
+  const PARTS = ["전체", "소방용품 품질관리", "보칙·청문·위임위탁", "기간연장·신고포상금", "벌칙·양벌·과태료", "행정처분 기준"];
+
+  let state = loadState();
+  let activeTab = "flashcard";
+  let partFilter = "전체";
+  let typeFilter = "all";
+  let reviewOnly = false;
+  let order = CARDS.map(c => c.id);
+  let curIndex = 0;
+  let isFlipped = false;
+
+  let oxOrder = CARDS.filter(c => c.type === "ox").map(c => c.id);
+  let oxIndex = 0;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return { ratings: {}, oxAnswers: {} };
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function renderBlankText(text) {
+    return escapeHtml(text).replace(/\{\{([^}]+)\}\}/g, '<span class="blank">?</span>');
+  }
+  function renderRevealedText(text) {
+    return escapeHtml(text).replace(/\{\{([^}]+)\}\}/g, '<strong style="color:#15803d;background:#dcfce7;padding:0 5px;border-radius:4px;">$1</strong>');
+  }
+
+  function isReviewNeeded(id) {
+    const r = state.ratings[id];
+    const ox = state.oxAnswers[id];
+    if (r === "again" || r === "hard") return true;
+    if (ox && ox.correct === false && r !== "good" && r !== "easy") return true;
+    return false;
+  }
+  function isMastered(id) {
+    const r = state.ratings[id];
+    return r === "good" || r === "easy";
+  }
+
+  function getFilteredCards() {
+    const byId = new Map(CARDS.map(c => [c.id, c]));
+    return order
+      .map(id => byId.get(id))
+      .filter(c => {
+        if (!c) return false;
+        if (partFilter !== "전체" && c.part !== partFilter) return false;
+        if (typeFilter !== "all" && c.type !== typeFilter) return false;
+        if (reviewOnly && !isReviewNeeded(c.id)) return false;
+        return true;
+      });
+  }
+
+  function getFilteredOx() {
+    const byId = new Map(CARDS.map(c => [c.id, c]));
+    return oxOrder
+      .map(id => byId.get(id))
+      .filter(c => {
+        if (!c || c.type !== "ox") return false;
+        if (partFilter !== "전체" && c.part !== partFilter) return false;
+        if (reviewOnly && !isReviewNeeded(c.id)) return false;
+        return true;
+      });
+  }
+
+  function updateStats() {
+    const list = activeTab === "ox" ? getFilteredOx() : getFilteredCards();
+    const idx = activeTab === "ox" ? oxIndex : curIndex;
+    document.getElementById("statCurrent").textContent = list.length ? `${Math.min(idx + 1, list.length)} / ${list.length}` : "0 / 0";
+
+    const mastered = CARDS.filter(c => isMastered(c.id)).length;
+    const review = CARDS.filter(c => isReviewNeeded(c.id)).length;
+    document.getElementById("statMastered").textContent = mastered;
+    document.getElementById("statReview").textContent = review;
+
+    const oxEntries = Object.values(state.oxAnswers);
+    if (oxEntries.length === 0) {
+      document.getElementById("statOxRate").textContent = "-";
+    } else {
+      const ok = oxEntries.filter(x => x.correct).length;
+      document.getElementById("statOxRate").textContent = `${Math.round(ok / oxEntries.length * 100)}%`;
+    }
+  }
+
+  function renderPartChips() {
+    const wrap = document.getElementById("partChips");
+    wrap.innerHTML = "";
+    PARTS.forEach(p => {
+      const btn = document.createElement("button");
+      btn.className = "chip" + (partFilter === p ? " active" : "");
+      btn.textContent = p;
+      btn.addEventListener("click", () => {
+        partFilter = p;
+        curIndex = 0; oxIndex = 0; isFlipped = false;
+        renderPartChips();
+        renderAll();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderFlashcard() {
+    const list = getFilteredCards();
+    const box = document.getElementById("cardContainer");
+    const rateRow = document.getElementById("rateRow");
+    const navRow = document.getElementById("navRow");
+
+    if (list.length === 0) {
+      document.getElementById("progressBar").style.width = "0%";
+      box.innerHTML = `<div class="empty-state">조건에 맞는 카드가 없습니다.<br>필터를 조정하거나 복습 필요만 보기를 해제해 보세요.</div>`;
+      rateRow.classList.add("hidden");
+      navRow.classList.add("hidden");
+      return;
+    }
+
+    if (curIndex >= list.length) curIndex = 0;
+    if (curIndex < 0) curIndex = list.length - 1;
+    const card = list[curIndex];
+    const pct = ((curIndex + 1) / list.length) * 100;
+    document.getElementById("progressBar").style.width = pct + "%";
+
+    rateRow.classList.remove("hidden");
+    navRow.classList.remove("hidden");
+
+    let statusBadge = "";
+    if (isMastered(card.id)) statusBadge = `<span class="badge status-done">암기 완료</span>`;
+    else if (isReviewNeeded(card.id)) statusBadge = `<span class="badge status-review">복습 필요</span>`;
+
+    const typeLabel = card.type === "ox" ? "O/X" : "빈칸(Cloze)";
+    const typeClass = card.type === "ox" ? "badge type-ox" : "badge";
+
+    let bodyHtml = "";
+    if (!isFlipped) {
+      const qHtml = card.type === "cloze" ? renderBlankText(card.q) : escapeHtml(card.q);
+      bodyHtml = `
+        <div class="q-text">${qHtml}</div>
+        <div class="tap-hint">카드를 탭하거나 [뒤집기]를 눌러 정답 확인</div>
+      `;
+    } else {
+      const qHtml = card.type === "cloze" ? renderRevealedText(card.q) : escapeHtml(card.q);
+      const ansText = card.type === "ox" ? (card.a ? "O (맞음)" : "X (틀림)") : escapeHtml(card.a);
+      bodyHtml = `
+        <div class="q-text">${qHtml}</div>
+        <div class="answer-box">
+          <div class="answer-label">정답</div>
+          <div class="answer-text">${ansText}</div>
+        </div>
+        ${card.exp ? `<div class="explain-text">${escapeHtml(card.exp)}</div>` : ""}
+      `;
+    }
+
+    box.innerHTML = `
+      <div class="card-box ${isFlipped ? "flipped" : ""}" id="activeCard">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge">${escapeHtml(card.part)}</span>
+            <span class="${typeClass}">${typeLabel}</span>
+            ${card.tag ? `<span class="badge tag">${escapeHtml(card.tag)}</span>` : ""}
+          </div>
+          ${statusBadge}
+        </div>
+        <div class="card-body">${bodyHtml}</div>
+      </div>
+    `;
+    document.getElementById("activeCard").addEventListener("click", () => {
+      isFlipped = !isFlipped;
+      renderFlashcard();
+    });
+    document.getElementById("flipBtn").textContent = isFlipped ? "문제 보기" : "뒤집기";
+    document.getElementById("prevBtn").disabled = list.length <= 1;
+    document.getElementById("nextBtn").disabled = list.length <= 1;
+  }
+
+  function renderOx() {
+    const list = getFilteredOx();
+    const wrap = document.getElementById("oxContainer");
+    const navRow = document.getElementById("oxNavRow");
+
+    if (list.length === 0) {
+      wrap.innerHTML = `<div class="empty-state">조건에 맞는 O/X 문제가 없습니다.<br>필터를 조정해 보세요.</div>`;
+      navRow.classList.add("hidden");
+      return;
+    }
+    navRow.classList.remove("hidden");
+    if (oxIndex >= list.length) oxIndex = 0;
+    if (oxIndex < 0) oxIndex = list.length - 1;
+    const card = list[oxIndex];
+    const saved = state.oxAnswers[card.id];
+
+    let oClass = "ox-btn o-btn";
+    let xClass = "ox-btn x-btn";
+    let feedbackHtml = "";
+    if (saved) {
+      if (saved.choice === true) oClass += saved.correct ? " selected-correct" : " selected-wrong";
+      if (saved.choice === false) xClass += saved.correct ? " selected-correct" : " selected-wrong";
+      const cls = saved.correct ? "correct" : "wrong";
+      const ansWord = card.a ? "O" : "X";
+      feedbackHtml = `
+        <div class="ox-feedback ${cls}">
+          <strong>${saved.correct ? "정답입니다!" : `오답입니다. 정답은 ${ansWord}입니다.`}</strong><br>
+          ${escapeHtml(card.exp || "")}
+        </div>
+      `;
+    }
+
+    wrap.innerHTML = `
+      <div class="ox-card">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge">${escapeHtml(card.part)}</span>
+            <span class="badge type-ox">O/X ${oxIndex + 1} / ${list.length}</span>
+            ${card.tag ? `<span class="badge tag">${escapeHtml(card.tag)}</span>` : ""}
+          </div>
+          ${saved ? `<button class="chip" id="oxRetryOne">다시 풀기</button>` : ""}
+        </div>
+        <div class="q-text" style="margin:10px 0 6px;">${escapeHtml(card.q)}</div>
+        <div class="ox-buttons">
+          <button class="${oClass}" id="chooseO" ${saved ? "disabled" : ""}>O</button>
+          <button class="${xClass}" id="chooseX" ${saved ? "disabled" : ""}>X</button>
+        </div>
+        ${feedbackHtml}
+      </div>
+    `;
+
+    if (!saved) {
+      document.getElementById("chooseO").addEventListener("click", () => answerOx(card, true));
+      document.getElementById("chooseX").addEventListener("click", () => answerOx(card, false));
+    } else {
+      document.getElementById("oxRetryOne").addEventListener("click", () => {
+        delete state.oxAnswers[card.id];
+        saveState();
+        renderAll();
+      });
+    }
+    document.getElementById("oxPrevBtn").disabled = list.length <= 1;
+    document.getElementById("oxNextBtn").disabled = list.length <= 1;
+  }
+
+  function answerOx(card, choice) {
+    const correct = (choice === card.a);
+    state.oxAnswers[card.id] = { choice, correct };
+    if (!correct) state.ratings[card.id] = "again";
+    else if (state.ratings[card.id] !== "easy") state.ratings[card.id] = "good";
+    saveState();
+    renderAll();
+  }
+
+  function renderSummary() {
+    const q = (document.getElementById("summarySearch").value || "").trim().toLowerCase();
+    const tbody = document.getElementById("summaryBody");
+    const rows = SUMMARY.filter(r => {
+      if (partFilter !== "전체" && r.part !== partFilter) return false;
+      if (!q) return true;
+      return (r.part + " " + r.topic + " " + r.text).toLowerCase().includes(q);
+    });
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td><span class="pill">${escapeHtml(r.part)}</span></td>
+        <td><strong>${escapeHtml(r.topic)}</strong></td>
+        <td>${escapeHtml(r.text)}</td>
+      </tr>
+    `).join("") || `<tr><td colspan="3" style="text-align:center;color:#64748b;padding:24px;">검색 결과가 없습니다.</td></tr>`;
+  }
+
+  function renderAll() {
+    document.getElementById("tabFlashcard").classList.toggle("hidden", activeTab !== "flashcard");
+    document.getElementById("tabOx").classList.toggle("hidden", activeTab !== "ox");
+    document.getElementById("tabSummary").classList.toggle("hidden", activeTab !== "summary");
+    document.getElementById("typeFilterGroup").classList.toggle("hidden", activeTab !== "flashcard");
+
+    if (activeTab === "flashcard") renderFlashcard();
+    else if (activeTab === "ox") renderOx();
+    else renderSummary();
+
+    updateStats();
+  }
+
+  // Tab events
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeTab = btn.dataset.tab;
+      renderAll();
+    });
+  });
+
+  // Type chips
+  document.querySelectorAll("[data-type]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-type]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      typeFilter = btn.dataset.type;
+      curIndex = 0; isFlipped = false;
+      renderAll();
+    });
+  });
+
+  document.getElementById("reviewOnlyBtn").addEventListener("click", (e) => {
+    reviewOnly = !reviewOnly;
+    e.currentTarget.classList.toggle("active", reviewOnly);
+    curIndex = 0; oxIndex = 0; isFlipped = false;
+    renderAll();
+  });
+
+  document.getElementById("shuffleBtn").addEventListener("click", () => {
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    for (let i = oxOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [oxOrder[i], oxOrder[j]] = [oxOrder[j], oxOrder[i]];
+    }
+    curIndex = 0; oxIndex = 0; isFlipped = false;
+    renderAll();
+  });
+
+  // Rating buttons
+  document.querySelectorAll("[data-rate]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      const card = list[curIndex];
+      state.ratings[card.id] = btn.dataset.rate;
+      saveState();
+      if (curIndex < list.length - 1) curIndex++;
+      isFlipped = false;
+      renderAll();
+    });
+  });
+
+  // Nav buttons
+  document.getElementById("flipBtn").addEventListener("click", () => { isFlipped = !isFlipped; renderFlashcard(); });
+  document.getElementById("prevBtn").addEventListener("click", () => { curIndex--; isFlipped = false; renderAll(); });
+  document.getElementById("nextBtn").addEventListener("click", () => { curIndex++; isFlipped = false; renderAll(); });
+  document.getElementById("oxPrevBtn").addEventListener("click", () => { oxIndex--; renderAll(); });
+  document.getElementById("oxNextBtn").addEventListener("click", () => { oxIndex++; renderAll(); });
+  document.getElementById("summarySearch").addEventListener("input", renderSummary);
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if (confirm("저장된 학습 기록(암기 상태·O/X 정답률)을 모두 초기화할까요?")) {
+      state = { ratings: {}, oxAnswers: {} };
+      saveState();
+      curIndex = 0; oxIndex = 0; isFlipped = false;
+      renderAll();
+    }
+  });
+
+  renderPartChips();
+  renderAll();
+})();
+</script>
+</body>
+</html>
