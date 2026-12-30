@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>법규2 (소방시설법 p.312~336) 복습 플래시카드</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --accent: #0f172a;
+    --good: #16a34a;
+    --good-soft: #f0fdf4;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --bad: #dc2626;
+    --bad-soft: #fef2f2;
+    --easy: #0284c7;
+    --easy-soft: #f0f9ff;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 40px;
+  }
+  .container { max-width: 780px; margin: 0 auto; padding: 16px 14px; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 18px 20px;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.22);
+    margin-bottom: 14px;
+  }
+  header h1 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+  header p { margin: 0; font-size: 0.84rem; opacity: 0.9; }
+  .header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .btn-reset {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-reset:hover { background: rgba(255,255,255,0.26); }
+
+  /* 4 Counters */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    font: inherit;
+    width: 100%;
+    transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .stat-card:hover { border-color: #94a3b8; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1); }
+  .stat-card:active { transform: scale(0.97); }
+  .stat-card.stat-active { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18); }
+  .stat-card.stat-active-good { border-color: var(--good); background: var(--good-soft); box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2); }
+  .stat-card.stat-active-bad { border-color: var(--bad); background: var(--bad-soft); box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2); }
+  .stat-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+  .stat-val { font-size: 1.08rem; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
+  .stat-val.good { color: var(--good); }
+  .stat-val.bad { color: var(--bad); }
+  .stat-val.blue { color: var(--primary); }
+
+  /* 3 Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #e2e8f0;
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    gap: 4px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 9px 6px;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+  }
+
+  /* Filter Panel */
+  .filters {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .filter-group { margin-bottom: 8px; }
+  .filter-group:last-child { margin-bottom: 0; }
+  .filter-title { font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; display: block; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chip {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: #334155;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .chip.toggle-review.active {
+    background: var(--bad);
+    border-color: var(--bad);
+    color: #fff;
+  }
+  .chip.shuffle-btn {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .chip.shuffle-btn:active { transform: scale(0.96); }
+
+  /* Card Area */
+  .progress-wrap {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #16a34a);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .card-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    min-height: 270px;
+    padding: 20px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .card-box:hover { border-color: #cbd5e1; }
+  .card-box.flipped { background: #fcfdff; border-color: #93c5fd; }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .badge.type-ox { background: #f3e8ff; color: #7e22ce; }
+  .badge.status-done { background: var(--good-soft); color: var(--good); }
+  .badge.status-review { background: var(--bad-soft); color: var(--bad); }
+  .badge.tag { background: #f1f5f9; color: #475569; }
+  .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    padding: 6px 0 12px;
+  }
+  .q-text {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.65;
+    word-break: keep-all;
+  }
+  .blank {
+    display: inline-block;
+    min-width: 68px;
+    padding: 0 8px;
+    margin: 0 2px;
+    border-bottom: 2.5px solid var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 4px 4px 0 0;
+    font-weight: 800;
+    text-align: center;
+  }
+  .answer-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--good-soft);
+    border: 1px solid #bbf7d0;
+  }
+  .answer-label { font-size: 0.72rem; font-weight: 800; color: var(--good); margin-bottom: 4px; text-transform: uppercase; }
+  .answer-text { font-size: 1.02rem; font-weight: 800; color: #14532d; word-break: keep-all; }
+  .explain-text {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #334155;
+    background: #f8fafc;
+    border-left: 3px solid var(--primary);
+    padding: 8px 10px;
+    border-radius: 0 8px 8px 0;
+    word-break: keep-all;
+  }
+  .tap-hint {
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* Rating Buttons */
+  .rate-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .rate-btn {
+    border: 1px solid transparent;
+    border-radius: 11px;
+    padding: 10px 4px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+  }
+  .rate-btn:active { transform: scale(0.96); }
+  .rate-btn small { display: block; font-size: 0.68rem; font-weight: 600; opacity: 0.85; margin-top: 2px; }
+  .rate-again { background: var(--bad-soft); color: var(--bad); border-color: #fecaca; }
+  .rate-hard { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
+  .rate-good { background: var(--good-soft); color: var(--good); border-color: #bbf7d0; }
+  .rate-easy { background: var(--easy-soft); color: var(--easy); border-color: #bae6fd; }
+
+  /* Nav Buttons */
+  .nav-row {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .nav-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 11px;
+    padding: 11px 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .nav-btn.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* O/X Quiz */
+  .ox-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+  }
+  .ox-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .ox-btn {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 10px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.15s ease;
+  }
+  .ox-btn.o-btn { color: var(--primary); border-color: #bfdbfe; background: #eff6ff; }
+  .ox-btn.x-btn { color: var(--bad); border-color: #fecaca; background: #fef2f2; }
+  .ox-btn.selected-correct { background: var(--good); color: #fff; border-color: var(--good); }
+  .ox-btn.selected-wrong { background: var(--bad); color: #fff; border-color: var(--bad); }
+  .ox-btn:disabled { cursor: default; opacity: 0.92; }
+  .ox-feedback {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    word-break: keep-all;
+  }
+  .ox-feedback.correct { background: var(--good-soft); border: 1px solid #bbf7d0; color: #14532d; }
+  .ox-feedback.wrong { background: var(--bad-soft); border: 1px solid #fecaca; color: #7f1d1d; }
+
+  /* Summary Table */
+  .search-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 0.88rem;
+    margin-bottom: 10px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    box-shadow: var(--shadow);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 520px; }
+  th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: #f8fafc; font-weight: 800; color: #334155; position: sticky; top: 0; }
+  tr:last-child td { border-bottom: none; }
+  .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: #eef2ff; color: #3730a3; white-space: nowrap; }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 16px;
+    background: var(--surface);
+    border: 1px dashed #cbd5e1;
+    border-radius: 16px;
+    color: var(--muted);
+  }
+  .hidden { display: none !important; }
+  @media (max-width: 480px) {
+    .stats { gap: 6px; }
+    .stat-label { font-size: 0.67rem; }
+    .stat-val { font-size: 0.96rem; }
+    .q-text { font-size: 1rem; }
+    .card-box { padding: 16px; min-height: 245px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-row">
+      <div>
+        <h1>법규2 (소방시설법 p.312~336) 복습 플래시카드</h1>
+        <p>경보·피난·소화용수·소화활동·임시소방·내용연수·심의·방염 (Cloze 44 + O/X 26)</p>
+      </div>
+      <button class="btn-reset" id="resetBtn">초기화</button>
+    </div>
+  </header>
+
+  <section class="stats">
+    <button type="button" class="stat-card" id="statCardCurrent" title="전체 카드 보기">
+      <div class="stat-label">현재 카드</div>
+      <div class="stat-val blue" id="statCurrent">0 / 0</div>
+    </button>
+    <button type="button" class="stat-card" id="statCardMastered" title="암기 완료 카드만 보기">
+      <div class="stat-label">암기 완료</div>
+      <div class="stat-val good" id="statMastered">0</div>
+    </button>
+    <button type="button" class="stat-card" id="statCardReview" title="복습 필요 카드만 보기">
+      <div class="stat-label">복습 필요</div>
+      <div class="stat-val bad" id="statReview">0</div>
+    </button>
+    <button type="button" class="stat-card" id="statCardOx" title="O/X 퀴즈 탭으로 이동">
+      <div class="stat-label">O/X 정답률</div>
+      <div class="stat-val" id="statOxRate">-</div>
+    </button>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="flashcard">플래시카드</button>
+    <button class="tab-btn" data-tab="ox">O/X 퀴즈</button>
+    <button class="tab-btn" data-tab="summary">전체 요약표</button>
+  </nav>
+
+  <section class="filters" id="filterPanel">
+    <div class="filter-group">
+      <span class="filter-title">파트 필터</span>
+      <div class="chip-row" id="partChips"></div>
+    </div>
+    <div class="filter-group" id="typeFilterGroup">
+      <span class="filter-title">유형 및 보기</span>
+      <div class="chip-row">
+        <button class="chip active" data-type="all">전체 유형</button>
+        <button class="chip" data-type="cloze">빈칸(Cloze)</button>
+        <button class="chip" data-type="ox">O/X</button>
+        <button class="chip toggle-review" id="reviewOnlyBtn">복습 필요만</button>
+        <button class="chip shuffle-btn" id="shuffleBtn">순서 섞기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1: Flashcards -->
+  <main id="tabFlashcard">
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div id="cardContainer"></div>
+    <div class="rate-row" id="rateRow">
+      <button class="rate-btn rate-again" data-rate="again">다시<small>복습 필요</small></button>
+      <button class="rate-btn rate-hard" data-rate="hard">어려움<small>복습 필요</small></button>
+      <button class="rate-btn rate-good" data-rate="good">좋음<small>암기 완료</small></button>
+      <button class="rate-btn rate-easy" data-rate="easy">쉬움<small>암기 완료</small></button>
+    </div>
+    <div class="nav-row" id="navRow">
+      <button class="nav-btn" id="prevBtn">이전</button>
+      <button class="nav-btn primary" id="flipBtn">뒤집기</button>
+      <button class="nav-btn" id="nextBtn">다음</button>
+    </div>
+  </main>
+
+  <!-- TAB 2: O/X Quiz -->
+  <main id="tabOx" class="hidden">
+    <div id="oxContainer"></div>
+    <div class="nav-row" id="oxNavRow" style="grid-template-columns: 1fr 1fr;">
+      <button class="nav-btn" id="oxPrevBtn">이전 문제</button>
+      <button class="nav-btn primary" id="oxNextBtn">다음 문제</button>
+    </div>
+  </main>
+
+  <!-- TAB 3: Summary Table -->
+  <main id="tabSummary" class="hidden">
+    <input type="text" class="search-input" id="summarySearch" placeholder="키워드 검색 (예: 30일, 소방청장, 과태료, 방염...)">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">파트</th>
+            <th style="width:24%;">주제</th>
+            <th style="width:58%;">핵심 정리</th>
+          </tr>
+        </thead>
+        <tbody id="summaryBody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = "law2_fac_312_336_v1";
+  const CARDS = [{"id": "c01", "part": "경보설비", "type": "cloze", "tag": "p.312 비상경보", "q": "비상경보설비 설치대상: 연면적 {{400㎡ 이상}}, 지하층·무창층 바닥면적 {{150㎡ 이상}}(공연장 {{100㎡ 이상}}), 터널 길이 {{500m 이상}}, 옥내작업장 근로자 {{50명 이상}}.", "a": "400㎡ 이상 / 150㎡ 이상 / 100㎡ 이상 / 500m 이상 / 50명 이상", "exp": "지하 차고·주차장 면적 합계 200㎡ 미만은 해당 건축물 모든 층 비상경보설비(200㎡ 이상은 자탐)."}, {"id": "c02", "part": "경보설비", "type": "cloze", "tag": "p.312 비상방송", "q": "비상방송설비 설치대상(모든 층): 연면적 {{3천5백㎡ 이상}}, 층수 {{11층 이상}}, 지하층 층수 {{3층 이상}}.", "a": "3천5백㎡ 이상 / 11층 이상 / 3층 이상", "exp": "제외: 가스시설, 벽 없는 축사 등 동·식물시설, 터널 및 지하구."}, {"id": "c03", "part": "경보설비", "type": "cloze", "tag": "p.312 누전경보기", "q": "누전경보기는 최대계약전류용량이 {{100A 초과}}이고, 내화구조가 아닌 건축물로서 벽·바닥·반자에 {{철망}}을 넣어 만든 것에 설치한다.", "a": "100A 초과 / 철망", "exp": "제외: 가스시설, 지하가 중 터널 및 지하구."}, {"id": "c04", "part": "경보설비", "type": "cloze", "tag": "p.313 자탐", "q": "자동화재탐지설비 설치대상: 층수 {{6층 이상}}(모든 층), 숙박 수련시설 수용인원 {{100명 이상}}, 터널 길이 {{1천m 이상}}, 특수가연물 {{500배 이상}}.", "a": "6층 이상 / 100명 이상 / 1천m 이상 / 500배 이상", "exp": "지하 차고·주차장 200㎡ 이상인 경우도 해당 건축물 모든 층."}, {"id": "c05", "part": "경보설비", "type": "cloze", "tag": "p.313 자탐면적", "q": "자동화재탐지설비 면적 기준: 노유자 {{400㎡↑}}, 근생(목욕장 제외)·의료(정신·요양 제외)·위락·장례·복합 {{600㎡↑}}, 목욕장·문화·판매·업무·창고 {{1천㎡↑}}, 교육·수련·동식물·자원순환 {{2천㎡↑}}.", "a": "400㎡↑ / 600㎡↑ / 1천㎡↑ / 2천㎡↑", "exp": "암기법: 600(위근의 복합 장르), 1천(항공국 판관 운운 방 창문 목위 발업 좋지)."}, {"id": "c06", "part": "경보설비", "type": "cloze", "tag": "p.314 화재알림·속보", "q": "화재알림설비 설치대상은 판매시설 중 {{전통시장}}이며, 자동화재속보설비 설치 시 방재실 등에 {{24시간}} 감시 인력이 근무하면 설치하지 않을 수 있다.", "a": "전통시장 / 24시간", "exp": "전통시장 설치 3종: 화재알림설비, 자동화재탐지설비, 자동화재속보설비."}, {"id": "c07", "part": "경보설비", "type": "cloze", "tag": "p.314 자속설비", "q": "자동화재속보설비 대상 중 층 바닥면적 {{500㎡ 이상}} 기준이 적용되는 시설은 숙박 있는 수련시설, 노유자시설, {{정신병원 및 의료재활시설}}이다.", "a": "500㎡ 이상 / 정신병원 및 의료재활시설", "exp": "노유자생활시설, 전통시장, 보물·국보 목조건축물, 입원실 있는 의원·치·한의원·조산원·산후조리원은 면적 무관 설치."}, {"id": "c08", "part": "경보설비", "type": "cloze", "tag": "p.315 단독경보형", "q": "단독경보형감지기 설치대상: 교육·수련 기숙사·합숙소 {{연면적 2천㎡ 미만}}, 숙박 수련시설 수용인원 {{100명 미만}}, 유치원 {{연면적 400㎡ 미만}}, 연립·다세대({{연동형}}).", "a": "연면적 2천㎡ 미만 / 100명 미만 / 연면적 400㎡ 미만 / 연동형", "exp": "지하 차고·주차장 200㎡ 미만인 경우 해당 차고·주차장 부분에 설치."}, {"id": "c09", "part": "경보설비", "type": "cloze", "tag": "p.315 시각경보기", "q": "시각경보기와 가스누설경보기 공통 대상은 문화·종교·판매·운수·의료·노유자시설이고, 시각경보기에만 {{리튬1차 전지공장}}, 도서관, 방송국, 지하상가 등이 포함된다.", "a": "리튬1차 전지공장", "exp": "시각경보기는 자탐설비 설치대상 중에서 지정."}, {"id": "c10", "part": "경보설비", "type": "cloze", "tag": "p.316 통합감시", "q": "통합감시시설을 설치해야 하는 특정소방대상물은 {{지하구}}이며, 가스누설경보기는 공통 6종 외에 {{수련시설·공장}}이 추가된다.", "a": "지하구 / 수련시설·공장", "exp": "암기법: 가스누설경보기 = +수공."}, {"id": "c11", "part": "피난·소화용수", "type": "cloze", "tag": "p.316 피난기구", "q": "피난기구 설치 제외 대상: 피난층·지상 1층·지상 2층({{노유자시설}} 중 피난층이 아닌 1·2층 제외), 층수 {{11층 이상}}인 층, 가스시설, 터널, 지하구.", "a": "노유자시설 / 11층 이상", "exp": "노유자시설은 피난층이 아닌 1·2층에도 피난기구 설치 필수!"}, {"id": "c12", "part": "피난·소화용수", "type": "cloze", "tag": "p.317 인명구조기구", "q": "방열복·방화복+인공소생기+공기호흡기는 지하층 포함 {{7층 이상}} {{관광호텔}}, 방열복·방화복+공기호흡기는 지하층 포함 {{5층 이상}} {{병원}} 용도 층에 설치한다.", "a": "7층 이상 / 관광호텔 / 5층 이상 / 병원", "exp": "관광호텔(인공소생기 O) vs 병원(인공소생기 X) 구분 필수."}, {"id": "c13", "part": "피난·소화용수", "type": "cloze", "tag": "p.317 공기호흡기", "q": "공기호흡기 설치대상(백수 영화 이대 지하): 수용인원 {{100명 이상}} 영화상영관·대규모점포·지하역사·지하상가, {{이산화탄소소화설비}}({{호스릴}} 제외) 설치 대상.", "a": "100명 이상 / 이산화탄소소화설비 / 호스릴", "exp": "21년 경력 기출: 호스릴 이산화탄소소화설비는 제외!"}, {"id": "c14", "part": "피난·소화용수", "type": "cloze", "tag": "p.318 유도등", "q": "피난구·통로유도등 및 유도표지 제외 대상은 {{축사}}(가축 직접 사육 부분)와 {{터널}}이다.", "a": "축사 / 터널", "exp": "객석유도등 대상: 유흥주점(무대 있는 카바레·나이트클럽), 문화·집회, 종교, 운동시설."}, {"id": "c15", "part": "피난·소화용수", "type": "cloze", "tag": "p.319 비상조명등", "q": "비상조명등 설치대상: 지하층 포함 {{5층 이상}}으로서 연면적 {{3천㎡ 이상}}(모든 층), 지하층·무창층 바닥면적 {{450㎡ 이상}}(해당 층), 터널 {{500m 이상}}.", "a": "5층 이상 / 3천㎡ 이상 / 450㎡ 이상 / 500m 이상", "exp": "제외: 창고시설 중 창고·하역장, 벽 없는 축사 등, 가스시설."}, {"id": "c16", "part": "피난·소화용수", "type": "cloze", "tag": "p.319 휴대용조명", "q": "휴대용비상조명등 설치대상: {{숙박시설}}, 수용인원 {{100명 이상}}의 영화상영관·대규모점포·지하역사·지하상가.", "a": "숙박시설 / 100명 이상", "exp": "공기호흡기와 비교 암기: 휴대용은 '숙박시설' 포함, 이산화탄소소화설비 제외."}, {"id": "c17", "part": "피난·소화용수", "type": "cloze", "tag": "p.319 상수도소화용수", "q": "상수도소화용수설비 대상: 연면적 {{5천㎡ 이상}}, 지상 노출 가스탱크 용량 합계 {{100톤 이상}}, 폐기물재활용·처분시설. 대지경계선 {{180m 이내}}에 지름 {{75mm 이상}} 배수관이 없으면 소화수조·저수조 설치.", "a": "5천㎡ 이상 / 100톤 이상 / 180m 이내 / 75mm 이상", "exp": "연면적 5천㎡↑에서 가스시설·터널·지하구는 제외."}, {"id": "c18", "part": "소화활동·총정리", "type": "cloze", "tag": "p.320 제연설비", "q": "제연설비 설치대상: 무대부 바닥면적 {{200㎡ 이상}}, 영화상영관 수용인원 {{100명 이상}}, 지하·무창층(근생·판매·운수 등) 바닥면적 {{1천㎡ 이상}}, 지하상가 연면적 {{1천㎡ 이상}}.", "a": "200㎡ 이상 / 100명 이상 / 1천㎡ 이상 / 1천㎡ 이상", "exp": "특별피난계단·비상용/피난용 승강장 승강장 포함(갓복도형 아파트 제외)."}, {"id": "c19", "part": "소화활동·총정리", "type": "cloze", "tag": "p.320 연결송수관", "q": "연결송수관설비(567 지삼천 터널500): {{5층 이상}}+연면적 {{6천㎡ 이상}}, 지하층 포함 {{7층 이상}}, 지하 {{3층 이상}}+바닥 합계 {{1천㎡ 이상}}, 터널 {{500m 이상}}.", "a": "5층 이상 / 6천㎡ 이상 / 7층 이상 / 3층 이상 / 1천㎡ 이상 / 500m 이상", "exp": "제외: 가스시설 및 지하구."}, {"id": "c20", "part": "소화활동·총정리", "type": "cloze", "tag": "p.321 연결살수", "q": "연결살수설비: 지하층 바닥 합계 {{150㎡ 이상}}(학교·국민주택 이하 아파트 대피시설은 {{700㎡ 이상}}), 지상 노출 가스탱크 용량 {{30톤 이상}}, 판매·운수·물류터미널 {{1천㎡ 이상}}.", "a": "150㎡ 이상 / 700㎡ 이상 / 30톤 이상 / 1천㎡ 이상", "exp": "가스탱크 비교: 30톤↑ 연결살수설비, 100톤↑ 상수도소화용수설비."}, {"id": "c21", "part": "소화활동·총정리", "type": "cloze", "tag": "p.321 비상콘센트", "q": "비상콘센트설비(11층 지삼천 터널500): 층수 {{11층 이상}}(11층 이상의 층), 지하 {{3층 이상}}+합계 {{1천㎡ 이상}}(지하층 모든 층), 터널 {{500m 이상}}.", "a": "11층 이상 / 3층 이상 / 1천㎡ 이상 / 500m 이상", "exp": "제외: 가스시설 및 지하구."}, {"id": "c22", "part": "소화활동·총정리", "type": "cloze", "tag": "p.322 무선통신보조", "q": "무선통신보조설비: 지하상가 {{1천㎡ 이상}}, 터널 {{500m 이상}}, 지하층 합계 {{3천㎡ 이상}}(또는 지하 3층↑+1천㎡↑), {{30층 이상}} 건축물의 {{16층 이상}} 부분.", "a": "1천㎡ 이상 / 500m 이상 / 3천㎡ 이상 / 30층 이상 / 16층 이상", "exp": "지하구 중 공동구 포함. 제외: 가스시설."}, {"id": "c23", "part": "소화활동·총정리", "type": "cloze", "tag": "p.322 연소방지·지하구", "q": "연소방지설비는 {{전력 또는 통신사업용}} 지하구에 설치한다. 지하구 필수 설치 5종은 소화기구·자탐·{{통합감시시설}}·무선통신보조·연소방지설비이다.", "a": "전력 또는 통신사업용 / 통합감시시설", "exp": "연립·다세대주택: 간이SP(주택전용)+단독경보형감지기(연동형). 전기저장시설: 소화기구·SP·자탐."}, {"id": "c24", "part": "소화활동·총정리", "type": "cloze", "tag": "p.322 복합건축물", "q": "복합건축물 안 근린생활시설등의 소방시설 설치기준이 복합건축물 기준보다 강화된 경우 해당 {{근린생활시설등}}의 소방시설 설치기준을 적용한다.", "a": "근린생활시설등", "exp": "원자력발전소 중 원자로·관계시설은 원자력안전법 허가기준 적용."}, {"id": "c25", "part": "소화활동·총정리", "type": "cloze", "tag": "p.323 터널·특수가연물", "q": "터널 500m↑: 비상경보·비상조명·비상콘센트·무선통신·연결송수관. 터널 {{1천m↑}}: {{옥내소화전}}·{{자동화재탐지설비}}. 특수가연물: 500배(자탐), 750배(옥내·옥외), 1천배(SP).", "a": "1천m↑ / 옥내소화전 / 자동화재탐지설비", "exp": "터널 5,000m↑: 물분무등/성능위주설계 관련 추가."}, {"id": "c26", "part": "소화활동·총정리", "type": "cloze", "tag": "p.323 지하상가·지삼천", "q": "지하상가 연면적 1천㎡ 이상 4종(탐스런 무제): SP·자탐·제연·무선통신보조. 지하 3층↑+바닥 1천㎡↑(지삼천) 3종: {{연결송수관}}·{{비상콘센트}}·{{무선통신보조}}.", "a": "연결송수관 / 비상콘센트 / 무선통신보조", "exp": "수용인원 100명↑(백수 인스탐 제휴): 공기호흡기·SP·자탐·제연·휴대용비상조명등."}, {"id": "c27", "part": "소화활동·총정리", "type": "cloze", "tag": "p.324 차고·주차장", "q": "차고·주차장 200㎡↑(내부): {{물분무등 소화설비}} / 200㎡↓(지하): 비상경보·단독경보형·{{연결살수설비}}. 기계식 주차시설 {{20대 이상}} 물분무등, {{20대 미만}} 연결살수설비.", "a": "물분무등 소화설비 / 연결살수설비 / 20대 이상 / 20대 미만", "exp": "기계식 20대 미만 연결살수설비는 지붕과 외벽이 있는 경우에 한함."}, {"id": "c28", "part": "임시소방·내용연수", "type": "cloze", "tag": "p.324 임시소방 벌칙", "q": "건설현장 임시소방시설 설치·관리 주체는 {{공사시공자}}, 조치명령권자는 {{본부장·서장}}이다. 조치명령 위반 시 {{3년 이하/3천만원 이하}}, 미설치 시 {{300만원 이하 과태료}}.", "a": "공사시공자 / 본부장·서장 / 3년 이하/3천만원 이하 / 300만원 이하 과태료", "exp": "화재위험작업 전 설치 필수."}, {"id": "c29", "part": "임시소방·내용연수", "type": "cloze", "tag": "p.325 임시소방 7종", "q": "임시소방시설 7종(소·간·비·간·가·조·화): 소화기, 간이소화장치, 비상경보장치, 가스누설경보기, 간이피난유도선, 비상조명등, {{방화포}}.", "a": "방화포", "exp": "누전경보기는 임시소방시설이 아니다(17년 경력 기출)."}, {"id": "c30", "part": "임시소방·내용연수", "type": "cloze", "tag": "p.325 화재위험작업", "q": "인화성·가연성·폭발성 물질 취급, 용접·용단, 전열기구·가열전선, 폭발성 부유분진과 비슷한 작업을 고시하는 주체는 {{소방청장}}이다.", "a": "소방청장", "exp": "18년 경력 기출: 본부장·서장이 아니라 소방청장이 정하여 고시."}, {"id": "c31", "part": "임시소방·내용연수", "type": "cloze", "tag": "p.326 설치규모", "q": "별표 8 임시소방시설 규모: 소화기({{건축허가 동의 대상}}), 간이소화장치(연 {{3천㎡↑}} 또는 지·무·4층↑ {{600㎡↑}}), 비상경보장치(연 {{400㎡↑}} 또는 지·무 {{150㎡↑}}), 방화포({{용접·용단}} 작업).", "a": "건축허가 동의 대상 / 3천㎡↑ / 600㎡↑ / 400㎡↑ / 150㎡↑ / 용접·용단", "exp": "간이피난유도선·가스누설경보기·비상조명등: 바닥면적 150㎡↑ 지하층·무창층."}, {"id": "c32", "part": "임시소방·내용연수", "type": "cloze", "tag": "p.327 유사소방시설", "q": "임시소방시설 대체 인정: {{간이소화장치}} ← 옥내소화전(또는 방수구 인근 소화기), {{비상경보장치}} ← 비상방송·자탐, {{간이피난유도선}} ← 피난유도선·유도등·비상조명등.", "a": "간이소화장치 / 비상경보장치 / 간이피난유도선", "exp": "유사 성능 소방시설을 화재안전기준에 맞게 설치·관리하면 임시소방시설 설치로 간주."}, {"id": "c33", "part": "임시소방·내용연수", "type": "cloze", "tag": "p.327~328 금지행위", "q": "피난시설·방화구획·방화시설 금지행위(폐·주·용·변) 위반은 {{300만원 이하 과태료}}, 조치명령 위반은 {{3년 이하 징역 또는 3천만원 이하 벌금}}이다.", "a": "300만원 이하 과태료 / 3년 이하 징역 또는 3천만원 이하 벌금", "exp": "보수하는 행위는 정당한 관리로 금지행위가 아님."}, {"id": "c34", "part": "임시소방·내용연수", "type": "cloze", "tag": "p.328 내용연수", "q": "소방용품 내용연수 설정 대상은 {{분말형태의 소화약제}}를 사용하는 소화기이며, 내용연수는 {{10년}}이다. 성능 확인 시 사용기한을 연장할 수 있다.", "a": "분말형태의 소화약제 / 10년", "exp": "18년·24년 기출 연속 출제!"}, {"id": "c35", "part": "기술심의·방염", "type": "cloze", "tag": "p.329 심의사항", "q": "연면적 {{10만㎡ 이상}} 소방시설 하자 유무는 {{중앙소방기술심의위원회}}, 연면적 {{10만㎡ 미만}} 하자 유무는 {{지방소방기술심의위원회}}가 심의한다.", "a": "10만㎡ 이상 / 중앙소방기술심의위원회 / 10만㎡ 미만 / 지방소방기술심의위원회", "exp": "화재안전기준·특수 설계/시공·공사감리 방법·하자판단 기준은 모두 중앙위원회 심의."}, {"id": "c36", "part": "기술심의·방염", "type": "cloze", "tag": "p.329 위원회구성", "q": "중앙소방기술심의위원회는 위원장 포함 {{60명 이내}}(회의 구성 {{6~12명}}), 지방위원회는 위원장 포함 {{5명 이상 9명 이하}}로 구성한다.", "a": "60명 이내 / 6~12명 / 5명 이상 9명 이하", "exp": "성능위주설계평가단은 50명 이내(회의 구성 6~8명)."}, {"id": "c37", "part": "기술심의·방염", "type": "cloze", "tag": "p.330 위원장·임기", "q": "중앙위원회 위원장은 {{소방청장}}이, 지방위원회 위원장은 {{시·도지사}}가 위촉하며, 위촉위원 임기는 {{2년}}(1회 연임 가능)이다.", "a": "소방청장 / 시·도지사 / 2년", "exp": "소방본부장·서장이 위촉하는 게 아님(주의!)."}, {"id": "c38", "part": "기술심의·방염", "type": "cloze", "tag": "p.331 위원회비교", "q": "화재안전조사위원회(7명↓) 구성권자는 {{소방관서장}}, 화재안전영향평가심의회({{12명 이내}}) 구성권자는 {{소방청장}}, 성능위주설계평가단({{50명 이내}})은 {{청장·본부장}}이다.", "a": "소방관서장 / 12명 이내 / 소방청장 / 50명 이내 / 청장·본부장", "exp": "p.331 통합 비교표 핵심 수치."}, {"id": "c39", "part": "기술심의·방염", "type": "cloze", "tag": "p.332 화재안전기준", "q": "화재안전기준의 제·개정, 연구·개발 및 보급, 검증·평가, 교육·홍보, 해설서 제작 등의 관리·운영 주체는 {{소방청장}}이다.", "a": "소방청장", "exp": "한국소방안전원장·시·도지사 X."}, {"id": "c40", "part": "기술심의·방염", "type": "cloze", "tag": "p.333 방염대상물", "q": "방염대상물 중 근린생활시설(근의 한치 조산 체공종): 의원·치과의원·한의원·조산원·산후조리원·{{체력단련장}}·공연장·종교집회장. 운동시설 중 {{수영장}}은 제외.", "a": "체력단련장 / 수영장", "exp": "11층 이상 건축물 중 아파트등은 제외."}, {"id": "c41", "part": "기술심의·방염", "type": "cloze", "tag": "p.334 방염물품", "q": "제조·가공 방염물품: 커튼류(블라인드 포함), 카펫, 벽지류(두께 {{2mm 미만}} 종이벽지 제외), 전시·무대용 합판·목재·섬유판, 암막·무대막(스크린 포함).", "a": "2mm 미만", "exp": "소파·의자는 단란주점·유흥주점·노래연습장업 영업장에 한정."}, {"id": "c42", "part": "기술심의·방염", "type": "cloze", "tag": "p.334 방염제외", "q": "건축물 내부 천장·벽 부착 방염물품 중 제외되는 것 3가지: {{가구류}}, 너비 {{10cm 이하}} 반자돌림대, 건축법 제52조에 따른 {{내부 마감재료}}.", "a": "가구류 / 10cm 이하 / 내부 마감재료", "exp": "11년 서울 기출: 너비 10cm 이하 반자돌림대는 제외."}, {"id": "c43", "part": "기술심의·방염", "type": "cloze", "tag": "p.335 방염성능기준", "q": "방염성능기준: 잔염 {{20초 이내}}, 잔신 {{30초 이내}}, 탄화면적 {{50㎠ 이내}}, 탄화길이 {{20cm 이내}}, 접염 {{3회 이상}}, 최대연기밀도(발연량) {{400 이하}}.", "a": "20초 이내 / 30초 이내 / 50㎠ 이내 / 20cm 이내 / 3회 이상 / 400 이하", "exp": "22년 공개 기출: 500 이하(X) → 400 이하(O). 사용권장 권한자=소방본부장·소방서장."}, {"id": "c44", "part": "기술심의·방염", "type": "cloze", "tag": "p.335~336 검사·벌칙", "q": "방염성능검사는 원칙적으로 {{소방청장}}, 설치현장 합판·목재류는 {{시·도지사}}가 실시한다. 거짓 시료 제출·합격표시 위조는 {{300만원 이하 벌금}}이다.", "a": "소방청장 / 시·도지사 / 300만원 이하 벌금", "exp": "방염 조치명령 위반 3년↓/3천만원↓, 방염 미설치 300만원↓ 과태료."}, {"id": "x01", "part": "경보설비", "type": "ox", "tag": "p.312 비상경보", "q": "길이가 500m 이상인 터널은 비상경보설비 설치대상이다.", "a": true, "exp": "비상경보설비는 터널 500m↑, 자동화재탐지설비는 터널 1천m↑."}, {"id": "x02", "part": "경보설비", "type": "ox", "tag": "p.312 비상방송", "q": "지하층의 층수가 3층 이상인 터널 및 지하구는 비상방송설비를 설치하여야 한다.", "a": false, "exp": "터널 및 지하구는 비상방송설비 설치 제외 대상이다."}, {"id": "x03", "part": "경보설비", "type": "ox", "tag": "p.312 누전경보기", "q": "누전경보기는 최대계약전류용량이 100A 이상인 특정소방대상물에 설치한다.", "a": false, "exp": "100A 이상(X) → 100A '초과'(O)."}, {"id": "x04", "part": "경보설비", "type": "ox", "tag": "p.313 자탐", "q": "길이가 500m 이상인 터널은 자동화재탐지설비를 설치하여야 한다.", "a": false, "exp": "자동화재탐지설비는 길이 1,000m 이상인 터널이다."}, {"id": "x05", "part": "경보설비", "type": "ox", "tag": "p.314 자속설비", "q": "방재실 등 화재 수신기 설치 장소에 24시간 화재 감시 인력이 근무하면 자동화재속보설비를 설치하지 않을 수 있다.", "a": true, "exp": "p.314 자동화재속보설비 설치 면제 단서."}, {"id": "x06", "part": "경보설비", "type": "ox", "tag": "p.315 단독경보형", "q": "연면적 400㎡ 미만의 어린이회관은 단독경보형감지기 설치대상이다.", "a": false, "exp": "22년 경력 기출: 400㎡ 미만 '유치원'이지 어린이회관이 아니다."}, {"id": "x07", "part": "경보설비", "type": "ox", "tag": "p.315 시각경보기", "q": "리튬1차 전지공장은 가스누설경보기와 시각경보기의 공통 설치대상이다.", "a": false, "exp": "리튬1차 전지공장은 시각경보기 설치대상에만 명시되어 있다."}, {"id": "x08", "part": "피난·소화용수", "type": "ox", "tag": "p.316 피난기구", "q": "피난기구는 노유자시설 중 피난층이 아닌 지상 1층과 지상 2층에도 설치하여야 한다.", "a": true, "exp": "일반 건물은 지상 1·2층 제외지만 노유자시설(피난층 아닌 1·2층)은 예외적으로 설치 필수."}, {"id": "x09", "part": "피난·소화용수", "type": "ox", "tag": "p.317 인명구조기구", "q": "지하층 포함 5층 이상 병원 용도 층에는 방열복(방화복), 인공소생기 및 공기호흡기를 모두 설치하여야 한다.", "a": false, "exp": "병원은 방열복(방화복)+공기호흡기만(인공소생기 제외). 인공소생기 포함은 7층↑ 관광호텔."}, {"id": "x10", "part": "피난·소화용수", "type": "ox", "tag": "p.317 공기호흡기", "q": "호스릴 이산화탄소소화설비를 설치해야 하는 특정소방대상물은 공기호흡기 설치대상이다.", "a": false, "exp": "21년 경력 기출: 호스릴 이산화탄소소화설비는 제외."}, {"id": "x11", "part": "피난·소화용수", "type": "ox", "tag": "p.318 유도등", "q": "터널은 피난구유도등, 통로유도등 및 유도표지 설치 제외 대상이다.", "a": true, "exp": "가축 직접 사육 축사와 터널은 제외."}, {"id": "x12", "part": "피난·소화용수", "type": "ox", "tag": "p.319 상수도소화용수", "q": "상수도소화용수설비 대지경계선 180m 이내에 지름 75mm 이상 배수관이 없으면 소화수조 또는 저수조를 설치한다.", "a": true, "exp": "p.319 핵심 숫자: 180m 이내 / 지름 75mm 이상."}, {"id": "x13", "part": "소화활동·총정리", "type": "ox", "tag": "p.320 제연설비", "q": "제연설비는 지하상가 연면적 1천㎡ 이상, 무대부 바닥면적 200㎡ 이상, 영화상영관 수용인원 100명 이상에 설치한다.", "a": true, "exp": "22년 경력 기출 정답 조합."}, {"id": "x14", "part": "소화활동·총정리", "type": "ox", "tag": "p.321 연결살수", "q": "지상에 노출된 가스탱크 용량이 30톤 이상이면 상수도소화용수설비를, 100톤 이상이면 연결살수설비를 설치한다.", "a": false, "exp": "반대! 30톤↑ = 연결살수설비, 100톤↑ = 상수도소화용수설비."}, {"id": "x15", "part": "소화활동·총정리", "type": "ox", "tag": "p.322 무선통신", "q": "층수가 30층 이상인 특정소방대상물은 지하층을 제외한 전 층에 무선통신보조설비를 설치한다.", "a": false, "exp": "30층 이상 건축물은 '16층 이상의 부분' 모든 층에 설치."}, {"id": "x16", "part": "소화활동·총정리", "type": "ox", "tag": "p.322 연소방지", "q": "연소방지설비는 모든 지하구에 설치하여야 한다.", "a": false, "exp": "전력 또는 통신사업용 지하구에만 해당."}, {"id": "x17", "part": "소화활동·총정리", "type": "ox", "tag": "p.324 기계식주차", "q": "기계장치에 의한 주차시설 20대 미만은 지붕과 외벽 유무와 관계없이 연결살수설비를 설치한다.", "a": false, "exp": "지붕과 외벽이 있는 경우에 한하여 설치."}, {"id": "x18", "part": "임시소방·내용연수", "type": "ox", "tag": "p.325 임시소방", "q": "누전경보기는 대통령령으로 정하는 임시소방시설 7종에 포함된다.", "a": false, "exp": "7종(소·간·비·간·가·조·화)에 누전경보기는 없음."}, {"id": "x19", "part": "임시소방·내용연수", "type": "ox", "tag": "p.326 설치규모", "q": "간이소화장치는 연면적 2천㎡ 이상, 비상경보장치는 연면적 300㎡ 이상 공사현장에 설치한다.", "a": false, "exp": "25년 기출: 간이소화장치는 연 3천㎡↑(지·무·4층↑ 600㎡↑), 비상경보장치는 연 400㎡↑(지·무 150㎡↑)."}, {"id": "x20", "part": "임시소방·내용연수", "type": "ox", "tag": "p.327 유사소방", "q": "화재위험작업 현장에 비상방송설비나 자동화재탐지설비를 기준에 맞게 설치·관리하면 비상경보장치를 설치한 것으로 본다.", "a": true, "exp": "p.327 유사 소방시설 대체 인정표."}, {"id": "x21", "part": "임시소방·내용연수", "type": "ox", "tag": "p.328 내용연수", "q": "내용연수를 설정해야 하는 소방용품은 강화액 소화약제를 사용하는 소화기이며 내용연수는 10년이다.", "a": false, "exp": "강화액(X) → '분말형태의 소화약제'(O), 내용연수 10년."}, {"id": "x22", "part": "기술심의·방염", "type": "ox", "tag": "p.329 위원회", "q": "지방소방기술심의위원회 위원장은 소방본부장 또는 소방서장이 해당 위원 중에서 위촉한다.", "a": false, "exp": "지방위원회 위원장은 '시·도지사'가 해당 위원 중에서 위촉."}, {"id": "x23", "part": "기술심의·방염", "type": "ox", "tag": "p.332 화재안전기준", "q": "화재안전기준의 연구·개발 및 보급 업무는 한국소방안전원장이 수행하여야 한다.", "a": false, "exp": "소방청장이 수행하여야 한다."}, {"id": "x24", "part": "기술심의·방염", "type": "ox", "tag": "p.333 방염대상", "q": "운동시설 중 수영장은 방염성능기준 이상의 실내장식물을 설치해야 하는 특정소방대상물이다.", "a": false, "exp": "19년 공개 기출: 운동시설 중 수영장은 제외."}, {"id": "x25", "part": "기술심의·방염", "type": "ox", "tag": "p.334 방염물품", "q": "두께가 2mm 미만인 종이벽지는 제조·가공 방염대상물품에서 제외된다.", "a": true, "exp": "2mm 이상 종이류는 내부 부착물품으로 방염 대상."}, {"id": "x26", "part": "기술심의·방염", "type": "ox", "tag": "p.335~336 방염", "q": "방염성능기준상 발연량 최대연기밀도는 500 이하이고, 방염성능검사에 거짓 시료를 제출하면 300만원 이하 과태료이다.", "a": false, "exp": "최대연기밀도는 400 이하이며, 거짓 시료 제출은 300만원 이하 '벌금'이다."}];
+  const SUMMARY = [{"part": "경보설비", "topic": "비상경보 (p.312)", "text": "연 400㎡↑ / 지·무 150(공연 100) / 터널 500m↑ / 옥내작업장 50명↑ / 지하주차 200㎡↓ 모든층"}, {"part": "경보설비", "topic": "비상방송·누전 (p.312)", "text": "비상방송: 연 3천5백㎡↑·11층↑·지하 3층↑(터널·지하구 제외) | 누전: 100A 초과+비내화 철망"}, {"part": "경보설비", "topic": "자탐설비 (p.313)", "text": "6층↑ / APT·숙박·기숙 / 노유자 400 / 위근의·복합·장례 600 / 판운업창 1천 / 교육수련 2천 / 터널 1천m / 특수 500배 / 지하주차 200↑"}, {"part": "경보설비", "topic": "알림·속보 (p.314)", "text": "화재알림: 전통시장 | 자속: 노유자생활·전통시장·목조문화·입원실 의원·조산산후·수련(숙박)·노유자·정신재활(500㎡↑층) / 24H 감시 면제"}, {"part": "경보설비", "topic": "단독·시각·가스·통합 (p.315~316)", "text": "단독: 기숙·합숙 2천↓/수련 100↓/유치원 400↓/연립·다세대 연동형 | 시각: 리튬1차 포함 | 가스: +수공 | 통합감시: 지하구"}, {"part": "피난·소화용수", "topic": "피난기구 (p.316)", "text": "제외: 피난층·1·2층(노유자 제외)·11층↑·가스·터널·지하구"}, {"part": "피난·소화용수", "topic": "인명구조기구 (p.317)", "text": "7층↑ 관광호텔(방+인+공) | 5층↑ 병원(방+공) | 공기호흡기: 수용 100명↑(영화·대규모·지하역사·지하상가)·CO2(호스릴 제외)"}, {"part": "피난·소화용수", "topic": "유도등·조명등 (p.318~319)", "text": "유도등 제외: 축사·터널 | 비상조명: 5층+3천/지·무 450/터널 500m | 휴대용: 숙박·100명↑ 영화·대규모·지하역사·지하상가"}, {"part": "피난·소화용수", "topic": "상수도소화용수 (p.319)", "text": "연 5천㎡↑ / 지상 가스탱크 100톤↑ / 폐기물재활용·처분 | 180m 이내 75mm 배수관 없으면 소화수조·저수조"}, {"part": "소화활동·총정리", "topic": "제연·연결송수 (p.320)", "text": "제연: 무대 200/영화 100명/지무 1천/지하상가 1천 | 연결송수: 5층+6천/7층↑/지 3층+1천/터널 500m"}, {"part": "소화활동·총정리", "topic": "연결살수·콘센트 (p.321)", "text": "연결살수: 지하 150(학교·APT 700)/가스탱크 30톤↑/판·운·물류 1천 | 비상콘센트: 11층↑/지삼천/터널 500m"}, {"part": "소화활동·총정리", "topic": "무선·연소방지 (p.322)", "text": "무선통신: 지하상가 1천/터널 500m/지하층 3천/지삼천/30층↑의 16층↑ | 연소방지: 전력·통신 지하구"}, {"part": "소화활동·총정리", "topic": "주차장·터널·특수 (p.323~324)", "text": "터널 500m(5종)·1천m(옥내·자탐) | 특수 500(자탐)·750(옥내외)·1천(SP) | 주차 200↑ 물분무/200↓ 연결살수 / 기계식 20대 기준"}, {"part": "임시소방·내용연수", "topic": "임시소방 7종·벌칙 (p.324~326)", "text": "소·간·비·간·가·조·화(공사시공자) | 미설치 300만↓ 과태료, 명령위반 3년↓·3천↓ | 간이소화 3천/600, 비상경보 400/150, 방화포 용접용단"}, {"part": "임시소방·내용연수", "topic": "유사시설·금지·내용연수 (p.327~328)", "text": "대체: 간이소화↔옥내·소화기 / 비상경보↔방송·자탐 / 간이피난↔유도등·조명 | 폐·주·용·변 300만↓ 과태료 | 분말소화기 10년"}, {"part": "기술심의·방염", "topic": "기술심의위원회 (p.329~331)", "text": "중앙 60명↓(회의 6~12, 10만↑ 하자, 청장) / 지방 5~9명(10만↓ 하자, 시·도지사) / 임기 2년 1회 연임 | 평가단 50명↓(6~8)"}, {"part": "기술심의·방염", "topic": "방염 대상·물품 (p.333~334)", "text": "근의 한치 조산 체공종·노숙의 수다·11층↑(APT 제외), 수영장 제외 | 2mm↓ 종이벽지·가구류·10cm↓ 반자돌림대·내부마감재 제외"}, {"part": "기술심의·방염", "topic": "방염 기준·검사·벌칙 (p.335~336)", "text": "잔염 20초·잔신 30초·면적 50㎠·길이 20cm·접염 3회·발연 400↓ | 검사: 청장(현장 합판·목재 시·도지사) | 위조·거짓시료 300만↓ 벌금"}];
+
+  const PARTS = ["전체", ...Array.from(new Set(CARDS.map(c => c.part)))];
+
+  let state = loadState();
+  let activeTab = "flashcard";
+  let partFilter = "전체";
+  let typeFilter = "all";
+  let reviewOnly = false;
+  let masteredOnly = false;
+  let order = CARDS.map(c => c.id);
+  let curIndex = 0;
+  let isFlipped = false;
+
+  let oxOrder = CARDS.filter(c => c.type === "ox").map(c => c.id);
+  let oxIndex = 0;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return { ratings: {}, oxAnswers: {} };
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function renderBlankText(text) {
+    return escapeHtml(text).replace(/\{\{([^}]+)\}\}/g, '<span class="blank">?</span>');
+  }
+  function renderRevealedText(text) {
+    return escapeHtml(text).replace(/\{\{([^}]+)\}\}/g, '<strong style="color:#15803d;background:#dcfce7;padding:0 5px;border-radius:4px;">$1</strong>');
+  }
+
+  function isReviewNeeded(id) {
+    const r = state.ratings[id];
+    const ox = state.oxAnswers[id];
+    if (r === "again" || r === "hard") return true;
+    if (ox && ox.correct === false && r !== "good" && r !== "easy") return true;
+    return false;
+  }
+  function isMastered(id) {
+    const r = state.ratings[id];
+    return r === "good" || r === "easy";
+  }
+
+  function getFilteredCards() {
+    const byId = new Map(CARDS.map(c => [c.id, c]));
+    return order
+      .map(id => byId.get(id))
+      .filter(c => {
+        if (!c) return false;
+        if (partFilter !== "전체" && c.part !== partFilter) return false;
+        if (typeFilter !== "all" && c.type !== typeFilter) return false;
+        if (reviewOnly && !isReviewNeeded(c.id)) return false;
+        if (masteredOnly && !isMastered(c.id)) return false;
+        return true;
+      });
+  }
+
+  function getFilteredOx() {
+    const byId = new Map(CARDS.map(c => [c.id, c]));
+    return oxOrder
+      .map(id => byId.get(id))
+      .filter(c => {
+        if (!c || c.type !== "ox") return false;
+        if (partFilter !== "전체" && c.part !== partFilter) return false;
+        if (reviewOnly && !isReviewNeeded(c.id)) return false;
+        return true;
+      });
+  }
+
+  function updateStats() {
+    const list = activeTab === "ox" ? getFilteredOx() : getFilteredCards();
+    const idx = activeTab === "ox" ? oxIndex : curIndex;
+    document.getElementById("statCurrent").textContent = list.length ? `${Math.min(idx + 1, list.length)} / ${list.length}` : "0 / 0";
+
+    const mastered = CARDS.filter(c => isMastered(c.id)).length;
+    const review = CARDS.filter(c => isReviewNeeded(c.id)).length;
+    document.getElementById("statMastered").textContent = mastered;
+    document.getElementById("statReview").textContent = review;
+
+    const oxEntries = Object.values(state.oxAnswers);
+    if (oxEntries.length === 0) {
+      document.getElementById("statOxRate").textContent = "-";
+    } else {
+      const ok = oxEntries.filter(x => x.correct).length;
+      document.getElementById("statOxRate").textContent = `${Math.round(ok / oxEntries.length * 100)}%`;
+    }
+  }
+
+  function renderPartChips() {
+    const wrap = document.getElementById("partChips");
+    wrap.innerHTML = "";
+    PARTS.forEach(p => {
+      const btn = document.createElement("button");
+      btn.className = "chip" + (partFilter === p ? " active" : "");
+      btn.textContent = p;
+      btn.addEventListener("click", () => {
+        partFilter = p;
+        curIndex = 0; oxIndex = 0; isFlipped = false;
+              renderPartChips();
+        renderAll();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderFlashcard() {
+    const list = getFilteredCards();
+    const box = document.getElementById("cardContainer");
+    const rateRow = document.getElementById("rateRow");
+    const navRow = document.getElementById("navRow");
+
+    if (list.length === 0) {
+      document.getElementById("progressBar").style.width = "0%";
+      box.innerHTML = `<div class="empty-state">조건에 맞는 카드가 없습니다.<br>필터를 조정하거나 복습 필요만 보기를 해제해 보세요.</div>`;
+      rateRow.classList.add("hidden");
+      navRow.classList.add("hidden");
+      return;
+    }
+
+    if (curIndex >= list.length) curIndex = 0;
+    if (curIndex < 0) curIndex = list.length - 1;
+    const card = list[curIndex];
+    const pct = ((curIndex + 1) / list.length) * 100;
+    document.getElementById("progressBar").style.width = pct + "%";
+
+    rateRow.classList.remove("hidden");
+    navRow.classList.remove("hidden");
+
+    let statusBadge = "";
+    if (isMastered(card.id)) statusBadge = `<span class="badge status-done">암기 완료</span>`;
+    else if (isReviewNeeded(card.id)) statusBadge = `<span class="badge status-review">복습 필요</span>`;
+
+    const typeLabel = card.type === "ox" ? "O/X" : "빈칸(Cloze)";
+    const typeClass = card.type === "ox" ? "badge type-ox" : "badge";
+
+    let bodyHtml = "";
+    if (!isFlipped) {
+      const qHtml = card.type === "cloze" ? renderBlankText(card.q) : escapeHtml(card.q);
+      bodyHtml = `
+        <div class="q-text">${qHtml}</div>
+        <div class="tap-hint">카드를 탭하거나 [뒤집기]를 눌러 정답 확인</div>
+      `;
+    } else {
+      const qHtml = card.type === "cloze" ? renderRevealedText(card.q) : escapeHtml(card.q);
+      const ansText = card.type === "ox" ? (card.a ? "O (맞음)" : "X (틀림)") : escapeHtml(card.a);
+      bodyHtml = `
+        <div class="q-text">${qHtml}</div>
+        <div class="answer-box">
+          <div class="answer-label">정답</div>
+          <div class="answer-text">${ansText}</div>
+        </div>
+        ${card.exp ? `<div class="explain-text">${escapeHtml(card.exp)}</div>` : ""}
+      `;
+    }
+
+    box.innerHTML = `
+      <div class="card-box ${isFlipped ? "flipped" : ""}" id="activeCard">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge">${escapeHtml(card.part)}</span>
+            <span class="${typeClass}">${typeLabel}</span>
+            ${card.tag ? `<span class="badge tag">${escapeHtml(card.tag)}</span>` : ""}
+          </div>
+          ${statusBadge}
+        </div>
+        <div class="card-body">${bodyHtml}</div>
+      </div>
+    `;
+    document.getElementById("activeCard").addEventListener("click", () => {
+      isFlipped = !isFlipped;
+      renderFlashcard();
+    });
+    document.getElementById("flipBtn").textContent = isFlipped ? "문제 보기" : "뒤집기";
+    document.getElementById("prevBtn").disabled = list.length <= 1;
+    document.getElementById("nextBtn").disabled = list.length <= 1;
+  }
+
+  function renderOx() {
+    const list = getFilteredOx();
+    const wrap = document.getElementById("oxContainer");
+    const navRow = document.getElementById("oxNavRow");
+
+    if (list.length === 0) {
+      wrap.innerHTML = `<div class="empty-state">조건에 맞는 O/X 문제가 없습니다.<br>필터를 조정해 보세요.</div>`;
+      navRow.classList.add("hidden");
+      return;
+    }
+    navRow.classList.remove("hidden");
+    if (oxIndex >= list.length) oxIndex = 0;
+    if (oxIndex < 0) oxIndex = list.length - 1;
+    const card = list[oxIndex];
+    const saved = state.oxAnswers[card.id];
+
+    let oClass = "ox-btn o-btn";
+    let xClass = "ox-btn x-btn";
+    let feedbackHtml = "";
+    if (saved) {
+      if (saved.choice === true) oClass += saved.correct ? " selected-correct" : " selected-wrong";
+      if (saved.choice === false) xClass += saved.correct ? " selected-correct" : " selected-wrong";
+      const cls = saved.correct ? "correct" : "wrong";
+      const ansWord = card.a ? "O" : "X";
+      feedbackHtml = `
+        <div class="ox-feedback ${cls}">
+          <strong>${saved.correct ? "정답입니다!" : `오답입니다. 정답은 ${ansWord}입니다.`}</strong><br>
+          ${escapeHtml(card.exp || "")}
+        </div>
+      `;
+    }
+
+    wrap.innerHTML = `
+      <div class="ox-card">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge">${escapeHtml(card.part)}</span>
+            <span class="badge type-ox">O/X ${oxIndex + 1} / ${list.length}</span>
+            ${card.tag ? `<span class="badge tag">${escapeHtml(card.tag)}</span>` : ""}
+          </div>
+          ${saved ? `<button class="chip" id="oxRetryOne">다시 풀기</button>` : ""}
+        </div>
+        <div class="q-text" style="margin:10px 0 6px;">${escapeHtml(card.q)}</div>
+        <div class="ox-buttons">
+          <button class="${oClass}" id="chooseO" ${saved ? "disabled" : ""}>O</button>
+          <button class="${xClass}" id="chooseX" ${saved ? "disabled" : ""}>X</button>
+        </div>
+        ${feedbackHtml}
+      </div>
+    `;
+
+    if (!saved) {
+      document.getElementById("chooseO").addEventListener("click", () => answerOx(card, true));
+      document.getElementById("chooseX").addEventListener("click", () => answerOx(card, false));
+    } else {
+      document.getElementById("oxRetryOne").addEventListener("click", () => {
+        delete state.oxAnswers[card.id];
+        saveState();
+        renderAll();
+      });
+    }
+    document.getElementById("oxPrevBtn").disabled = list.length <= 1;
+    document.getElementById("oxNextBtn").disabled = list.length <= 1;
+  }
+
+  function answerOx(card, choice) {
+    const correct = (choice === card.a);
+    state.oxAnswers[card.id] = { choice, correct };
+    if (!correct) state.ratings[card.id] = "again";
+    else if (state.ratings[card.id] !== "easy") state.ratings[card.id] = "good";
+    saveState();
+    renderAll();
+  }
+
+  function renderSummary() {
+    const q = (document.getElementById("summarySearch").value || "").trim().toLowerCase();
+    const tbody = document.getElementById("summaryBody");
+    const rows = SUMMARY.filter(r => {
+      if (partFilter !== "전체" && r.part !== partFilter) return false;
+      if (!q) return true;
+      return (r.part + " " + r.topic + " " + r.text).toLowerCase().includes(q);
+    });
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td><span class="pill">${escapeHtml(r.part)}</span></td>
+        <td><strong>${escapeHtml(r.topic)}</strong></td>
+        <td>${escapeHtml(r.text)}</td>
+      </tr>
+    `).join("") || `<tr><td colspan="3" style="text-align:center;color:#64748b;padding:24px;">검색 결과가 없습니다.</td></tr>`;
+  }
+
+  function renderAll() {
+    document.getElementById("tabFlashcard").classList.toggle("hidden", activeTab !== "flashcard");
+    document.getElementById("tabOx").classList.toggle("hidden", activeTab !== "ox");
+    document.getElementById("tabSummary").classList.toggle("hidden", activeTab !== "summary");
+    document.getElementById("typeFilterGroup").classList.toggle("hidden", activeTab !== "flashcard");
+
+    if (activeTab === "flashcard") renderFlashcard();
+    else if (activeTab === "ox") renderOx();
+    else renderSummary();
+
+    updateStats();
+    if (typeof syncStatActive === "function") syncStatActive();
+  }
+
+  // Tab events
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeTab = btn.dataset.tab;
+      renderAll();
+    });
+  });
+
+  // Type chips
+  document.querySelectorAll("[data-type]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-type]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      typeFilter = btn.dataset.type;
+      curIndex = 0; isFlipped = false;
+      renderAll();
+    });
+  });
+
+  document.getElementById("reviewOnlyBtn").addEventListener("click", (e) => {
+    reviewOnly = !reviewOnly;
+    if (reviewOnly) masteredOnly = false;
+    e.currentTarget.classList.toggle("active", reviewOnly);
+    curIndex = 0; oxIndex = 0; isFlipped = false;
+    renderAll();
+  });
+
+  document.getElementById("shuffleBtn").addEventListener("click", () => {
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    for (let i = oxOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [oxOrder[i], oxOrder[j]] = [oxOrder[j], oxOrder[i]];
+    }
+    curIndex = 0; oxIndex = 0; isFlipped = false;
+    renderAll();
+  });
+
+  // Rating buttons
+  document.querySelectorAll("[data-rate]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      const card = list[curIndex];
+      state.ratings[card.id] = btn.dataset.rate;
+      saveState();
+      if (curIndex < list.length - 1) curIndex++;
+      isFlipped = false;
+      renderAll();
+    });
+  });
+
+  // Nav buttons
+  document.getElementById("flipBtn").addEventListener("click", () => { isFlipped = !isFlipped; renderFlashcard(); });
+  document.getElementById("prevBtn").addEventListener("click", () => { curIndex--; isFlipped = false; renderAll(); });
+  document.getElementById("nextBtn").addEventListener("click", () => { curIndex++; isFlipped = false; renderAll(); });
+  document.getElementById("oxPrevBtn").addEventListener("click", () => { oxIndex--; renderAll(); });
+  document.getElementById("oxNextBtn").addEventListener("click", () => { oxIndex++; renderAll(); });
+  document.getElementById("summarySearch").addEventListener("input", renderSummary);
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if (confirm("저장된 학습 기록(암기 상태·O/X 정답률)을 모두 초기화할까요?")) {
+      state = { ratings: {}, oxAnswers: {} };
+      saveState();
+      curIndex = 0; oxIndex = 0; isFlipped = false;
+      renderAll();
+    }
+  });
+
+  function syncStatActive() {
+    const cAll = document.getElementById("statCardCurrent");
+    const cMst = document.getElementById("statCardMastered");
+    const cRev = document.getElementById("statCardReview");
+    const cOx = document.getElementById("statCardOx");
+    if (cAll) cAll.classList.toggle("stat-active", activeTab === "flashcard" && !reviewOnly && !masteredOnly);
+    if (cMst) cMst.classList.toggle("stat-active-good", activeTab === "flashcard" && masteredOnly);
+    if (cRev) cRev.classList.toggle("stat-active-bad", activeTab === "flashcard" && reviewOnly);
+    if (cOx) cOx.classList.toggle("stat-active", activeTab === "ox");
+    const revBtn = document.getElementById("reviewOnlyBtn");
+    if (revBtn) revBtn.classList.toggle("active", reviewOnly);
+  }
+  function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  }
+  document.getElementById("statCardCurrent").addEventListener("click", () => {
+    switchTab("flashcard");
+    reviewOnly = false;
+    masteredOnly = false;
+    curIndex = 0; isFlipped = false;
+    renderAll();
+  });
+  document.getElementById("statCardMastered").addEventListener("click", () => {
+    switchTab("flashcard");
+    masteredOnly = !masteredOnly;
+    if (masteredOnly) reviewOnly = false;
+    curIndex = 0; isFlipped = false;
+    renderAll();
+  });
+  document.getElementById("statCardReview").addEventListener("click", () => {
+    switchTab("flashcard");
+    reviewOnly = !reviewOnly;
+    if (reviewOnly) masteredOnly = false;
+    curIndex = 0; isFlipped = false;
+    renderAll();
+  });
+  document.getElementById("statCardOx").addEventListener("click", () => {
+    masteredOnly = false;
+    switchTab("ox");
+    oxIndex = 0;
+    renderAll();
+  });
+  renderPartChips();
+  renderAll();
+})();
+</script>
+</body>
+</html>
