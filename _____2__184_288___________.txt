@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>화재예방 (2권 p.184~288) 심화 복습 플래시카드</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --accent: #0f172a;
+    --good: #16a34a;
+    --good-soft: #f0fdf4;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --bad: #dc2626;
+    --bad-soft: #fef2f2;
+    --easy: #0284c7;
+    --easy-soft: #f0f9ff;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 40px;
+  }
+  .container { max-width: 780px; margin: 0 auto; padding: 16px 14px; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 18px 20px;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.22);
+    margin-bottom: 14px;
+  }
+  header h1 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+  header p { margin: 0; font-size: 0.84rem; opacity: 0.9; }
+  .header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .btn-reset {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-reset:hover { background: rgba(255,255,255,0.26); }
+
+  /* 4 Counters */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    font: inherit;
+    width: 100%;
+    transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .stat-card:hover { border-color: #94a3b8; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1); }
+  .stat-card:active { transform: scale(0.97); }
+  .stat-card.stat-active { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18); }
+  .stat-card.stat-active-good { border-color: var(--good); background: var(--good-soft); box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2); }
+  .stat-card.stat-active-bad { border-color: var(--bad); background: var(--bad-soft); box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2); }
+  .stat-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+  .stat-val { font-size: 1.08rem; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
+  .stat-val.good { color: var(--good); }
+  .stat-val.bad { color: var(--bad); }
+  .stat-val.blue { color: var(--primary); }
+
+  /* 3 Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #e2e8f0;
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    gap: 4px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 9px 6px;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+  }
+
+  /* Filter Panel */
+  .filters {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .filter-group { margin-bottom: 8px; }
+  .filter-group:last-child { margin-bottom: 0; }
+  .filter-title { font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; display: block; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chip {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: #334155;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .chip.toggle-review.active {
+    background: var(--bad);
+    border-color: var(--bad);
+    color: #fff;
+  }
+  .chip.shuffle-btn {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .chip.shuffle-btn:active { transform: scale(0.96); }
+
+  /* Card Area */
+  .progress-wrap {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #16a34a);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .card-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    min-height: 270px;
+    padding: 20px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .card-box:hover { border-color: #cbd5e1; }
+  .card-box.flipped { background: #fcfdff; border-color: #93c5fd; }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .badge.type-ox { background: #f3e8ff; color: #7e22ce; }
+  .badge.status-done { background: var(--good-soft); color: var(--good); }
+  .badge.status-review { background: var(--bad-soft); color: var(--bad); }
+  .badge.tag { background: #f1f5f9; color: #475569; }
+  .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    padding: 6px 0 12px;
+  }
+  .q-text {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.65;
+    word-break: keep-all;
+  }
+  .blank {
+    display: inline-block;
+    min-width: 68px;
+    padding: 0 8px;
+    margin: 0 2px;
+    border-bottom: 2.5px solid var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 4px 4px 0 0;
+    font-weight: 800;
+    text-align: center;
+  }
+  .answer-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--good-soft);
+    border: 1px solid #bbf7d0;
+  }
+  .answer-label { font-size: 0.72rem; font-weight: 800; color: var(--good); margin-bottom: 4px; text-transform: uppercase; }
+  .answer-text { font-size: 1.02rem; font-weight: 800; color: #14532d; word-break: keep-all; }
+  .explain-text {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #334155;
+    background: #f8fafc;
+    border-left: 3px solid var(--primary);
+    padding: 8px 10px;
+    border-radius: 0 8px 8px 0;
+    word-break: keep-all;
+  }
+  .tap-hint {
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* Rating Buttons */
+  .rate-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .rate-btn {
+    border: 1px solid transparent;
+    border-radius: 11px;
+    padding: 10px 4px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+  }
+  .rate-btn:active { transform: scale(0.96); }
+  .rate-btn small { display: block; font-size: 0.68rem; font-weight: 600; opacity: 0.85; margin-top: 2px; }
+  .rate-again { background: var(--bad-soft); color: var(--bad); border-color: #fecaca; }
+  .rate-hard { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
+  .rate-good { background: var(--good-soft); color: var(--good); border-color: #bbf7d0; }
+  .rate-easy { background: var(--easy-soft); color: var(--easy); border-color: #bae6fd; }
+
+  /* Nav Buttons */
+  .nav-row {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .nav-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 11px;
+    padding: 11px 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .nav-btn.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* O/X Quiz */
+  .ox-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+  }
+  .ox-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .ox-btn {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 10px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.15s ease;
+  }
+  .ox-btn.o-btn { color: var(--primary); border-color: #bfdbfe; background: #eff6ff; }
+  .ox-btn.x-btn { color: var(--bad); border-color: #fecaca; background: #fef2f2; }
+  .ox-btn.selected-correct { background: var(--good); color: #fff; border-color: var(--good); }
+  .ox-btn.selected-wrong { background: var(--bad); color: #fff; border-color: var(--bad); }
+  .ox-btn:disabled { cursor: default; opacity: 0.92; }
+  .ox-feedback {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    word-break: keep-all;
+  }
+  .ox-feedback.correct { background: var(--good-soft); border: 1px solid #bbf7d0; color: #14532d; }
+  .ox-feedback.wrong { background: var(--bad-soft); border: 1px solid #fecaca; color: #7f1d1d; }
+
+  /* Summary Table */
+  .search-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 0.88rem;
+    margin-bottom: 10px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    box-shadow: var(--shadow);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 520px; }
+  th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: #f8fafc; font-weight: 800; color: #334155; position: sticky; top: 0; }
+  tr:last-child td { border-bottom: none; }
+  .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: #eef2ff; color: #3730a3; white-space: nowrap; }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 16px;
+    background: var(--surface);
+    border: 1px dashed #cbd5e1;
+    border-radius: 16px;
+    color: var(--muted);
+  }
+  .hidden { display: none !important; }
+  @media (max-width: 480px) {
+    .stats { gap: 6px; }
+    .stat-label { font-size: 0.67rem; }
+    .stat-val { font-size: 0.96rem; }
+    .q-text { font-size: 1rem; }
+    .card-box { padding: 16px; min-height: 245px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-row">
+      <div>
+        <h1>화재예방 (2권 p.184~288) 심화 복습 플래시카드</h1>
+        <p>특별관리·안전진단·자격/응시·벌칙/과태료·청문·성능/내진/허가동의 (Cloze 48 + O/X 32)</p>
+      </div>
+      <button class="btn-reset" id="resetBtn">초기화</button>
+    </div>
+  </header>
+
+  <section class="stats">
+    <button type="button" class="stat-card" id="statCardCurrent" title="전체 카드 보기">
+      <div class="stat-label">현재 카드</div>
+      <div class="stat-val blue" id="statCurrent">0 / 0</div>
+    </button>
+    <button type="button" class="stat-card" id="statCardMastered" title="암기 완료 카드만 보기">
+      <div class="stat-label">암기 완료</div>
+      <div class="stat-val good" id="statMastered">0</div>
+    </button>
+    <button type="button" class="stat-card" id="statCardReview" title="복습 필요 카드만 보기">
+      <div class="stat-label">복습 필요</div>
+      <div class="stat-val bad" id="statReview">0</div>
+    </button>
+    <button type="button" class="stat-card" id="statCardOx" title="O/X 퀴즈 탭으로 이동">
+      <div class="stat-label">O/X 정답률</div>
+      <div class="stat-val" id="statOxRate">-</div>
+    </button>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="flashcard">플래시카드</button>
+    <button class="tab-btn" data-tab="ox">O/X 퀴즈</button>
+    <button class="tab-btn" data-tab="summary">전체 요약표</button>
+  </nav>
+
+  <section class="filters" id="filterPanel">
+    <div class="filter-group">
+      <span class="filter-title">파트 필터</span>
+      <div class="chip-row" id="partChips"></div>
+    </div>
+    <div class="filter-group" id="typeFilterGroup">
+      <span class="filter-title">유형 및 보기</span>
+      <div class="chip-row">
+        <button class="chip active" data-type="all">전체 유형</button>
+        <button class="chip" data-type="cloze">빈칸(Cloze)</button>
+        <button class="chip" data-type="ox">O/X</button>
+        <button class="chip toggle-review" id="reviewOnlyBtn">복습 필요만</button>
+        <button class="chip shuffle-btn" id="shuffleBtn">순서 섞기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1: Flashcards -->
+  <main id="tabFlashcard">
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div id="cardContainer"></div>
+    <div class="rate-row" id="rateRow">
+      <button class="rate-btn rate-again" data-rate="again">다시<small>복습 필요</small></button>
+      <button class="rate-btn rate-hard" data-rate="hard">어려움<small>복습 필요</small></button>
+      <button class="rate-btn rate-good" data-rate="good">좋음<small>암기 완료</small></button>
+      <button class="rate-btn rate-easy" data-rate="easy">쉬움<small>암기 완료</small></button>
+    </div>
+    <div class="nav-row" id="navRow">
+      <button class="nav-btn" id="prevBtn">이전</button>
+      <button class="nav-btn primary" id="flipBtn">뒤집기</button>
+      <button class="nav-btn" id="nextBtn">다음</button>
+    </div>
+  </main>
+
+  <!-- TAB 2: O/X Quiz -->
+  <main id="tabOx" class="hidden">
+    <div id="oxContainer"></div>
+    <div class="nav-row" id="oxNavRow" style="grid-template-columns: 1fr 1fr;">
+      <button class="nav-btn" id="oxPrevBtn">이전 문제</button>
+      <button class="nav-btn primary" id="oxNextBtn">다음 문제</button>
+    </div>
+  </main>
+
+  <!-- TAB 3: Summary Table -->
+  <main id="tabSummary" class="hidden">
+    <input type="text" class="search-input" id="summarySearch" placeholder="키워드 검색 (예: 30일, 소방청장, 과태료, 방염...)">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">파트</th>
+            <th style="width:24%;">주제</th>
+            <th style="width:58%;">핵심 정리</th>
+          </tr>
+        </thead>
+        <tbody id="summaryBody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = "fire_prev_184_288_deep_v1";
+  const CARDS = [{"id": "sp_c01", "part": "특별관리·안전진단", "type": "cloze", "tag": "특별관리시설물", "q": "소방안전 특별관리시설물 지정·관리의 권한자는 {{소방청장}}이며, 전통시장은 점포가 {{500개 이상}}인 곳만 해당한다.", "a": "소방청장 / 500개 이상", "exp": "두문자: 탈 것 + 천명 영화·오 전통·물류 10만 + 문화·산업·기초 + 지·석·천·발·가·공. 전통시장은 점포 500개↑(오 전통), 물류창고는 연면적 10만㎡↑."}, {"id": "sp_c02", "part": "특별관리·안전진단", "type": "cloze", "tag": "특별관리시설물", "q": "특별관리시설물 중 영화상영관은 수용인원 {{1,000명 이상}}, 물류창고는 연면적 {{10만㎡ 이상}}인 시설이 해당한다.", "a": "1,000명 이상 / 10만㎡ 이상", "exp": "영화상영관 성능위주설계는 10개↑, 특별관리시설물은 수용인원 1,000명↑! 숫자 혼동 주의."}, {"id": "sp_c03", "part": "특별관리·안전진단", "type": "cloze", "tag": "계획 수립", "q": "소방안전 특별관리 기본계획은 {{소방청장}}이 {{5년마다}} 수립하여 시·도에 통보하고, 시행계획은 {{시·도지사}}가 매년 수립·시행한다.", "a": "소방청장 / 5년마다 / 시·도지사", "exp": "시행계획 결과 통보기한은 다음 연도 1월 31일까지 소방청장에게 통보."}, {"id": "sp_c04", "part": "특별관리·안전진단", "type": "cloze", "tag": "안전진단 대상", "q": "화재예방안전진단 대상 중 공항시설 여객터미널은 연면적 {{1,000㎡ 이상}}, 철도·도시철도·항만·발전소는 연면적 {{5,000㎡ 이상}}이다.", "a": "1,000㎡ 이상 / 5,000㎡ 이상", "exp": "두문자: 탈 것(기타+5천 / 공항+1천) + 지·천·발·가·공 (pdf-542)."}, {"id": "sp_c05", "part": "특별관리·안전진단", "type": "cloze", "tag": "안전진단 대상", "q": "화재예방안전진단 대상 가스공급시설은 가연성 가스 탱크 저장용량 합계 {{100톤 이상}}이거나 저장용량 {{30톤 이상}}인 탱크가 있는 시설이다.", "a": "100톤 이상 / 30톤 이상", "exp": "건축허가등 동의는 지상 노출 가스탱크 100톤↑, 완공검사 현장확인은 1,000톤↑과 비교 암기!"}, {"id": "sp_c06", "part": "특별관리·안전진단", "type": "cloze", "tag": "안전진단 실시", "q": "화재예방안전진단 실시기관은 {{한국소방안전원}} 또는 소방청장이 지정하는 {{화재예방안전진단기관}}이며, 최초 진단은 사용승인·완공검사일부터 {{5년}}이 경과한 날이 속하는 해에 받는다.", "a": "한국소방안전원 / 화재예방안전진단기관 / 5년", "exp": "한국소방산업기술원·한국화재보험협회·국립소방연구원은 실시기관 아님(기출 단골 함정)."}, {"id": "sp_c07", "part": "특별관리·안전진단", "type": "cloze", "tag": "안전등급·주기", "q": "화재예방안전진단 주기: 우수(A) {{6년}}, 양호(B)·보통(C) {{5년}}, 미흡(D)·불량(E) {{4년}}이 경과한 날이 속하는 해에 받는다.", "a": "6년 / 5년 / 4년", "exp": "등급 기준일은 '안전등급을 통보받은 날'. D(미흡)=사용 제한 권고, E(불량)=사용 중단 권고."}, {"id": "sp_c08", "part": "특별관리·안전진단", "type": "cloze", "tag": "안전진단 절차", "q": "화재예방안전진단 절차(3단계): {{위험요인 조사}} → {{위험성 평가}} → {{위험성 감소대책 수립}} 순서로 진행한다.", "a": "위험요인 조사 / 위험성 평가 / 위험성 감소대책 수립", "exp": "두문자: 조·평·감 (pdf-545). 진단을 받은 연도에는 소방훈련·교육과 자체점검을 받은 것으로 봄."}, {"id": "sp_c09", "part": "특별관리·안전진단", "type": "cloze", "tag": "결과 제출", "q": "안전원 또는 진단기관은 진단이 완료된 날부터 {{60일 이내}}에 {{소방본부장·소방서장}}과 {{관계인}}에게 진단결과 보고서를 제출한다.", "a": "60일 이내 / 소방본부장·소방서장 / 관계인", "exp": "미제출 시 300만원 이하 과태료(1개월 미만 100 / 1~3개월 200 / 3개월↑·미제출 300)."}, {"id": "sp_c10", "part": "특별관리·안전진단", "type": "cloze", "tag": "진단기관 지정", "q": "화재예방안전진단기관 지정권자는 {{소방청장}}이며, 신청서 접수 후 {{60일 이내}}에 지정 여부를 결정해야 한다.", "a": "소방청장 / 60일 이내", "exp": "영업은 시·도지사, 기관은 소방청장! 지정기준: 비영리법인·단체, 상근 전문인력(기술사·관리사·분야별 각 1명)."}, {"id": "sp_c11", "part": "특별관리·안전진단", "type": "cloze", "tag": "진단기관 인력", "q": "진단기관 전문인력 중 기사 자격자는 관련 업무경력 {{3년 이상}}, 산업기사 자격자는 {{5년 이상}}이어야 하며, 분야 중 {{기계}} 분야는 제외된다.", "a": "3년 이상 / 5년 이상 / 기계", "exp": "분야: 소방·전기·화공·가스·위험물·건축·교육훈련(소방안전교육사) — 기계분야 별도 X(pdf-562 별표8)."}, {"id": "sp_x01", "part": "특별관리·안전진단", "type": "ox", "tag": "특별관리시설물", "q": "위험물안전관리법상 제조소는 화재예방법의 소방안전 특별관리시설물에 포함된다.", "a": "X", "exp": "제조소는 위험물법 적용 대상이며 특별관리시설물이 아님(기출 21년 경력)."}, {"id": "sp_x02", "part": "특별관리·안전진단", "type": "ox", "tag": "특별관리시설물", "q": "시·도지사는 소방안전 특별관리시행계획 결과를 다음 연도 1월 31일까지 소방청장에게 통보해야 한다.", "a": "O", "exp": "기본계획(소방청장, 5년마다) / 시행계획(시·도지사, 매년, 익년 1월 31일까지 통보)."}, {"id": "sp_x03", "part": "특별관리·안전진단", "type": "ox", "tag": "안전등급·주기", "q": "화재예방안전진단 결과 안전등급이 불량(E)인 경우 안전등급 통보일부터 3년이 경과한 날이 속하는 해에 다시 진단을 받아야 한다.", "a": "X", "exp": "미흡(D)과 불량(E) 모두 '4년'이 경과한 날이 속하는 해에 재진단! (3년 X)"}, {"id": "sp_x04", "part": "특별관리·안전진단", "type": "ox", "tag": "안전진단 의제", "q": "화재예방안전진단을 받은 연도에는 소방훈련·교육과 소방시설법상 자체점검을 받은 것으로 본다.", "a": "O", "exp": "진단 실시 연도에 한해 훈련·교육 및 자체점검 의제(가스 관련 시설 제외)."}, {"id": "sp_x05", "part": "특별관리·안전진단", "type": "ox", "tag": "안전등급 기준", "q": "안전등급 기준에서 '사용 제한 권고'가 필요한 등급은 미흡(D), '사용 중단 권고'가 필요한 등급은 불량(E)이다.", "a": "O", "exp": "D=광범위한 문제·사용 제한 권고, E=중대한 문제·사용 중단 권고(pdf-544)."}, {"id": "sp_x06", "part": "특별관리·안전진단", "type": "ox", "tag": "안전진단 결과", "q": "화재예방안전진단 결과에 따른 보수·보강 조치명령 위반은 1년 이하 징역 또는 1천만원 이하 벌금에 처한다.", "a": "X", "exp": "조치명령 위반은 '3년 이하 징역 또는 3천만원 이하 벌금'! 진단 미수검이 1년/1천만원."}, {"id": "sp_x07", "part": "특별관리·안전진단", "type": "ox", "tag": "진단기관 지정", "q": "화재예방안전진단기관으로 지정받은 자가 한 명의 직원으로 둘 이상의 자격요건을 충족하면 2명의 전문인력으로 인정된다.", "a": "X", "exp": "둘 이상의 자격요건을 충족해도 '1명'의 전문인력으로만 본다(별표 8)."}, {"id": "ql_c01", "part": "자격·교육·응시", "type": "cloze", "tag": "응시자격(경력)", "q": "소방안전관리자 응시자격 중 소방안전관리자 경력 기준(5·5·2): 특급은 1급 {{5년}}(기사 2년·산기 3년), 1급은 2급 {{5년}}, 2급은 3급 {{2년}}이다.", "a": "5년 / 5년 / 2년", "exp": "응시자격 경력표(pdf-561) 핵심 숫자 5·5·2. 선임자격(특급: 기사+5년/산기+7년)과 혼동 주의!"}, {"id": "ql_c02", "part": "자격·교육·응시", "type": "cloze", "tag": "응시자격(경찰·의소)", "q": "경찰공무원·의용소방대원의 소방안전관리자 응시자격 경력: 2급 {{3년 이상}}, 3급 {{2년 이상}}이다.", "a": "3년 이상 / 2년 이상", "exp": "경찰·의소(3·2) / 자체소방대(3·1) / 경호·별정직(2·1) 짝지어 암기!"}, {"id": "ql_c03", "part": "자격·교육·응시", "type": "cloze", "tag": "응시자격(자체·경호)", "q": "자체소방대원 경력은 2급 {{3년}}·3급 {{1년}}, 경호공무원·별정직공무원 경력은 2급 {{2년}}·3급 {{1년}} 이상이다.", "a": "3년 / 1년 / 2년 / 1년", "exp": "노션 메모 '33,22,11 경찰,자체,경호직' → 2급(3·3·2), 3급(2·1·1) 정확히 구분!"}, {"id": "ql_c04", "part": "자격·교육·응시", "type": "cloze", "tag": "응시자격(보조자)", "q": "보조자 경력으로 특급 응시: 특급 보조자 {{10년}} 또는 1급 자격+특·1급 {{7년}} / 1급 응시: 2급 자격+특·1급 {{5년}} 또는 2급 {{7년}}이다.", "a": "10년 / 7년 / 5년 / 7년", "exp": "2급 응시는 특·1·2·3급 보조자 3년, 3급 응시는 특·1·2·3급 보조자 2년."}, {"id": "ql_c05", "part": "자격·교육·응시", "type": "cloze", "tag": "응시자격(학력·비고)", "q": "소방행정학·소방안전공학 석사 이상 학위는 학위만으로 {{1급}} 응시 가능하며, {{1급 2년}} 경력 추가 시 특급 응시가 가능하다.", "a": "1급 / 1급 2년", "exp": "소방안전관리학과 전공·졸업(2급) → +2·3급 2년(1급) → +1급 2년(특급). 대학·고교 6학점=2급, 12학점+2·3급=1급."}, {"id": "ql_c06", "part": "자격·교육·응시", "type": "cloze", "tag": "특급 선임자격", "q": "특급 소방안전관리자 선임자격(시험 미응시): 기술사·관리사, 기사+1급 {{5년}}, 산업기사+1급 {{7년}}, 소방공무원 {{20년 이상}}이다.", "a": "5년 / 7년 / 20년 이상", "exp": "기출 함정: '소방공무원 10년 이상'은 특급 '응시자격'이지 '선임자격'이 아님! 선임자격은 20년↑(pdf-493)."}, {"id": "ql_c07", "part": "자격·교육·응시", "type": "cloze", "tag": "교육·시험 통지", "q": "소방안전관리자 강습교육 공고는 {{20일 전}}, 실무교육 통지 및 자격시험 공고는 {{30일 전}}, 관계인 소방안전교육·불시훈련 통보는 {{10일 전}}이다.", "a": "20일 전 / 30일 전 / 10일 전", "exp": "권한자: 강습·실무·시험 = 소방청장 / 관계인 교육·불시훈련 = 소방본부장·소방서장."}, {"id": "ql_c08", "part": "자격·교육·응시", "type": "cloze", "tag": "최초교육·대행감독", "q": "업무대행 감독 소방안전관리자 및 경력 2년 소방안전관리보조자의 최초교육 기한은 선임 후 {{3개월 이내}}(일반은 6개월 이내)이다.", "a": "3개월 이내", "exp": "위험물 운송자·운반자 실무교육 주기=3년마다 / 개인 실무교육(안전관리자 등)=2년마다 / 다수 대상=연 1회↑(pdf-491)."}, {"id": "ql_x01", "part": "자격·교육·응시", "type": "ox", "tag": "특급 선임자격", "q": "소방공무원으로 10년 이상 근무한 경력이 있으면 별도 시험 없이 특급 소방안전관리자로 선임할 수 있다.", "a": "X", "exp": "10년은 특급 시험 '응시자격'! 시험 없이 선임하려면 소방공무원 '20년 이상' 경력 필요(pdf-493)."}, {"id": "ql_x02", "part": "자격·교육·응시", "type": "ox", "tag": "응시자격(경력)", "q": "자체소방대원으로 2년 이상 근무한 경력이 있으면 2급 소방안전관리자 시험에 응시할 수 있다.", "a": "X", "exp": "자체소방대원 2급 응시자격은 '3년 이상'! 2년 이상은 경호·별정직공무원."}, {"id": "ql_x03", "part": "자격·교육·응시", "type": "ox", "tag": "응시자격(경력)", "q": "경찰공무원 또는 의용소방대원으로 2년 이상 근무하면 3급 소방안전관리자 시험 응시자격이 인정된다.", "a": "O", "exp": "경찰·의소: 3급 2년↑, 2급 3년↑(pdf-561)."}, {"id": "ql_x04", "part": "자격·교육·응시", "type": "ox", "tag": "겸직 금지", "q": "전기·가스·위험물 안전관리자는 특급 및 1급 소방안전관리대상물의 소방안전관리자를 겸할 수 없다(다른 법령 특별규정 제외).", "a": "O", "exp": "전담 필요 대상 = 특급·1급(pdf-491). 겸직 시 300만원 이하 과태료!"}, {"id": "ql_x05", "part": "자격·교육·응시", "type": "ox", "tag": "시험 주기·발표", "q": "소방안전관리자 시험위원 자격 중 교수 경력은 '조교수 이상 + 2년 이상'이다.", "a": "O", "exp": "시험위원 = 소방위↑ / 조교수+2년↑. 반면 손실보상심의회·영향평가심의회·강사·성능위주설계 평가단은 '부교수 이상'."}, {"id": "ql_x06", "part": "자격·교육·응시", "type": "ox", "tag": "강습교육", "q": "업무대행 감독 소방안전관리자의 강습교육 시간은 24시간(3일)이다.", "a": "X", "exp": "업무대행 감독자는 '16시간(2일)'! 24시간(3일)은 3급·건설현장 소방안전관리자."}, {"id": "pn_c01", "part": "벌칙·과태료·처분", "type": "cloze", "tag": "3년/3천만원", "q": "화재예방법 벌칙 {{3년 이하 징역 또는 3천만원 이하 벌금}}: 화재안전조사 조치명령 위반, 선임·업무이행명령 위반, 안전진단 보수·보강 조치명령 위반, {{거짓 진단기관 지정}}이다.", "a": "3년 이하 징역 또는 3천만원 이하 벌금 / 거짓 진단기관 지정", "exp": "법 제50조 제1호~제4호 핵심 4종(pdf-557). 명령 위반 3종 + 사기꾼(거짓 지정)."}, {"id": "pn_c02", "part": "벌칙·과태료·처분", "type": "cloze", "tag": "1년/1천만원", "q": "화재예방법 벌칙 {{1년 이하 징역 또는 1천만원 이하 벌금}}: 화재안전조사 업무방해·비밀누설, {{자격증 대여·알선}}, {{화재예방안전진단 미수검}}이다.", "a": "1년 이하 징역 또는 1천만원 이하 벌금 / 자격증 대여·알선 / 화재예방안전진단 미수검", "exp": "주의: 화재안전조사 비밀누설은 1년/1천, 안전진단·위탁업무 비밀누설은 300만원 이하 벌금!"}, {"id": "pn_c03", "part": "벌칙·과태료·처분", "type": "cloze", "tag": "300만원 벌금", "q": "화재예방법 {{300만원 이하 벌금}}: 화재안전조사 거부·방해·기피, 예방조치 명령 불이행, {{소방안전관리자 미선임}}, 불이익 처우, {{안전진단·위탁업무 비밀누설}} 등이다.", "a": "300만원 이하 벌금 / 소방안전관리자 미선임 / 안전진단·위탁업무 비밀누설", "exp": "비교: 위험물안전관리자 미선임은 1,500만원 이하 벌금!"}, {"id": "pn_c04", "part": "벌칙·과태료·처분", "type": "cloze", "tag": "비밀누설 비교", "q": "법령별 비밀누설 벌칙: 화재안전조사·소방시설법 감독 = {{1년/1천만원}}, 위험물법 출입·검사 = {{1천만원 이하 벌금}}, 일반(진단·위탁 등) = {{300만원 이하 벌금}}이다.", "a": "1년/1천만원 / 1천만원 이하 벌금 / 300만원 이하 벌금", "exp": "위험물법 비밀누설은 징역형 없이 벌금만(1천만원 이하) 규정!"}, {"id": "pn_c05", "part": "벌칙·과태료·처분", "type": "cloze", "tag": "과태료 부과권자", "q": "화재예방법·소방시설법 과태료 부과권자는 {{소방청장, 시·도지사, 소방본부장, 소방서장}} 4명이다.", "a": "소방청장, 시·도지사, 소방본부장, 소방서장", "exp": "기본법·공사업법·위험물법은 소방청장 제외(시·도지사, 본·서장). 화재조사법은 소방관서장·경찰서장."}, {"id": "pn_c06", "part": "벌칙·과태료·처분", "type": "cloze", "tag": "300만원 과태료", "q": "{{300만원 이하 과태료}}: 금지행위 위반, 특급·1급 겸직, 관리업무 미이행, 지도·감독 미이행, {{피난유도 안내정보 미제공}}, 훈련·교육 미실시, {{안전진단 결과 미제출}}이다.", "a": "300만원 이하 과태료 / 피난유도 안내정보 미제공 / 안전진단 결과 미제출", "exp": "법 제52조 제1항(pdf-558). 피난유도 안내정보·훈련 미실시·진단결과 미제출(3개월↑) 모두 1차100/2차200/3차300."}, {"id": "pn_c07", "part": "벌칙·과태료·처분", "type": "cloze", "tag": "200만원 과태료", "q": "{{200만원 이하 과태료}}: 불 사용·특수가연물 기준 위반, 소방설비 설치명령 불이행, {{선임신고 미이행·정보 미게시}}, 건설현장 선임신고 미이행, {{특급·1급 훈련결과 미제출}}이다.", "a": "200만원 이하 과태료 / 선임신고 미이행·정보 미게시 / 특급·1급 훈련결과 미제출", "exp": "불 사용·특수가연물·설치명령 위반은 1·2·3차 모두 200만원 정액!(pdf-564 별표9)"}, {"id": "pn_c08", "part": "벌칙·과태료·처분", "type": "cloze", "tag": "별표9 선임신고", "q": "별표 9 선임신고 지연 과태료(일반·건설현장): 1개월 미만 {{50만원}}, 1~3개월 미만 {{100만원}}, 3개월 이상·미신고 {{200만원}}이다.", "a": "50만원 / 100만원 / 200만원", "exp": "성명 등 미게시는 1차 50 / 2차 100 / 3차 200. 훈련·진단 결과 지연은 100/200/300."}, {"id": "pn_c09", "part": "벌칙·과태료·처분", "type": "cloze", "tag": "별표9 일반기준", "q": "화재예방법 과태료 가중처분 기준기간은 최근 {{1년}}이며, {{2분의 1}} 범위에서 감경 가능하나 {{과태료 체납자}}는 감경 제외된다.", "a": "1년 / 2분의 1 / 과태료 체납자", "exp": "감경 사유 중 모범 경영은 '3년 이상'(행정처분 모범은 5년 이상)."}, {"id": "pn_c10", "part": "벌칙·과태료·처분", "type": "cloze", "tag": "별표8 행정처분", "q": "진단기관 행정처분(별표 8) 가중 기준기간은 최근 {{3년}}(일반 행정처분 1년과 예외!)이며, 처분기준의 {{2분의 1}} 범위에서 감경 가능하다.", "a": "3년 / 2분의 1", "exp": "거짓 지정·업무정지 중 진단 = 1차 바로 지정취소! 결과 미제출·지정기준 미달 = 경고 → 3개월 → 6개월 → 지정취소(pdf-572)."}, {"id": "pn_c11", "part": "벌칙·과태료·처분", "type": "cloze", "tag": "별표8 개별기준", "q": "진단기관 지정취소·업무정지(별표 8): 진단결과 미제출·지정기준 미달의 1차 처분은 {{경고(시정명령)}}, 2차는 {{업무정지 3개월}}, 3차는 {{업무정지 6개월}}이다.", "a": "경고(시정명령) / 업무정지 3개월 / 업무정지 6개월", "exp": "표(pdf-572)에는 1차 경고(시정명령) / 2차 3개월 / 3차 6개월 / 4차 이상 지정취소 구조(법 제42조②)."}, {"id": "pn_x01", "part": "벌칙·과태료·처분", "type": "ox", "tag": "벌칙 구분", "q": "화재안전조사를 정당한 사유 없이 거부·방해·기피한 자는 300만원 이하의 과태료에 처한다.", "a": "X", "exp": "과태료가 아니라 '300만원 이하의 벌금'(형벌)! (법 제50조)"}, {"id": "pn_x02", "part": "벌칙·과태료·처분", "type": "ox", "tag": "벌칙 구분", "q": "소방안전관리자에게 불이익한 처우를 한 관계인은 300만원 이하의 벌금에 처한다.", "a": "O", "exp": "법 제50조 제3항(300만원 이하 벌금)."}, {"id": "pn_x03", "part": "벌칙·과태료·처분", "type": "ox", "tag": "과태료 구분", "q": "다른 안전관리자와 특급·1급 소방안전관리자를 겸한 자에게는 300만원 이하의 과태료가 부과된다.", "a": "O", "exp": "법 제52조 제1항 제2호(1·2·3차 정액 300만원)."}, {"id": "pn_x04", "part": "벌칙·과태료·처분", "type": "ox", "tag": "과태료 구분", "q": "소방안전관리자 실무교육 미이수 과태료는 100만원 이하이며, 별표 9 기준 1차 위반 금액은 50만원이다.", "a": "O", "exp": "법 제52조 제3항(100만원 이하) / 별표 9 차목 50만원(pdf-565)."}, {"id": "pn_x05", "part": "벌칙·과태료·처분", "type": "ox", "tag": "양벌규정", "q": "양벌규정에 따라 법인·개인은 위반행위 방지를 위해 상당한 주의와 감독을 게을리하지 않아도 벌금형을 면할 수 없다.", "a": "X", "exp": "상당한 주의와 감독을 게을리하지 아니한 경우에는 벌금형을 과하지 아니한다(법 제51조 단서)."}, {"id": "pn_x06", "part": "벌칙·과태료·처분", "type": "ox", "tag": "별표9 감경", "q": "과태료를 체납하고 있는 위반행위자라도 위반행위가 사소한 부주의인 경우 2분의 1 범위에서 과태료를 감경할 수 있다.", "a": "X", "exp": "과태료를 체납하고 있는 위반행위자는 감경 대상에서 제외된다(별표 9 일반기준 다목)."}, {"id": "pn_x07", "part": "벌칙·과태료·처분", "type": "ox", "tag": "별표8 처분", "q": "화재예방안전진단기관이 업무정지기간에 진단 업무를 수행한 경우 1차 위반 시 업무정지 6개월에 처한다.", "a": "X", "exp": "1차 위반부터 즉시 '지정취소'! (필수적 취소 사유: 거짓 지정·업무정지 중 업무수행)"}, {"id": "ad_c01", "part": "청문·위임·안전문화", "type": "cloze", "tag": "청문", "q": "화재예방법 청문 권한자는 {{소방청장 또는 시·도지사}}이며, 청문 대상 2가지는 {{소방안전관리자 자격 취소}}와 {{진단기관 지정 취소}}이다.", "a": "소방청장 또는 시·도지사 / 소방안전관리자 자격 취소 / 진단기관 지정 취소", "exp": "정지 처분(자격정지·업무정지)은 청문 제외! (유일한 정지 청문 = 공사업법 영업정지)"}, {"id": "ad_c02", "part": "청문·위임·안전문화", "type": "cloze", "tag": "위임·위탁", "q": "소방청장은 소방안전관리자 자격의 정지·취소 업무를 {{소방서장}}에게 위임하고, 자격시험·강습/실무교육·종합정보망 운영은 {{한국소방안전원}}에 위탁한다.", "a": "소방서장 / 한국소방안전원", "exp": "자격 정지·취소 위임 대상: 시·도지사 X, 소방본부장 X, 오직 소방서장! (pdf-555 기출 46번)"}, {"id": "ad_c03", "part": "청문·위임·안전문화", "type": "cloze", "tag": "수수료 반환", "q": "시험·교육 수수료 반환 기준: 시행일·실시일 {{20일 전까지}} 취소 시 {{전부}} 반환, {{10일 전까지}} 취소 시 {{50%}}(100분의 50) 반환한다.", "a": "20일 전까지 / 전부 / 10일 전까지 / 50%", "exp": "과오납·기관 귀책·직계가족 사망·접수기간 철회 = 전부 반환(pdf-554 규칙 제49조)."}, {"id": "ad_c04", "part": "청문·위임·안전문화", "type": "cloze", "tag": "안전문화 진흥", "q": "화재예방·안전문화 진흥 권한자: 활동 추진·참여제도 마련 = {{소방관서장}}, 체험시설 설치·운영 = {{소방청장}}, 예산 지원 = {{국가와 지방자치단체}}이다.", "a": "소방관서장 / 소방청장 / 국가와 지방자치단체", "exp": "pdf-549 기출 42번: 국민 체험시설 설치·운영은 소방청장(재량)."}, {"id": "ad_c05", "part": "청문·위임·안전문화", "type": "cloze", "tag": "피난계획·공동협의회", "q": "피난계획(법 제36조) 위반으로 피난유도 안내정보를 제공하지 않으면 {{300만원 이하 과태료}}(1차100/2차200/3차300)이며, 공동소방안전관리협의회 구성원은 {{총괄·권원별 소방안전관리자}}이다.", "a": "300만원 이하 과태료 / 총괄·권원별 소방안전관리자", "exp": "관계인은 협의회 구성원 X! 협의회 공동업무: 소·피·훈·교·계획(기록·자초·초기대응·감독 X)."}, {"id": "ad_c06", "part": "청문·위임·안전문화", "type": "cloze", "tag": "특수가연물 표지", "q": "화재예방법 특수가연물 표지 5사항: 품명, 최대저장수량, {{단위부피당·단위체적당 질량}}, 관리책임자(성명·직책·연락처), {{화기취급 금지표시}}이다.", "a": "단위부피당·단위체적당 질량 / 화기취급 금지표시", "exp": "비교: 소방안전관리자 정보게시에는 '직책' X, 제조소 게시판에는 '연락처' X(pdf-504 비교표)."}, {"id": "ad_x01", "part": "청문·위임·안전문화", "type": "ox", "tag": "청문", "q": "화재예방법상 소방안전관리자의 자격정지 처분을 할 때에는 반드시 청문을 실시해야 한다.", "a": "X", "exp": "자격'취소'와 진단기관 지정'취소'만 청문 대상! 정지 처분은 청문 제외(법 제46조)."}, {"id": "ad_x02", "part": "청문·위임·안전문화", "type": "ox", "tag": "위임", "q": "소방청장은 소방안전관리자 자격의 정지 및 취소에 관한 업무를 시·도지사에게 위임한다.", "a": "X", "exp": "시·도지사가 아니라 '소방서장'에게 위임한다(영 제48조)."}, {"id": "ad_x03", "part": "청문·위임·안전문화", "type": "ox", "tag": "수수료 반환", "q": "시험시행일 10일 전까지 응시접수를 취소한 경우 납입한 수수료의 100분의 50을 반환한다.", "a": "O", "exp": "20일 전까지 전부 반환, 10일 전까지 50% 반환(규칙 제49조)."}, {"id": "ad_x04", "part": "청문·위임·안전문화", "type": "ox", "tag": "안전문화 진흥", "q": "화재예방·안전문화 실천 및 체험시설을 설치·운영할 수 있는 권한자는 시·도지사이다.", "a": "X", "exp": "체험시설 설치·운영 권한자는 '소방청장'! (활동·참여제도=소방관서장, 예산지원=국가·지자체)"}, {"id": "sf_c01", "part": "성능·내진·허가동의", "type": "cloze", "tag": "성능위주설계 정의", "q": "성능위주설계 정의(시설법): 건축물 등의 {{재·공·이·화}}(재료·공간·이용자·화재 특성)를 종합적으로 고려하여 {{공학적 방법}}으로 화재 위험성을 평가해 설계하는 것이다.", "a": "재·공·이·화 / 공학적 방법", "exp": "공사업법 성능위주설계 정의는 위·구·용·가·수(위치·구조·용도·가연물·수용인원)와 구분!"}, {"id": "sf_c02", "part": "성능·내진·허가동의", "type": "cloze", "tag": "성능위주설계 대상", "q": "성능위주설계 대상(8종): APT 제외 연면적 {{20만㎡↑}}, 30층↑/120m↑, APT {{50층↑/200m↑}}, 철도·도시철도·공항 {{3만㎡↑}}, 영화상영관 {{10개↑}}, 터널 {{5,000m↑}}(수저터널 포함)이다.", "a": "20만㎡↑ / 50층↑/200m↑ / 3만㎡↑ / 10개↑ / 5,000m↑", "exp": "대형 창고시설: 연면적 10만㎡↑ OR 지하 2개층↑ & 지하 바닥면적 합계 3만㎡↑. 복합건축물: 지하연계복합건축물."}, {"id": "sf_c03", "part": "성능·내진·허가동의", "type": "cloze", "tag": "성능위주설계 절차", "q": "성능위주설계 신고 시기: {{건축허가 신청 전}}(건축위 심의 대상은 심의 신청 전) / 서류 보완: {{7일}} / 결과 통지(신고자+건축위원회): {{21일}}이다.", "a": "건축허가 신청 전 / 7일 / 21일", "exp": "수리=원안·조건부(원·조), 불수리=재검토·부결(재·부). 신고·수리 권한자=소방서장."}, {"id": "sf_c04", "part": "성능·내진·허가동의", "type": "cloze", "tag": "성능위주설계 검토", "q": "성능위주설계 검토·평가: 일반은 {{성능위주설계평가단}}(청장·본부장), 신기술·신공법은 {{중앙소방기술심의위원회}}에서 검토하며, 기준 두문자는 {{방화·진입·최적·소화수·소방시설·침수·특별·실험}}이다.", "a": "성능위주설계평가단 / 중앙소방기술심의위원회 / 방화·진입·최적·소화수·소방시설·침수·특별·실험", "exp": "검토·평가 기간: 20일↓ / 14일↓ / 기간 ×."}, {"id": "sf_c05", "part": "성능·내진·허가동의", "type": "cloze", "tag": "내진설계", "q": "내진설계 대상 소방시설(옥·스·물): {{옥내소화전설비}}, {{스프링클러설비}}, {{물분무등소화설비}}이다.", "a": "옥내소화전설비 / 스프링클러설비 / 물분무등소화설비", "exp": "노션 두문자: 물분무·미포·이·할·할·분·강·고(물분무·미분무·포·CO2·할론·할로겐·분말·강화액·고체에어로졸)."}, {"id": "sf_c06", "part": "성능·내진·허가동의", "type": "cloze", "tag": "허가동의 기한", "q": "건축허가등 동의 절차 기한(4·5/10·7): 서류 보완 요구 {{4일}}, 동의 여부 회신 {{5일(특급 10일)}}, 허가 취소 통보 {{7일}} 이내이다.", "a": "4일 / 5일(특급 10일) / 7일", "exp": "회신 검토사항 2가지: ① 법·명령 준수 여부 ② 소방자동차 전용구역 설치 여부."}, {"id": "sf_c07", "part": "성능·내진·허가동의", "type": "cloze", "tag": "허가동의 면적", "q": "건축허가등 동의 대상 면적: 일반 {{연 400㎡↑}}, 학교 {{100㎡↑}}, 노유자·수련 {{200㎡↑}}, 정신의료·장애인재활 {{300㎡↑}}, 지하·무창층 {{150㎡↑}}(공연장 {{100㎡↑}})이다.", "a": "연 400㎡↑ / 100㎡↑ / 200㎡↑ / 300㎡↑ / 150㎡↑ / 100㎡↑", "exp": "두문자: 6층↑·연4 / 학·노·정 1·2·3 / 지·무 15·공백. 가스시설 지상 노출탱크 100톤↑, 특수가연물 750배↑."}, {"id": "sf_c08", "part": "성능·내진·허가동의", "type": "cloze", "tag": "허가동의 제외", "q": "건축허가등 동의 제외(소누 피자단가 / 추가 / 착공×): 소화기구·누전경보기·{{피난구조설비}}(단, {{비상조명등 제외}})·자동소화장치·단독경보형감지기·가스누설경보기만 적합한 경우이다.", "a": "피난구조설비 / 비상조명등 제외", "exp": "'비상조명등'은 동의 제외 대상이 아니므로 허가동의 대상 O! 증축·용도변경 추가 소방시설 미설치·착공신고 비대상도 제외."}, {"id": "sf_c09", "part": "성능·내진·허가동의", "type": "cloze", "tag": "노유자 특례", "q": "200㎡ 미만 노유자시설 중 단독·공동주택 설치 시설은 원칙 동의 제외이나, 노인 관련 중 {{노인의료·노인주거·재가노인복지시설}}은 동의 대상이다.", "a": "노인의료·노인주거·재가노인복지시설", "exp": "노션·구글독스 핵심 함정: 유소(노인 中 의료·주거·재가 + 단독/공동주택 ○)."}, {"id": "sf_c10", "part": "성능·내진·허가동의", "type": "cloze", "tag": "허가동의 첨부서류", "q": "건축허가등 동의 첨부서류 6종: 설계도서(건축·소방), {{소방시설 설치계획표}}, {{임시소방시설 설치계획서}}, 설계업 등록증, 설계 기술인력, 특수가연물(공장·창고)이다.", "a": "소방시설 설치계획표 / 임시소방시설 설치계획서", "exp": "착공신고 시 설계도서 제출 제외 사유: ① 개설·이전·정비 공사 ② 허가동의 시 제출한 설계도서 변경 ×."}, {"id": "sf_c11", "part": "성능·내진·허가동의", "type": "cloze", "tag": "특정소방대상물", "q": "소방시설법상 5대 소방시설 분류: {{소화설비}}, {{경보설비}}, {{피난구조설비}}, 소화용수설비, 소화활동설비이다.", "a": "소화설비 / 경보설비 / 피난구조설비", "exp": "이 중 소방용품(형식승인 등)에 해당하지 않는 2종은 소화용수설비·소화활동설비!"}, {"id": "sf_c12", "part": "성능·내진·허가동의", "type": "cloze", "tag": "자동화재탐지 정정", "q": "자동화재탐지설비 설치대상: 교육연구·수련 기숙사·합숙소 {{2,000㎡ 이상}}, 숙박 있는 수련시설 {{수용인원 100명 이상}}, 노유자시설 {{400㎡ 이상}}이다.", "a": "2,000㎡ 이상 / 수용인원 100명 이상 / 400㎡ 이상", "exp": "기존 카드의 '수련 100㎡↑' 오기 정정! 숙박 수련시설 100명 미만=단독경보형, 100명 이상=자탐."}, {"id": "sf_x01", "part": "성능·내진·허가동의", "type": "ox", "tag": "성능위주설계 정의", "q": "소방시설법상 성능위주설계 정의에는 위치·구조·용도·가연물의 종류 및 양·수용인원(위·구·용·가·수)을 고려한다는 표현이 들어간다.", "a": "X", "exp": "위·구·용·가·수는 '공사업법' 정의! 소방시설법 정의는 재료·공간·이용자·화재 특성(재·공·이·화) + 종합적·공학적 방법."}, {"id": "sf_x02", "part": "성능·내진·허가동의", "type": "ox", "tag": "성능위주설계 대상", "q": "창고시설은 연면적 10만㎡ 이상이거나 지하층 2개 층 이상이면서 지하층 바닥면적 합계 3만㎡ 이상이면 성능위주설계 대상이다.", "a": "O", "exp": "아파트 외 일반 대상은 20만㎡↑이지만 창고시설은 10만㎡↑(또는 지하2층↑&3만㎡↑)."}, {"id": "sf_x03", "part": "성능·내진·허가동의", "type": "ox", "tag": "성능위주설계 절차", "q": "성능위주설계 처리결과(수리·불수리)는 신고자에게만 통지하며 건축위원회에는 통지하지 않는다.", "a": "X", "exp": "신고자뿐만 아니라 '건축위원회'에도 함께 통지한다(21일 이내)."}, {"id": "sf_x04", "part": "성능·내진·허가동의", "type": "ox", "tag": "허가동의 제외", "q": "비상조명등만 설치하는 특정소방대상물은 건축허가등 동의 제외 대상(소누 피자단가)에 해당한다.", "a": "X", "exp": "피난구조설비 중 '비상조명등'은 동의 제외 대상에서 제외되므로 허가동의 대상 O!"}, {"id": "sf_x05", "part": "성능·내진·허가동의", "type": "ox", "tag": "허가동의 대상", "q": "가스시설 중 지상 노출 탱크의 저장용량 합계가 100톤 이상이면 건축허가등 동의 대상이다.", "a": "O", "exp": "건축허가등 동의=100톤↑, 공사업법 완공검사 현장확인=1,000톤↑."}, {"id": "sf_x06", "part": "성능·내진·허가동의", "type": "ox", "tag": "허가동의 회신", "q": "건축허가등 동의 여부 회신 시 검토사항에는 소방자동차 전용구역 설치 여부가 포함된다.", "a": "O", "exp": "회신 검토 2종: ① 법·명령 준수 여부 ② 소방자동차 전용구역 설치 여부."}, {"id": "sf_x07", "part": "성능·내진·허가동의", "type": "ox", "tag": "허가동의 보완", "q": "건축허가등 동의 요구서류 보완 기간은 소방본부장·소방서장의 회신 기간(5일/10일)에 산입된다.", "a": "X", "exp": "보완 기간은 회신 기간에 산입하지 아니한다."}, {"id": "sf_x08", "part": "성능·내진·허가동의", "type": "ox", "tag": "수련시설 자탐", "q": "숙박시설이 있는 수련시설은 수용인원 100명 미만이면 단독경보형감지기, 100명 이상이면 자동화재탐지설비 설치대상이다.", "a": "O", "exp": "면적(㎡)이 아니라 '수용인원 100명' 기준!"}];
+  const SUMMARY = [{"part": "특별관리·안전진단", "topic": "특별관리시설물", "text": "권한자 소방청장 / 탈 것 + 천명 영화·오(500개) 전통·물류 10만㎡ + 문화·산업·기초 + 지·석·천·발·가·공 (위험물 제조소 제외)"}, {"part": "특별관리·안전진단", "topic": "기본·시행계획", "text": "기본계획(소방청장, 5년마다) / 시행계획(시·도지사, 매년, 익년 1월 31일까지 결과 통보)"}, {"part": "특별관리·안전진단", "topic": "안전진단 대상", "text": "공항 여객터미널 1,000㎡↑ / 철도·도시철도·항만·발전소 5,000㎡↑ / 가스탱크 합계 100톤↑ 또는 단일 30톤↑"}, {"part": "특별관리·안전진단", "topic": "안전진단 주기·등급", "text": "최초: 사용승인·완공검사 5년 경과 해 / A(우수) 6년, B(양호)·C(보통) 5년, D(미흡·사용제한)·E(불량·사용중단) 4년"}, {"part": "특별관리·안전진단", "topic": "진단 절차·제출", "text": "실시기관: 한국소방안전원·진단기관 / 절차: 조·평·감 / 결과 제출: 완료 60일 이내 본·서장 및 관계인 / 실시 연도 훈련·자체점검 의제"}, {"part": "특별관리·안전진단", "topic": "진단기관 지정기준", "text": "소방청장 지정(60일 이내 결정) / 비영리법인·단체 / 기사+3년, 산기+5년(기계 제외, 중복 자격도 1명 인정)"}, {"part": "자격·교육·응시", "topic": "응시자격(경력 5·5·2)", "text": "관리자: 1급→특급 5년(기사2/산기3), 2급→1급 5년, 3급→2급 2년 / 경찰·의소(3·2) / 자체소방대(3·1) / 경호·별정직(2·1)"}, {"part": "자격·교육·응시", "topic": "응시자격(보조자·학력)", "text": "특급 보조자 10년(1급+특·1급 7년) / 1급(2급+특·1급 5년, 2급 7년) / 2급 3년, 3급 2년 / 석사=1급(+1급 2년 특급)"}, {"part": "자격·교육·응시", "topic": "특급 선임자격", "text": "기술사·관리사 / 기사+1급 5년 / 산기+1급 7년 / 소방공무원 20년↑ (10년은 응시자격만!)"}, {"part": "자격·교육·응시", "topic": "교육·시험 통지", "text": "강습 20일 전 공고(청장) / 실무 30일 전 통지·시험 30일 전 공고(청장) / 관계인 교육·불시훈련 10일 전 통보(본·서장)"}, {"part": "자격·교육·응시", "topic": "최초교육·겸직금지", "text": "최초교육 대부분 6개월(업무대행 감독·보조자 경력2년 = 3개월) / 특급·1급 전담 필수(겸직 300만 과태료)"}, {"part": "벌칙·과태료·처분", "topic": "3년/3천만원", "text": "화재안전조사 조치명령 위반 / 선임·업무이행명령 위반 / 안전진단 보수·보강 조치명령 위반 / 거짓 진단기관 지정"}, {"part": "벌칙·과태료·처분", "topic": "1년/1천만원", "text": "화재안전조사 업무방해·비밀누설 / 자격증 대여·알선 / 화재예방안전진단 미수검"}, {"part": "벌칙·과태료·처분", "topic": "300만원 이하 벌금", "text": "화재안전조사 거부·방해·기피 / 예방조치 명령 불이행 / 관리자 미선임 / 불이익 처우 / 진단·위탁 비밀누설"}, {"part": "벌칙·과태료·처분", "topic": "비밀누설 3단 비교", "text": "화재안전조사·소방시설법 감독 1년/1천 / 위험물법 출입·검사 1천 벌금 / 일반(안전진단·위탁) 300 벌금"}, {"part": "벌칙·과태료·처분", "topic": "과태료 부과기준(별표9)", "text": "부과권자: 청·시·본·서장 / 300만(금지행위·겸직·피난정보·훈련·진단결과) / 200만(불·특수가연물·설치명령·선임신고·미게시) / 100만(실무교육 1차50)"}, {"part": "벌칙·과태료·처분", "topic": "행정처분(별표8)", "text": "최근 3년 가중, 1/2 감경 / 거짓 지정·업무정지 중 업무 = 즉시 지정취소 / 결과미제출·기준미달 = 경고→3월→6월→취소"}, {"part": "청문·위임·안전문화", "topic": "청문·위임·위탁", "text": "청문: 청장·시·도지사(자격취소·지정취소만, 정지 X) / 자격 정지·취소 위임: 소방서장 / 시험·교육·정보망 위탁: 안전원"}, {"part": "청문·위임·안전문화", "topic": "수수료 반환", "text": "20일 전까지 100% / 10일 전까지 50% (과오납·기관 귀책·직계가족 사망·접수기간 철회 100%)"}, {"part": "청문·위임·안전문화", "topic": "안전문화·피난·표지", "text": "체험시설=소방청장, 활동·참여=소방관서장, 예산=국가·지자체 / 협의회=총괄·권원별(관계인 X) / 특수가연물 표지 5종"}, {"part": "성능·내진·허가동의", "topic": "성능위주설계", "text": "정의: 재·공·이·화+공학적 / 대상: 연20만(APT제외), 30층·120m, APT 50층·200m, 교통3만, 영화10개, 창고10만(지2·3만), 터널5천m / 서장 신고(보완7·결과21일)"}, {"part": "성능·내진·허가동의", "topic": "내진설계", "text": "옥내소화전·스프링클러·물분무등소화설비 (물분무·미분무·포·CO2·할론·할로겐·분말·강화액·고체에어로졸)"}, {"part": "성능·내진·허가동의", "topic": "건축허가등 동의", "text": "기한: 보완4일·회신5일(특급10일)·취소7일 / 제외: 소누 피자단가(비상조명등 제외)·추가·착공X / 200㎡↓ 노인 의료·주거·재가 동의 O"}, {"part": "성능·내진·허가동의", "topic": "자탐(수련시설 정정)", "text": "교육연구·수련 기숙·합숙소 2,000㎡↑ / 숙박 수련시설 수용인원 100명↑(100명↓ 단독경보형) / 노유자 400㎡↑"}];
+
+  const PARTS = ["전체", ...Array.from(new Set(CARDS.map(c => c.part)))];
+
+  let state = loadState();
+  let activeTab = "flashcard";
+  let partFilter = "전체";
+  let typeFilter = "all";
+  let reviewOnly = false;
+  let masteredOnly = false;
+  let order = CARDS.map(c => c.id);
+  let curIndex = 0;
+  let isFlipped = false;
+
+  let oxOrder = CARDS.filter(c => c.type === "ox").map(c => c.id);
+  let oxIndex = 0;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return { ratings: {}, oxAnswers: {} };
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function renderBlankText(text) {
+    return escapeHtml(text).replace(/\{\{([^}]+)\}\}/g, '<span class="blank">?</span>');
+  }
+  function renderRevealedText(text) {
+    return escapeHtml(text).replace(/\{\{([^}]+)\}\}/g, '<strong style="color:#15803d;background:#dcfce7;padding:0 5px;border-radius:4px;">$1</strong>');
+  }
+
+  function isReviewNeeded(id) {
+    const r = state.ratings[id];
+    const ox = state.oxAnswers[id];
+    if (r === "again" || r === "hard") return true;
+    if (ox && ox.correct === false && r !== "good" && r !== "easy") return true;
+    return false;
+  }
+  function isMastered(id) {
+    const r = state.ratings[id];
+    return r === "good" || r === "easy";
+  }
+
+  function getFilteredCards() {
+    const byId = new Map(CARDS.map(c => [c.id, c]));
+    return order
+      .map(id => byId.get(id))
+      .filter(c => {
+        if (!c) return false;
+        if (partFilter !== "전체" && c.part !== partFilter) return false;
+        if (typeFilter !== "all" && c.type !== typeFilter) return false;
+        if (reviewOnly && !isReviewNeeded(c.id)) return false;
+        if (masteredOnly && !isMastered(c.id)) return false;
+        return true;
+      });
+  }
+
+  function getFilteredOx() {
+    const byId = new Map(CARDS.map(c => [c.id, c]));
+    return oxOrder
+      .map(id => byId.get(id))
+      .filter(c => {
+        if (!c || c.type !== "ox") return false;
+        if (partFilter !== "전체" && c.part !== partFilter) return false;
+        if (reviewOnly && !isReviewNeeded(c.id)) return false;
+        return true;
+      });
+  }
+
+  function updateStats() {
+    const list = activeTab === "ox" ? getFilteredOx() : getFilteredCards();
+    const idx = activeTab === "ox" ? oxIndex : curIndex;
+    document.getElementById("statCurrent").textContent = list.length ? `${Math.min(idx + 1, list.length)} / ${list.length}` : "0 / 0";
+
+    const mastered = CARDS.filter(c => isMastered(c.id)).length;
+    const review = CARDS.filter(c => isReviewNeeded(c.id)).length;
+    document.getElementById("statMastered").textContent = mastered;
+    document.getElementById("statReview").textContent = review;
+
+    const oxEntries = Object.values(state.oxAnswers);
+    if (oxEntries.length === 0) {
+      document.getElementById("statOxRate").textContent = "-";
+    } else {
+      const ok = oxEntries.filter(x => x.correct).length;
+      document.getElementById("statOxRate").textContent = `${Math.round(ok / oxEntries.length * 100)}%`;
+    }
+  }
+
+  function renderPartChips() {
+    const wrap = document.getElementById("partChips");
+    wrap.innerHTML = "";
+    PARTS.forEach(p => {
+      const btn = document.createElement("button");
+      btn.className = "chip" + (partFilter === p ? " active" : "");
+      btn.textContent = p;
+      btn.addEventListener("click", () => {
+        partFilter = p;
+        curIndex = 0; oxIndex = 0; isFlipped = false;
+        function syncStatActive() {
+    const cAll = document.getElementById("statCardCurrent");
+    const cMst = document.getElementById("statCardMastered");
+    const cRev = document.getElementById("statCardReview");
+    const cOx = document.getElementById("statCardOx");
+    if (cAll) cAll.classList.toggle("stat-active", activeTab === "flashcard" && !reviewOnly && !masteredOnly);
+    if (cMst) cMst.classList.toggle("stat-active-good", activeTab === "flashcard" && masteredOnly);
+    if (cRev) cRev.classList.toggle("stat-active-bad", activeTab === "flashcard" && reviewOnly);
+    if (cOx) cOx.classList.toggle("stat-active", activeTab === "ox");
+    const revBtn = document.getElementById("reviewOnlyBtn");
+    if (revBtn) revBtn.classList.toggle("active", reviewOnly);
+  }
+  function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  }
+  document.getElementById("statCardCurrent").addEventListener("click", () => {
+    switchTab("flashcard");
+    reviewOnly = false;
+    masteredOnly = false;
+    curIndex = 0; isFlipped = false;
+    renderAll();
+  });
+  document.getElementById("statCardMastered").addEventListener("click", () => {
+    switchTab("flashcard");
+    masteredOnly = !masteredOnly;
+    if (masteredOnly) reviewOnly = false;
+    curIndex = 0; isFlipped = false;
+    renderAll();
+  });
+  document.getElementById("statCardReview").addEventListener("click", () => {
+    switchTab("flashcard");
+    reviewOnly = !reviewOnly;
+    if (reviewOnly) masteredOnly = false;
+    curIndex = 0; isFlipped = false;
+    renderAll();
+  });
+  document.getElementById("statCardOx").addEventListener("click", () => {
+    masteredOnly = false;
+    switchTab("ox");
+    oxIndex = 0;
+    renderAll();
+  });
+  renderPartChips();
+        renderAll();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderFlashcard() {
+    const list = getFilteredCards();
+    const box = document.getElementById("cardContainer");
+    const rateRow = document.getElementById("rateRow");
+    const navRow = document.getElementById("navRow");
+
+    if (list.length === 0) {
+      document.getElementById("progressBar").style.width = "0%";
+      box.innerHTML = `<div class="empty-state">조건에 맞는 카드가 없습니다.<br>필터를 조정하거나 복습 필요만 보기를 해제해 보세요.</div>`;
+      rateRow.classList.add("hidden");
+      navRow.classList.add("hidden");
+      return;
+    }
+
+    if (curIndex >= list.length) curIndex = 0;
+    if (curIndex < 0) curIndex = list.length - 1;
+    const card = list[curIndex];
+    const pct = ((curIndex + 1) / list.length) * 100;
+    document.getElementById("progressBar").style.width = pct + "%";
+
+    rateRow.classList.remove("hidden");
+    navRow.classList.remove("hidden");
+
+    let statusBadge = "";
+    if (isMastered(card.id)) statusBadge = `<span class="badge status-done">암기 완료</span>`;
+    else if (isReviewNeeded(card.id)) statusBadge = `<span class="badge status-review">복습 필요</span>`;
+
+    const typeLabel = card.type === "ox" ? "O/X" : "빈칸(Cloze)";
+    const typeClass = card.type === "ox" ? "badge type-ox" : "badge";
+
+    let bodyHtml = "";
+    if (!isFlipped) {
+      const qHtml = card.type === "cloze" ? renderBlankText(card.q) : escapeHtml(card.q);
+      bodyHtml = `
+        <div class="q-text">${qHtml}</div>
+        <div class="tap-hint">카드를 탭하거나 [뒤집기]를 눌러 정답 확인</div>
+      `;
+    } else {
+      const qHtml = card.type === "cloze" ? renderRevealedText(card.q) : escapeHtml(card.q);
+      const ansText = card.type === "ox" ? (card.a ? "O (맞음)" : "X (틀림)") : escapeHtml(card.a);
+      bodyHtml = `
+        <div class="q-text">${qHtml}</div>
+        <div class="answer-box">
+          <div class="answer-label">정답</div>
+          <div class="answer-text">${ansText}</div>
+        </div>
+        ${card.exp ? `<div class="explain-text">${escapeHtml(card.exp)}</div>` : ""}
+      `;
+    }
+
+    box.innerHTML = `
+      <div class="card-box ${isFlipped ? "flipped" : ""}" id="activeCard">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge">${escapeHtml(card.part)}</span>
+            <span class="${typeClass}">${typeLabel}</span>
+            ${card.tag ? `<span class="badge tag">${escapeHtml(card.tag)}</span>` : ""}
+          </div>
+          ${statusBadge}
+        </div>
+        <div class="card-body">${bodyHtml}</div>
+      </div>
+    `;
+    document.getElementById("activeCard").addEventListener("click", () => {
+      isFlipped = !isFlipped;
+      renderFlashcard();
+    });
+    document.getElementById("flipBtn").textContent = isFlipped ? "문제 보기" : "뒤집기";
+    document.getElementById("prevBtn").disabled = list.length <= 1;
+    document.getElementById("nextBtn").disabled = list.length <= 1;
+  }
+
+  function renderOx() {
+    const list = getFilteredOx();
+    const wrap = document.getElementById("oxContainer");
+    const navRow = document.getElementById("oxNavRow");
+
+    if (list.length === 0) {
+      wrap.innerHTML = `<div class="empty-state">조건에 맞는 O/X 문제가 없습니다.<br>필터를 조정해 보세요.</div>`;
+      navRow.classList.add("hidden");
+      return;
+    }
+    navRow.classList.remove("hidden");
+    if (oxIndex >= list.length) oxIndex = 0;
+    if (oxIndex < 0) oxIndex = list.length - 1;
+    const card = list[oxIndex];
+    const saved = state.oxAnswers[card.id];
+
+    let oClass = "ox-btn o-btn";
+    let xClass = "ox-btn x-btn";
+    let feedbackHtml = "";
+    if (saved) {
+      if (saved.choice === true) oClass += saved.correct ? " selected-correct" : " selected-wrong";
+      if (saved.choice === false) xClass += saved.correct ? " selected-correct" : " selected-wrong";
+      const cls = saved.correct ? "correct" : "wrong";
+      const ansWord = card.a ? "O" : "X";
+      feedbackHtml = `
+        <div class="ox-feedback ${cls}">
+          <strong>${saved.correct ? "정답입니다!" : `오답입니다. 정답은 ${ansWord}입니다.`}</strong><br>
+          ${escapeHtml(card.exp || "")}
+        </div>
+      `;
+    }
+
+    wrap.innerHTML = `
+      <div class="ox-card">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge">${escapeHtml(card.part)}</span>
+            <span class="badge type-ox">O/X ${oxIndex + 1} / ${list.length}</span>
+            ${card.tag ? `<span class="badge tag">${escapeHtml(card.tag)}</span>` : ""}
+          </div>
+          ${saved ? `<button class="chip" id="oxRetryOne">다시 풀기</button>` : ""}
+        </div>
+        <div class="q-text" style="margin:10px 0 6px;">${escapeHtml(card.q)}</div>
+        <div class="ox-buttons">
+          <button class="${oClass}" id="chooseO" ${saved ? "disabled" : ""}>O</button>
+          <button class="${xClass}" id="chooseX" ${saved ? "disabled" : ""}>X</button>
+        </div>
+        ${feedbackHtml}
+      </div>
+    `;
+
+    if (!saved) {
+      document.getElementById("chooseO").addEventListener("click", () => answerOx(card, true));
+      document.getElementById("chooseX").addEventListener("click", () => answerOx(card, false));
+    } else {
+      document.getElementById("oxRetryOne").addEventListener("click", () => {
+        delete state.oxAnswers[card.id];
+        saveState();
+        renderAll();
+      });
+    }
+    document.getElementById("oxPrevBtn").disabled = list.length <= 1;
+    document.getElementById("oxNextBtn").disabled = list.length <= 1;
+  }
+
+  function answerOx(card, choice) {
+    const correct = (choice === card.a);
+    state.oxAnswers[card.id] = { choice, correct };
+    if (!correct) state.ratings[card.id] = "again";
+    else if (state.ratings[card.id] !== "easy") state.ratings[card.id] = "good";
+    saveState();
+    renderAll();
+  }
+
+  function renderSummary() {
+    const q = (document.getElementById("summarySearch").value || "").trim().toLowerCase();
+    const tbody = document.getElementById("summaryBody");
+    const rows = SUMMARY.filter(r => {
+      if (partFilter !== "전체" && r.part !== partFilter) return false;
+      if (!q) return true;
+      return (r.part + " " + r.topic + " " + r.text).toLowerCase().includes(q);
+    });
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td><span class="pill">${escapeHtml(r.part)}</span></td>
+        <td><strong>${escapeHtml(r.topic)}</strong></td>
+        <td>${escapeHtml(r.text)}</td>
+      </tr>
+    `).join("") || `<tr><td colspan="3" style="text-align:center;color:#64748b;padding:24px;">검색 결과가 없습니다.</td></tr>`;
+  }
+
+  function renderAll() {
+    document.getElementById("tabFlashcard").classList.toggle("hidden", activeTab !== "flashcard");
+    document.getElementById("tabOx").classList.toggle("hidden", activeTab !== "ox");
+    document.getElementById("tabSummary").classList.toggle("hidden", activeTab !== "summary");
+    document.getElementById("typeFilterGroup").classList.toggle("hidden", activeTab !== "flashcard");
+
+    if (activeTab === "flashcard") renderFlashcard();
+    else if (activeTab === "ox") renderOx();
+    else renderSummary();
+
+    updateStats();
+    if (typeof syncStatActive === "function") syncStatActive();
+  }
+
+  // Tab events
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeTab = btn.dataset.tab;
+      renderAll();
+    });
+  });
+
+  // Type chips
+  document.querySelectorAll("[data-type]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-type]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      typeFilter = btn.dataset.type;
+      curIndex = 0; isFlipped = false;
+      renderAll();
+    });
+  });
+
+  document.getElementById("reviewOnlyBtn").addEventListener("click", (e) => {
+    reviewOnly = !reviewOnly;
+    if (reviewOnly) masteredOnly = false;
+    e.currentTarget.classList.toggle("active", reviewOnly);
+    curIndex = 0; oxIndex = 0; isFlipped = false;
+    renderAll();
+  });
+
+  document.getElementById("shuffleBtn").addEventListener("click", () => {
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    for (let i = oxOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [oxOrder[i], oxOrder[j]] = [oxOrder[j], oxOrder[i]];
+    }
+    curIndex = 0; oxIndex = 0; isFlipped = false;
+    renderAll();
+  });
+
+  // Rating buttons
+  document.querySelectorAll("[data-rate]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      const card = list[curIndex];
+      state.ratings[card.id] = btn.dataset.rate;
+      saveState();
+      if (curIndex < list.length - 1) curIndex++;
+      isFlipped = false;
+      renderAll();
+    });
+  });
+
+  // Nav buttons
+  document.getElementById("flipBtn").addEventListener("click", () => { isFlipped = !isFlipped; renderFlashcard(); });
+  document.getElementById("prevBtn").addEventListener("click", () => { curIndex--; isFlipped = false; renderAll(); });
+  document.getElementById("nextBtn").addEventListener("click", () => { curIndex++; isFlipped = false; renderAll(); });
+  document.getElementById("oxPrevBtn").addEventListener("click", () => { oxIndex--; renderAll(); });
+  document.getElementById("oxNextBtn").addEventListener("click", () => { oxIndex++; renderAll(); });
+  document.getElementById("summarySearch").addEventListener("input", renderSummary);
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if (confirm("저장된 학습 기록(암기 상태·O/X 정답률)을 모두 초기화할까요?")) {
+      state = { ratings: {}, oxAnswers: {} };
+      saveState();
+      curIndex = 0; oxIndex = 0; isFlipped = false;
+      renderAll();
+    }
+  });
+
+  renderPartChips();
+  renderAll();
+})();
+</script>
+</body>
+</html>

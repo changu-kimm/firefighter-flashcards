@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>법규2 (소방시설법 자체점검 p.347~355) 복습 플래시카드</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --accent: #0f172a;
+    --good: #16a34a;
+    --good-soft: #f0fdf4;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --bad: #dc2626;
+    --bad-soft: #fef2f2;
+    --easy: #0284c7;
+    --easy-soft: #f0f9ff;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 40px;
+  }
+  .container { max-width: 780px; margin: 0 auto; padding: 16px 14px; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 18px 20px;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.22);
+    margin-bottom: 14px;
+  }
+  header h1 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+  header p { margin: 0; font-size: 0.84rem; opacity: 0.9; }
+  .header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .btn-reset {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-reset:hover { background: rgba(255,255,255,0.26); }
+
+  /* 4 Counters */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    font: inherit;
+    width: 100%;
+    transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .stat-card:hover { border-color: #94a3b8; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1); }
+  .stat-card:active { transform: scale(0.97); }
+  .stat-card.stat-active { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18); }
+  .stat-card.stat-active-good { border-color: var(--good); background: var(--good-soft); box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2); }
+  .stat-card.stat-active-bad { border-color: var(--bad); background: var(--bad-soft); box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2); }
+  .stat-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+  .stat-val { font-size: 1.08rem; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
+  .stat-val.good { color: var(--good); }
+  .stat-val.bad { color: var(--bad); }
+  .stat-val.blue { color: var(--primary); }
+
+  /* 3 Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #e2e8f0;
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    gap: 4px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 9px 6px;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+  }
+
+  /* Filter Panel */
+  .filters {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .filter-group { margin-bottom: 8px; }
+  .filter-group:last-child { margin-bottom: 0; }
+  .filter-title { font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; display: block; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chip {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: #334155;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .chip.toggle-review.active {
+    background: var(--bad);
+    border-color: var(--bad);
+    color: #fff;
+  }
+  .chip.shuffle-btn {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .chip.shuffle-btn:active { transform: scale(0.96); }
+
+  /* Card Area */
+  .progress-wrap {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #16a34a);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .card-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    min-height: 270px;
+    padding: 20px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .card-box:hover { border-color: #cbd5e1; }
+  .card-box.flipped { background: #fcfdff; border-color: #93c5fd; }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .badge.type-ox { background: #f3e8ff; color: #7e22ce; }
+  .badge.status-done { background: var(--good-soft); color: var(--good); }
+  .badge.status-review { background: var(--bad-soft); color: var(--bad); }
+  .badge.tag { background: #f1f5f9; color: #475569; }
+  .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    padding: 6px 0 12px;
+  }
+  .q-text {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.65;
+    word-break: keep-all;
+  }
+  .blank {
+    display: inline-block;
+    min-width: 68px;
+    padding: 0 8px;
+    margin: 0 2px;
+    border-bottom: 2.5px solid var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 4px 4px 0 0;
+    font-weight: 800;
+    text-align: center;
+  }
+  .answer-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--good-soft);
+    border: 1px solid #bbf7d0;
+  }
+  .answer-label { font-size: 0.72rem; font-weight: 800; color: var(--good); margin-bottom: 4px; text-transform: uppercase; }
+  .answer-text { font-size: 1.02rem; font-weight: 800; color: #14532d; word-break: keep-all; }
+  .explain-text {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #334155;
+    background: #f8fafc;
+    border-left: 3px solid var(--primary);
+    padding: 8px 10px;
+    border-radius: 0 8px 8px 0;
+    word-break: keep-all;
+  }
+  .tap-hint {
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* Rating Buttons */
+  .rate-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .rate-btn {
+    border: 1px solid transparent;
+    border-radius: 11px;
+    padding: 10px 4px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+  }
+  .rate-btn:active { transform: scale(0.96); }
+  .rate-btn small { display: block; font-size: 0.68rem; font-weight: 600; opacity: 0.85; margin-top: 2px; }
+  .rate-again { background: var(--bad-soft); color: var(--bad); border-color: #fecaca; }
+  .rate-hard { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
+  .rate-good { background: var(--good-soft); color: var(--good); border-color: #bbf7d0; }
+  .rate-easy { background: var(--easy-soft); color: var(--easy); border-color: #bae6fd; }
+
+  /* Nav Buttons */
+  .nav-row {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .nav-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 11px;
+    padding: 11px 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .nav-btn.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* O/X Quiz */
+  .ox-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+  }
+  .ox-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .ox-btn {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 10px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.15s ease;
+  }
+  .ox-btn.o-btn { color: var(--primary); border-color: #bfdbfe; background: #eff6ff; }
+  .ox-btn.x-btn { color: var(--bad); border-color: #fecaca; background: #fef2f2; }
+  .ox-btn.selected-correct { background: var(--good); color: #fff; border-color: var(--good); }
+  .ox-btn.selected-wrong { background: var(--bad); color: #fff; border-color: var(--bad); }
+  .ox-btn:disabled { cursor: default; opacity: 0.92; }
+  .ox-feedback {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    word-break: keep-all;
+  }
+  .ox-feedback.correct { background: var(--good-soft); border: 1px solid #bbf7d0; color: #14532d; }
+  .ox-feedback.wrong { background: var(--bad-soft); border: 1px solid #fecaca; color: #7f1d1d; }
+
+  /* Summary Table */
+  .search-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 0.88rem;
+    margin-bottom: 10px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    box-shadow: var(--shadow);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 520px; }
+  th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: #f8fafc; font-weight: 800; color: #334155; position: sticky; top: 0; }
+  tr:last-child td { border-bottom: none; }
+  .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: #eef2ff; color: #3730a3; white-space: nowrap; }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 16px;
+    background: var(--surface);
+    border: 1px dashed #cbd5e1;
+    border-radius: 16px;
+    color: var(--muted);
+  }
+  .hidden { display: none !important; }
+  @media (max-width: 480px) {
+    .stats { gap: 6px; }
+    .stat-label { font-size: 0.67rem; }
+    .stat-val { font-size: 0.96rem; }
+    .q-text { font-size: 1rem; }
+    .card-box { padding: 16px; min-height: 245px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-row">
+      <div>
+        <h1>법규2 (소방시설법 자체점검 p.347~355) 복습 플래시카드</h1>
+        <p>최초·작동·종합점검·장비·주기·공공/세대점검·배치기준 (Cloze 40 + O/X 24)</p>
+      </div>
+      <button class="btn-reset" id="resetBtn">초기화</button>
+    </div>
+  </header>
+
+  <section class="stats">
+    <button type="button" class="stat-card" id="statCardCurrent" title="전체 카드 보기">
+      <div class="stat-label">현재 카드</div>
+      <div class="stat-val blue" id="statCurrent">0 / 0</div>
+    </button>
+    <button type="button" class="stat-card" id="statCardMastered" title="암기 완료 카드만 보기">
+      <div class="stat-label">암기 완료</div>
+      <div class="stat-val good" id="statMastered">0</div>
+    </button>
+    <button type="button" class="stat-card" id="statCardReview" title="복습 필요 카드만 보기">
+      <div class="stat-label">복습 필요</div>
+      <div class="stat-val bad" id="statReview">0</div>
+    </button>
+    <button type="button" class="stat-card" id="statCardOx" title="O/X 퀴즈 탭으로 이동">
+      <div class="stat-label">O/X 정답률</div>
+      <div class="stat-val" id="statOxRate">-</div>
+    </button>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="flashcard">플래시카드</button>
+    <button class="tab-btn" data-tab="ox">O/X 퀴즈</button>
+    <button class="tab-btn" data-tab="summary">전체 요약표</button>
+  </nav>
+
+  <section class="filters" id="filterPanel">
+    <div class="filter-group">
+      <span class="filter-title">파트 필터</span>
+      <div class="chip-row" id="partChips"></div>
+    </div>
+    <div class="filter-group" id="typeFilterGroup">
+      <span class="filter-title">유형 및 보기</span>
+      <div class="chip-row">
+        <button class="chip active" data-type="all">전체 유형</button>
+        <button class="chip" data-type="cloze">빈칸(Cloze)</button>
+        <button class="chip" data-type="ox">O/X</button>
+        <button class="chip toggle-review" id="reviewOnlyBtn">복습 필요만</button>
+        <button class="chip shuffle-btn" id="shuffleBtn">순서 섞기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1: Flashcards -->
+  <main id="tabFlashcard">
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div id="cardContainer"></div>
+    <div class="rate-row" id="rateRow">
+      <button class="rate-btn rate-again" data-rate="again">다시<small>복습 필요</small></button>
+      <button class="rate-btn rate-hard" data-rate="hard">어려움<small>복습 필요</small></button>
+      <button class="rate-btn rate-good" data-rate="good">좋음<small>암기 완료</small></button>
+      <button class="rate-btn rate-easy" data-rate="easy">쉬움<small>암기 완료</small></button>
+    </div>
+    <div class="nav-row" id="navRow">
+      <button class="nav-btn" id="prevBtn">이전</button>
+      <button class="nav-btn primary" id="flipBtn">뒤집기</button>
+      <button class="nav-btn" id="nextBtn">다음</button>
+    </div>
+  </main>
+
+  <!-- TAB 2: O/X Quiz -->
+  <main id="tabOx" class="hidden">
+    <div id="oxContainer"></div>
+    <div class="nav-row" id="oxNavRow" style="grid-template-columns: 1fr 1fr;">
+      <button class="nav-btn" id="oxPrevBtn">이전 문제</button>
+      <button class="nav-btn primary" id="oxNextBtn">다음 문제</button>
+    </div>
+  </main>
+
+  <!-- TAB 3: Summary Table -->
+  <main id="tabSummary" class="hidden">
+    <input type="text" class="search-input" id="summarySearch" placeholder="키워드 검색 (예: 30일, 소방청장, 과태료, 방염...)">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">파트</th>
+            <th style="width:24%;">주제</th>
+            <th style="width:58%;">핵심 정리</th>
+          </tr>
+        </thead>
+        <tbody id="summaryBody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = "law2_fac_347_355_v1";
+  const CARDS = [{"id": "c01", "part": "자체점검 개요", "type": "cloze", "tag": "p.347 최초점검", "q": "소방시설등이 신설된 경우 관계인은 건축물을 사용할 수 있게 된 날부터 {{60일 이내}}에 최초점검을 실시해야 한다.", "a": "60일 이내", "exp": "건축법 제22조 사용승인일(사용할 수 있게 된 날) 기준 60일 이내."}, {"id": "c02", "part": "자체점검 개요", "type": "cloze", "tag": "p.347 연기신청", "q": "자체점검 연기신청을 받은 소방본부장·소방서장은 받은 날부터 {{3일 이내}}에 연기 승인 여부를 결정·통보한다.", "a": "3일 이내", "exp": "자체점검 연기신청 기한도 3일 이내."}, {"id": "c03", "part": "자체점검 개요", "type": "cloze", "tag": "p.347 기술자격자", "q": "법 제22조에서 '행정안전부령으로 정하는 기술자격자'란 소방안전관리자로 선임된 {{소방시설관리사}} 및 {{소방기술사}}를 말한다.", "a": "소방시설관리사 / 소방기술사", "exp": "관계인은 스스로 점검하거나 관리업자 또는 이 기술자격자에게 점검하게 함."}, {"id": "c04", "part": "자체점검 개요", "type": "cloze", "tag": "p.347 결과보고", "q": "자체점검 결과보고서는 소방본부장 또는 소방서장에게 제출하며, 수리·교체·정비에 관한 {{이행계획}}을 포함한다.", "a": "이행계획", "exp": "불량사항에 대한 수리·교체·정비 이행계획 포함 필수."}, {"id": "c05", "part": "자체점검 개요", "type": "cloze", "tag": "p.348 벌칙", "q": "소방시설등 자체점검을 스스로 하지 않거나 관리업자등으로 하여금 정기적으로 점검하게 하지 않은 자는 {{1년 이하의 징역 또는 1천만원 이하의 벌금}}에 처한다.", "a": "1년 이하의 징역 또는 1천만원 이하의 벌금", "exp": "법 제22조 자체점검 미실시 벌칙."}, {"id": "c06", "part": "자체점검 개요", "type": "cloze", "tag": "p.348 법령위계", "q": "자체점검의 구분·대상, 점검인력 배치기준, 점검자 자격, 점검장비·방법·횟수 등 준수사항은 {{행정안전부령}}으로 정한다.", "a": "행정안전부령", "exp": "소방시설 설치 및 관리에 관한 법률 시행규칙에 규정."}, {"id": "c07", "part": "자체점검 개요", "type": "cloze", "tag": "p.348 작동vs종합", "q": "소방시설등을 인위적으로 조작하여 정상 작동 여부를 확인하는 것은 {{작동점검}}, 작동점검을 포함해 주요 구성 부품의 구조기준 적합 여부까지 확인하는 것은 {{종합점검}}이다.", "a": "작동점검 / 종합점검", "exp": "종합점검은 최초점검과 그 밖의 종합점검으로 구분."}, {"id": "c08", "part": "점검대상·자격", "type": "cloze", "tag": "p.349 작동점검 제외", "q": "작동점검 제외 대상 3가지: ① 소방안전관리자 미선임 대상, ② {{위험물 제조소등}}, ③ {{특급}} 소방안전관리대상물.", "a": "위험물 제조소등 / 특급", "exp": "간이스프링클러 설치 대상은 작동점검 제외 대상이 아님!"}, {"id": "c09", "part": "점검대상·자격", "type": "cloze", "tag": "p.349 작동점검 자격", "q": "{{간이스프링클러설비}}(주택전용 제외) 또는 {{자동화재탐지설비}}가 설치된 대상물은 관리업 소방시설관리사·특급점검자·선임된 관리사/기술사만 작동점검할 수 있다.", "a": "간이스프링클러설비 / 자동화재탐지설비", "exp": "그 외 대상물은 관계인도 점검 가능."}, {"id": "c10", "part": "점검대상·자격", "type": "cloze", "tag": "p.349 특급점검자", "q": "특급점검자 자격: ① 소방시설관리사·소방기술사, ② 소방설비기사 취득 후 소방 관련 업무 {{8년 이상}}, ③ 소방설비산업기사 취득 후 관리업체 점검업무 {{10년 이상}}.", "a": "8년 이상 / 10년 이상", "exp": "기사 8년 vs 산업기사(관리업체) 10년 구분 필수!"}, {"id": "c11", "part": "점검대상·자격", "type": "cloze", "tag": "p.350 종합점검", "q": "종합점검 대상(스물에 5천으로 다이(2) 옥자 1천 제공): {{스프링클러설비}} 설치 대상, 물분무소화설비(호스릴 제외) 연면적 {{5,000㎡ 이상}} 대상.", "a": "스프링클러설비 / 5,000㎡ 이상", "exp": "물분무소화설비 기준에서 제조소등 및 호스릴 방식만 설치한 경우는 제외."}, {"id": "c12", "part": "점검대상·자격", "type": "cloze", "tag": "p.350 다중이용업소", "q": "단란·유흥주점, 영화상영관, 노래연습장, 산후조리원, 고시원, 안마시술소 등 다중이용업소가 설치된 대상물은 연면적 {{2,000㎡ 이상}}이면 종합점검 대상이다.", "a": "2,000㎡ 이상", "exp": "복합영상물제공업 포함(비디오물소극장업 제외)."}, {"id": "c13", "part": "점검대상·자격", "type": "cloze", "tag": "p.350 터널·공공기관", "q": "종합점검 대상: {{제연설비}}가 설치된 터널, 그리고 연면적 {{1,000㎡ 이상}} 공공기관 중 옥내소화전 또는 자탐이 설치된 것({{소방대}}가 근무하는 공공기관 제외).", "a": "제연설비 / 1,000㎡ 이상 / 소방대", "exp": "터널·지하구의 연면적은 길이×평균 폭으로 계산."}, {"id": "c14", "part": "점검대상·자격", "type": "cloze", "tag": "p.350 종합점검 자격", "q": "종합점검자의 자격: ① 관리업에 등록된 {{소방시설관리사}}, ② 소방안전관리자로 선임된 소방시설관리사 및 {{소방기술사}}.", "a": "소방시설관리사 / 소방기술사", "exp": "26년 경력 기출: 선임된 소방기술사도 종합점검 주된 기술인력 가능!"}, {"id": "c15", "part": "점검대상·자격", "type": "cloze", "tag": "p.350 신설 범위", "q": "신축·증축·개축·재축·이전·용도변경·대수선 등으로 소방시설이 새로 설치된 경우 종합점검(최초점검)은 해당 특정소방대상물의 {{소방시설 전체}}에 대해 실시한다.", "a": "소방시설 전체", "exp": "신설 부분만이 아닌 전체 대상."}, {"id": "c16", "part": "점검대상·자격", "type": "cloze", "tag": "p.350 게시·보고", "q": "자체점검 실시 결과보고서는 점검 종료 후 {{10일 이내}} 관계인에게 제출하며, 본부장·서장 보고를 마친 후 출입자가 쉽게 보는 곳에 {{30일간}} 게시한다.", "a": "10일 이내 / 30일간", "exp": "16년 통합·26년 경력 기출 선지 확인 포인트."}, {"id": "c17", "part": "점검장비·주기", "type": "cloze", "tag": "p.351 공통장비", "q": "모든 소방시설 공통 점검장비(방절전): {{방수압력측정계}}, {{절연저항계}}(절연저항측정기), {{전류전압측정계}}.", "a": "방수압력측정계 / 절연저항계 / 전류전압측정계", "exp": "소화기구 점검장비는 저울."}, {"id": "c18", "part": "점검장비·주기", "type": "cloze", "tag": "p.351 수계장비", "q": "옥내·옥외소화전설비 점검장비는 {{소화전밸브압력계}}, 스프링클러·포소화설비는 {{헤드결합렌치}}이다.", "a": "소화전밸브압력계 / 헤드결합렌치", "exp": "가스계(CO2·분말·할론·할불)는 검량계·기동관누설시험기."}, {"id": "c19", "part": "점검장비·주기", "type": "cloze", "tag": "p.351 경보·제연장비", "q": "누전경보기 점검장비는 {{누전계}}, 무선통신보조설비는 {{무선기}}, 제연설비는 풍속풍압계·폐쇄력측정기·{{차압계}}이다.", "a": "누전계 / 무선기 / 차압계", "exp": "자탐·시각경보기: 열·연감지기시험기, 공기주입시험기, 연결막대, 음량계."}, {"id": "c20", "part": "점검장비·주기", "type": "cloze", "tag": "p.351 조도계", "q": "통로유도등 및 비상조명등 점검장비는 최소눈금이 {{0.1럭스 이하}}인 {{조도계}}(밝기 측정기)이다.", "a": "0.1럭스 이하 / 조도계", "exp": "p.351 대표 기출 숫자: 0.1럭스 이하!"}, {"id": "c21", "part": "점검장비·주기", "type": "cloze", "tag": "p.352 작동점검 시기", "q": "종합점검 대상 특정소방대상물의 작동점검은 종합점검(최초점검 제외)을 받은 달부터 {{6개월}}이 되는 달에 실시한다.", "a": "6개월", "exp": "종합점검 대상이 아닌 경우는 사용승인일이 속하는 달의 말일까지."}, {"id": "c22", "part": "점검장비·주기", "type": "cloze", "tag": "p.352 종합점검 횟수", "q": "종합점검은 {{연 1회 이상}} 실시하되, {{특급}} 소방안전관리대상물은 {{반기에 1회 이상}} 실시한다.", "a": "연 1회 이상 / 특급 / 반기에 1회 이상", "exp": "작동점검·종합점검(최초점검 제외)은 사용승인 후 그 다음 해부터 실시."}, {"id": "c23", "part": "점검장비·주기", "type": "cloze", "tag": "p.352 종합점검 면제", "q": "소방본부장·소방서장은 소방청장이 우수하다고 인정한 대상물에 대해 {{3년의 범위}}에서 종합점검을 면제할 수 있다(면제기간 중 {{화재}} 발생 시 제외).", "a": "3년의 범위 / 화재", "exp": "사용승인일이 여러 개면 가장 빠른 날 기준."}, {"id": "c24", "part": "점검장비·주기", "type": "cloze", "tag": "p.352 학교 특례", "q": "학교의 경우 해당 건축물의 사용승인일이 1월~6월 사이에 있는 경우에는 {{6월 30일}}까지 종합점검을 실시할 수 있다.", "a": "6월 30일", "exp": "다중이용업소 해당으로 종합점검 대상이 된 경우 그 다음 해부터 실시."}, {"id": "c25", "part": "공공·세대별 점검", "type": "cloze", "tag": "p.353 공공기관 외관", "q": "공공기관의 장은 외관점검을 {{월 1회 이상}} 실시(작동·종합점검 실시한 달은 생략 가능)하고 결과를 {{2년간}} 자체 보관해야 한다.", "a": "월 1회 이상 / 2년간", "exp": "점검자는 관계인, 소방안전관리자 또는 관리업자."}, {"id": "c26", "part": "공공·세대별 점검", "type": "cloze", "tag": "p.353 전기·가스검사", "q": "공공기관의 장은 전기시설물에 대해서는 전기사업법에 따른 {{사용전검사}}를, 가스시설에 대해서는 도시·고압·LP가스법상 검사를 받아야 한다.", "a": "사용전검사", "exp": "p.353 공공기관 의무 점검·검사 사항."}, {"id": "c27", "part": "공공·세대별 점검", "type": "cloze", "tag": "p.353 불가피 미점검", "q": "관리업자가 24시간 운영 등 불가피한 사유로 일부를 점검하지 못한 경우, 별지 기타란에 기재하고 점검방법과 함께 {{관계인}}에게 알리며 관계인이 점검해 보고서에 포함한다.", "a": "관계인", "exp": "관계인이 직접 해당 시설 점검 후 결과보고서에 포함 보고."}, {"id": "c28", "part": "공공·세대별 점검", "type": "cloze", "tag": "p.353 세대점검 주기", "q": "공동주택(아파트등) 관리자 및 입주민은 {{2년 주기}}로 모든 세대에 대하여 세대별 점검을 해야 한다.", "a": "2년 주기", "exp": "관리자 = 관리소장, 입주자대표회의 및 소방안전관리자."}, {"id": "c29", "part": "공공·세대별 점검", "type": "cloze", "tag": "p.354 원격점검", "q": "아날로그감지기 등 특수감지기가 설치되어 수신기에서 원격점검이 가능한 경우 점검할 때마다 {{모든 세대}}를 점검해야 한다(선로 단선 시 해당 세대·경계구역 {{현장점검}}).", "a": "모든 세대 / 현장점검", "exp": "원격점검 가능하면 30%/50% 분할이 아닌 매번 전 세대 점검!"}, {"id": "c30", "part": "공공·세대별 점검", "type": "cloze", "tag": "p.354 세대점검 비율", "q": "원격점검이 불가능한 경우 1회 점검 시마다 작동점검만 실시하는 공동주택은 {{50% 이상}}, 종합점검 대상 공동주택은 {{30% 이상}} 점검한다.", "a": "50% 이상 / 30% 이상", "exp": "연 1회 작동만(50%×2년=100%), 반기/연 2회(종합+작동) 대상(30%×4회=120%)."}, {"id": "c31", "part": "공공·세대별 점검", "type": "cloze", "tag": "p.354 사전안내·보관", "q": "관리자는 세대별 점검 동영상(소방청·한국소방시설관리협회 홈페이지) 안내와 {{소방시설 외관점검표}} 사전 배부를 하며, 세대별 점검현황을 끝난 날부터 {{2년간}} 자체 보관한다.", "a": "소방시설 외관점검표 / 2년간", "exp": "입주민 부재 등 미점검 세대 현황도 포함하여 2년간 보관."}, {"id": "c32", "part": "공공·세대별 점검", "type": "cloze", "tag": "p.354 미점검 세대", "q": "관리업자가 점검하기로 한 세대를 입주민 사정으로 못 한 경우, 관리자는 입주민이 스스로 점검하도록 다시 안내하되, 원하면 {{관리업자}}에게 추가 점검하게 할 수 있다.", "a": "관리업자", "exp": "자율 점검 결과는 관리자에게 제출 → 관리자가 관리업자에게 알림."}, {"id": "c33", "part": "점검인력 배치기준", "type": "cloze", "tag": "p.354 1단위(관리업)", "q": "관리업자 점검인력 1단위: 주된 점검인력 {{특급점검자 1명}} + 보조 점검인력 {{2명}}(같은 건축물 점검 시 {{4명}}, 일반은 2명 이내 추가 가능).", "a": "특급점검자 1명 / 2명 / 4명", "exp": "같은 건축물일 때 추가 보조 인력 상한 4명 주의!"}, {"id": "c34", "part": "점검인력 배치기준", "type": "cloze", "tag": "p.355 1단위(선임자)", "q": "소방안전관리자로 선임된 관리사·기술사가 점검할 때 1단위: 주된 인력 {{1명}} + 보조 인력 {{2명}}(추가 가능: {{2명 이내}}).", "a": "1명 / 2명 / 2명 이내", "exp": "보조 인력은 관계인, 보조자 또는 관리업자 소속 기술인력 가능."}, {"id": "c35", "part": "점검인력 배치기준", "type": "cloze", "tag": "p.355 1단위(관계인)", "q": "관계인이 직접 점검하는 경우 1단위: 주된 점검인력 {{관계인 1명}} + 보조 점검인력 {{2명}}.", "a": "관계인 1명 / 2명", "exp": "보조 인력은 관계인·안전관리자·보조자·관리업자 소속 기술인력 가능."}, {"id": "c36", "part": "점검인력 배치기준", "type": "cloze", "tag": "p.355 50층↑·성능위주", "q": "50층 이상 또는 성능위주설계 대상물 배치기준: 주된 점검인력은 소방시설관리사 경력 {{5년 이상}} 특급점검자 1명↑, 보조는 {{고급 1명↑ + 중급 1명↑}}.", "a": "5년 이상 / 고급 1명↑ + 중급 1명↑", "exp": "25년 공개·경력 기출 정답!"}, {"id": "c37", "part": "점검인력 배치기준", "type": "cloze", "tag": "p.355 특급대상물", "q": "특급 소방안전관리대상물(50층↑·성능위주 제외) 배치기준: 주된 인력 관리사 경력 {{3년 이상}} 특급 1명↑, 보조는 {{고급 1명↑ + 초급 1명↑}}.", "a": "3년 이상 / 고급 1명↑ + 초급 1명↑", "exp": "경력 5년 → 3년 → 1년 → 특급(경력 무관) 순으로 암기!"}, {"id": "c38", "part": "점검인력 배치기준", "type": "cloze", "tag": "p.355 1·2급 대상물", "q": "1급 또는 2급 소방안전관리대상물 배치기준: 주된 인력 관리사 경력 {{1년 이상}} 특급 1명↑, 보조는 {{중급 1명↑ + 초급 1명↑}}.", "a": "1년 이상 / 중급 1명↑ + 초급 1명↑", "exp": "보조 인력: (가)고+중 → (나)고+초 → (다)중+초 → (라)초+초."}, {"id": "c39", "part": "점검인력 배치기준", "type": "cloze", "tag": "p.355 3급 대상물", "q": "3급 소방안전관리대상물 배치기준: 주된 인력 {{특급점검자 1명 이상}}, 보조는 {{초급점검자 이상 2명 이상}}.", "a": "특급점검자 1명 이상 / 초급점검자 이상 2명 이상", "exp": "3급은 관리사 경력 요건 없음."}, {"id": "c40", "part": "점검인력 배치기준", "type": "cloze", "tag": "p.355 비고", "q": "점검인력 등급구분(특급·고급·중급·초급점검자)은 {{소방시설공사업법 시행규칙}} 별표 4의2에서 정하는 기준에 따른다.", "a": "소방시설공사업법 시행규칙", "exp": "1권 p.246 참조."}, {"id": "x01", "part": "자체점검 개요", "type": "ox", "tag": "p.347 최초점검", "q": "소방시설등이 신설된 경우 관계인은 건축물을 사용할 수 있게 된 날부터 90일 이내에 최초점검을 실시해야 한다.", "a": false, "exp": "90일(X) → 60일 이내(O)."}, {"id": "x02", "part": "자체점검 개요", "type": "ox", "tag": "p.347 연기신청", "q": "자체점검 연기신청을 받은 소방본부장·소방서장은 받은 날부터 7일 이내에 결정·통보하여야 한다.", "a": false, "exp": "연기신청·결정통보 모두 3일 이내이다."}, {"id": "x03", "part": "자체점검 개요", "type": "ox", "tag": "p.348 벌칙", "q": "자체점검을 스스로 하지 않거나 관리업자등에게 정기적으로 점검하게 하지 않은 자는 3년 이하 징역 또는 3천만원 이하 벌금에 처한다.", "a": false, "exp": "1년 이하의 징역 또는 1천만원 이하의 벌금이다."}, {"id": "x04", "part": "자체점검 개요", "type": "ox", "tag": "p.348 법령위계", "q": "자체점검의 구분·대상, 점검인력 배치기준, 점검자 자격 및 점검장비는 대통령령으로 정한다.", "a": false, "exp": "행정안전부령(시행규칙)으로 정한다."}, {"id": "x05", "part": "점검대상·자격", "type": "ox", "tag": "p.349 작동점검 제외", "q": "간이스프링클러설비를 설치한 특정소방대상물은 작동점검의 제외대상이다.", "a": false, "exp": "제외대상은 ① 안전관리자 미선임 대상, ② 위험물 제조소등, ③ 특급 대상물 3가지."}, {"id": "x06", "part": "점검대상·자격", "type": "ox", "tag": "p.349 특급점검자", "q": "소방설비기사 자격을 취득한 후 8년 이상 소방 관련 업무를 수행한 사람은 특급점검자 자격이 있다.", "a": true, "exp": "산업기사는 관리업체에서 10년 이상 점검업무 수행 시 특급점검자."}, {"id": "x07", "part": "점검대상·자격", "type": "ox", "tag": "p.350 종합점검", "q": "물분무소화설비가 설치된 연면적 4,000㎡인 특정소방대상물은 종합점검 대상이다.", "a": false, "exp": "18년 공개 기출: 물분무소화설비는 연면적 5,000㎡ 이상이어야 함(호스릴 방식 제외)."}, {"id": "x08", "part": "점검대상·자격", "type": "ox", "tag": "p.350 터널", "q": "제연설비가 설치된 터널은 자체점검 중 종합점검 대상에 포함되지 않는다.", "a": false, "exp": "26년 경력 기출: 제연설비가 설치된 터널은 종합점검 대상이다."}, {"id": "x09", "part": "점검대상·자격", "type": "ox", "tag": "p.350 공공기관", "q": "공공기관 중 연면적이 1,000㎡ 이상이고 옥내소화전이나 자탐이 설치되었더라도 소방대가 근무하면 종합점검 대상에서 제외된다.", "a": true, "exp": "소방대가 근무하는 공공기관 제외."}, {"id": "x10", "part": "점검대상·자격", "type": "ox", "tag": "p.350 점검자격", "q": "자체점검 중 종합점검은 소방안전관리자로 선임된 소방기술사가 주된 기술인력으로 점검할 수 있다.", "a": true, "exp": "26년 경력 기출 정답 지문!"}, {"id": "x11", "part": "점검장비·주기", "type": "ox", "tag": "p.351 장비", "q": "누전경보기의 자체점검 점검장비는 음량계이고, 옥내소화전설비의 점검장비는 차압계이다.", "a": false, "exp": "누전경보기=누전계, 옥내소화전=소화전밸브압력계, 차압계=제연설비."}, {"id": "x12", "part": "점검장비·주기", "type": "ox", "tag": "p.351 조도계", "q": "통로유도등과 비상조명등 점검장비는 최소눈금이 0.1럭스 이하인 조도계이다.", "a": true, "exp": "p.351 핵심 기출 포인트."}, {"id": "x13", "part": "점검장비·주기", "type": "ox", "tag": "p.352 작동점검", "q": "종합점검 대상 특정소방대상물의 작동점검은 종합점검을 받은 달부터 6개월이 되는 달에 실시한다.", "a": true, "exp": "단, 최초점검은 제외."}, {"id": "x14", "part": "점검장비·주기", "type": "ox", "tag": "p.352 특급", "q": "특급 소방안전관리대상물의 종합점검은 연 1회 이상 실시한다.", "a": false, "exp": "특급 소방안전관리대상물은 반기에 1회 이상 실시."}, {"id": "x15", "part": "점검장비·주기", "type": "ox", "tag": "p.352 면제", "q": "소방안전관리가 우수하다고 인정된 대상물은 면제기간 중 화재가 발생하더라도 3년의 범위에서 종합점검 면제가 유지된다.", "a": false, "exp": "면제기간 중 화재가 발생한 경우는 면제에서 제외."}, {"id": "x16", "part": "공공·세대별 점검", "type": "ox", "tag": "p.353 외관점검", "q": "공공기관 외관점검은 작동점검이나 종합점검을 실시한 달에도 반드시 중복 실시하여야 한다.", "a": false, "exp": "작동점검 또는 종합점검을 실시한 달에는 실시하지 않을 수 있다."}, {"id": "x17", "part": "공공·세대별 점검", "type": "ox", "tag": "p.353 세대점검", "q": "공동주택 세대별 점검은 3년 주기로 모든 세대에 대하여 실시한다.", "a": false, "exp": "3년(X) → 2년 주기(O)."}, {"id": "x18", "part": "공공·세대별 점검", "type": "ox", "tag": "p.354 원격점검", "q": "아날로그감지기 등 특수감지기가 설치되어 수신기에서 원격점검이 가능한 경우에도 1회당 전체 세대의 30%만 점검하면 된다.", "a": false, "exp": "원격점검 가능 시 점검할 때마다 '모든 세대'를 점검해야 한다."}, {"id": "x19", "part": "공공·세대별 점검", "type": "ox", "tag": "p.354 비율·보관", "q": "원격점검 불가 시 1회 점검마다 작동만 대상은 50% 이상, 종합 대상은 30% 이상 점검하며, 점검현황은 2년간 보관한다.", "a": true, "exp": "미점검 세대 현황도 포함해 2년간 자체 보관."}, {"id": "x20", "part": "점검인력 배치기준", "type": "ox", "tag": "p.354 추가인력", "q": "관리업자가 점검하는 경우 점검인력 1단위에 보조 점검인력을 같은 건축물에서는 4명 이내까지 추가할 수 있다.", "a": true, "exp": "일반은 2명 이내, 같은 건축물은 4명 이내."}, {"id": "x21", "part": "점검인력 배치기준", "type": "ox", "tag": "p.355 50층↑", "q": "50층 이상 또는 성능위주설계를 한 대상물은 주된 인력으로 소방시설관리사 경력 3년 이상인 특급점검자 1명 이상을 배치한다.", "a": false, "exp": "25년 기출: 50층↑·성능위주는 '5년 이상' (3년 이상은 특급 대상물)."}, {"id": "x22", "part": "점검인력 배치기준", "type": "ox", "tag": "p.355 특급대상", "q": "특급 소방안전관리대상물의 보조 점검인력은 고급점검자 이상 1명 이상 및 초급점검자 이상 1명 이상이다.", "a": true, "exp": "(가)고+중, (나)고+초, (다)중+초, (라)초+초."}, {"id": "x23", "part": "점검인력 배치기준", "type": "ox", "tag": "p.355 1·2급", "q": "1급 또는 2급 소방안전관리대상물의 주된 점검인력은 관리사 경력 1년 이상인 특급점검자 1명 이상이다.", "a": true, "exp": "보조는 중급 1명↑ + 초급 1명↑."}, {"id": "x24", "part": "점검인력 배치기준", "type": "ox", "tag": "p.355 3급", "q": "3급 소방안전관리대상물은 관리업자가 점검할 때 주된 점검인력으로 특급점검자 1명 이상과 보조 초급점검자 이상 2명 이상을 배치한다.", "a": true, "exp": "3급은 관리사 경력 조건 없음."}];
+  const SUMMARY = [{"part": "자체점검 개요", "topic": "최초점검·연기 (p.347)", "text": "신설 최초점검: 건축물 사용 가능일로부터 60일 이내 | 연기신청·결정통보: 3일 이내(본·서장) | 보고서: 이행계획 포함"}, {"part": "자체점검 개요", "topic": "벌칙·법령위계 (p.348)", "text": "자체점검 미실시: 1년 이하 징역 또는 1천만원 이하 벌금 | 준수사항: 행정안전부령(시행규칙)"}, {"part": "점검대상·자격", "topic": "작동점검 제외·자격 (p.349)", "text": "제외 3종: 안전관리자 미선임·위험물 제조소등·특급 | 특급점검자: 관리사·기술사 / 기사+8년 / 산기+관리업체 10년"}, {"part": "점검대상·자격", "topic": "종합점검 대상 (p.350)", "text": "최초·SP·물분무(호스릴 제외) 5천㎡↑·다중이용업소 2천㎡↑·제연 터널·공공 1천㎡↑(옥내·자탐, 소방대 제외)"}, {"part": "점검대상·자격", "topic": "종합점검 자격·보고 (p.350)", "text": "관리업 관리사 / 선임 관리사·기술사 | 보고서 제출 10일↓ / 결과표 게시 30일"}, {"part": "점검장비·주기", "topic": "공통·수계·가스계 (p.351)", "text": "공통(방절전): 방수압력·절연저항·전류전압 | 소화기구: 저울 | 옥내·외: 소화전밸브압력계 | SP·포: 헤드결합렌치 | 가스계: 검량계"}, {"part": "점검장비·주기", "topic": "경보·제연·조도 (p.351)", "text": "누전: 누전계 | 무선: 무선기 | 제연: 풍속풍압·폐쇄력·차압계 | 통로유도등·비상조명: 조도계(0.1럭스 이하)"}, {"part": "점검장비·주기", "topic": "횟수·시기·면제 (p.352)", "text": "작동: 종합 후 6개월째 달(일반은 사용승인 달 말일) | 종합: 연 1회(특급 반기 1회) | 우수 면제: 3년 범위(화재 시 제외)"}, {"part": "공공·세대별 점검", "topic": "공공 외관·전기·가스 (p.353)", "text": "외관점검: 월 1회↑(작동·종합 달 생략 가능), 2년 보관 | 전기: 사용전검사 / 가스: 도시·고압·LP가스법 검사"}, {"part": "공공·세대별 점검", "topic": "세대점검 주기·비율 (p.353~354)", "text": "2년 주기 전 세대 | 원격가능: 매번 전 세대(단선 시 현장점검) | 원격불가: 작동만 50%↑ / 종합 30%↑ | 2년 보관"}, {"part": "점검인력 배치기준", "topic": "1단위 기준 (p.354~355)", "text": "관리업: 특급 1 + 보조 2(추가 2, 같은 건물 4) | 선임 관리사·기술사: 1 + 2(추가 2) | 관계인: 1 + 2"}, {"part": "점검인력 배치기준", "topic": "50층↑·성능위주 (p.355)", "text": "주된: 관리사 경력 5년↑ 특급 1↑ | 보조: 고급 1↑ + 중급 1↑"}, {"part": "점검인력 배치기준", "topic": "특급 대상물 (p.355)", "text": "주된: 관리사 경력 3년↑ 특급 1↑ | 보조: 고급 1↑ + 초급 1↑"}, {"part": "점검인력 배치기준", "topic": "1·2급 / 3급 (p.355)", "text": "1·2급: 관리사 1년↑ + 중급·초급 | 3급: 특급 1↑ + 초급 2↑"}];
+
+  const PARTS = ["전체", ...Array.from(new Set(CARDS.map(c => c.part)))];
+
+  let state = loadState();
+  let activeTab = "flashcard";
+  let partFilter = "전체";
+  let typeFilter = "all";
+  let reviewOnly = false;
+  let masteredOnly = false;
+  let order = CARDS.map(c => c.id);
+  let curIndex = 0;
+  let isFlipped = false;
+
+  let oxOrder = CARDS.filter(c => c.type === "ox").map(c => c.id);
+  let oxIndex = 0;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return { ratings: {}, oxAnswers: {} };
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function renderBlankText(text) {
+    return escapeHtml(text).replace(/\{\{([^}]+)\}\}/g, '<span class="blank">?</span>');
+  }
+  function renderRevealedText(text) {
+    return escapeHtml(text).replace(/\{\{([^}]+)\}\}/g, '<strong style="color:#15803d;background:#dcfce7;padding:0 5px;border-radius:4px;">$1</strong>');
+  }
+
+  function isReviewNeeded(id) {
+    const r = state.ratings[id];
+    const ox = state.oxAnswers[id];
+    if (r === "again" || r === "hard") return true;
+    if (ox && ox.correct === false && r !== "good" && r !== "easy") return true;
+    return false;
+  }
+  function isMastered(id) {
+    const r = state.ratings[id];
+    return r === "good" || r === "easy";
+  }
+
+  function getFilteredCards() {
+    const byId = new Map(CARDS.map(c => [c.id, c]));
+    return order
+      .map(id => byId.get(id))
+      .filter(c => {
+        if (!c) return false;
+        if (partFilter !== "전체" && c.part !== partFilter) return false;
+        if (typeFilter !== "all" && c.type !== typeFilter) return false;
+        if (reviewOnly && !isReviewNeeded(c.id)) return false;
+        if (masteredOnly && !isMastered(c.id)) return false;
+        return true;
+      });
+  }
+
+  function getFilteredOx() {
+    const byId = new Map(CARDS.map(c => [c.id, c]));
+    return oxOrder
+      .map(id => byId.get(id))
+      .filter(c => {
+        if (!c || c.type !== "ox") return false;
+        if (partFilter !== "전체" && c.part !== partFilter) return false;
+        if (reviewOnly && !isReviewNeeded(c.id)) return false;
+        return true;
+      });
+  }
+
+  function updateStats() {
+    const list = activeTab === "ox" ? getFilteredOx() : getFilteredCards();
+    const idx = activeTab === "ox" ? oxIndex : curIndex;
+    document.getElementById("statCurrent").textContent = list.length ? `${Math.min(idx + 1, list.length)} / ${list.length}` : "0 / 0";
+
+    const mastered = CARDS.filter(c => isMastered(c.id)).length;
+    const review = CARDS.filter(c => isReviewNeeded(c.id)).length;
+    document.getElementById("statMastered").textContent = mastered;
+    document.getElementById("statReview").textContent = review;
+
+    const oxEntries = Object.values(state.oxAnswers);
+    if (oxEntries.length === 0) {
+      document.getElementById("statOxRate").textContent = "-";
+    } else {
+      const ok = oxEntries.filter(x => x.correct).length;
+      document.getElementById("statOxRate").textContent = `${Math.round(ok / oxEntries.length * 100)}%`;
+    }
+  }
+
+  function renderPartChips() {
+    const wrap = document.getElementById("partChips");
+    wrap.innerHTML = "";
+    PARTS.forEach(p => {
+      const btn = document.createElement("button");
+      btn.className = "chip" + (partFilter === p ? " active" : "");
+      btn.textContent = p;
+      btn.addEventListener("click", () => {
+        partFilter = p;
+        curIndex = 0; oxIndex = 0; isFlipped = false;
+        function syncStatActive() {
+    const cAll = document.getElementById("statCardCurrent");
+    const cMst = document.getElementById("statCardMastered");
+    const cRev = document.getElementById("statCardReview");
+    const cOx = document.getElementById("statCardOx");
+    if (cAll) cAll.classList.toggle("stat-active", activeTab === "flashcard" && !reviewOnly && !masteredOnly);
+    if (cMst) cMst.classList.toggle("stat-active-good", activeTab === "flashcard" && masteredOnly);
+    if (cRev) cRev.classList.toggle("stat-active-bad", activeTab === "flashcard" && reviewOnly);
+    if (cOx) cOx.classList.toggle("stat-active", activeTab === "ox");
+    const revBtn = document.getElementById("reviewOnlyBtn");
+    if (revBtn) revBtn.classList.toggle("active", reviewOnly);
+  }
+  function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  }
+  document.getElementById("statCardCurrent").addEventListener("click", () => {
+    switchTab("flashcard");
+    reviewOnly = false;
+    masteredOnly = false;
+    curIndex = 0; isFlipped = false;
+    renderAll();
+  });
+  document.getElementById("statCardMastered").addEventListener("click", () => {
+    switchTab("flashcard");
+    masteredOnly = !masteredOnly;
+    if (masteredOnly) reviewOnly = false;
+    curIndex = 0; isFlipped = false;
+    renderAll();
+  });
+  document.getElementById("statCardReview").addEventListener("click", () => {
+    switchTab("flashcard");
+    reviewOnly = !reviewOnly;
+    if (reviewOnly) masteredOnly = false;
+    curIndex = 0; isFlipped = false;
+    renderAll();
+  });
+  document.getElementById("statCardOx").addEventListener("click", () => {
+    masteredOnly = false;
+    switchTab("ox");
+    oxIndex = 0;
+    renderAll();
+  });
+  renderPartChips();
+        renderAll();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderFlashcard() {
+    const list = getFilteredCards();
+    const box = document.getElementById("cardContainer");
+    const rateRow = document.getElementById("rateRow");
+    const navRow = document.getElementById("navRow");
+
+    if (list.length === 0) {
+      document.getElementById("progressBar").style.width = "0%";
+      box.innerHTML = `<div class="empty-state">조건에 맞는 카드가 없습니다.<br>필터를 조정하거나 복습 필요만 보기를 해제해 보세요.</div>`;
+      rateRow.classList.add("hidden");
+      navRow.classList.add("hidden");
+      return;
+    }
+
+    if (curIndex >= list.length) curIndex = 0;
+    if (curIndex < 0) curIndex = list.length - 1;
+    const card = list[curIndex];
+    const pct = ((curIndex + 1) / list.length) * 100;
+    document.getElementById("progressBar").style.width = pct + "%";
+
+    rateRow.classList.remove("hidden");
+    navRow.classList.remove("hidden");
+
+    let statusBadge = "";
+    if (isMastered(card.id)) statusBadge = `<span class="badge status-done">암기 완료</span>`;
+    else if (isReviewNeeded(card.id)) statusBadge = `<span class="badge status-review">복습 필요</span>`;
+
+    const typeLabel = card.type === "ox" ? "O/X" : "빈칸(Cloze)";
+    const typeClass = card.type === "ox" ? "badge type-ox" : "badge";
+
+    let bodyHtml = "";
+    if (!isFlipped) {
+      const qHtml = card.type === "cloze" ? renderBlankText(card.q) : escapeHtml(card.q);
+      bodyHtml = `
+        <div class="q-text">${qHtml}</div>
+        <div class="tap-hint">카드를 탭하거나 [뒤집기]를 눌러 정답 확인</div>
+      `;
+    } else {
+      const qHtml = card.type === "cloze" ? renderRevealedText(card.q) : escapeHtml(card.q);
+      const ansText = card.type === "ox" ? (card.a ? "O (맞음)" : "X (틀림)") : escapeHtml(card.a);
+      bodyHtml = `
+        <div class="q-text">${qHtml}</div>
+        <div class="answer-box">
+          <div class="answer-label">정답</div>
+          <div class="answer-text">${ansText}</div>
+        </div>
+        ${card.exp ? `<div class="explain-text">${escapeHtml(card.exp)}</div>` : ""}
+      `;
+    }
+
+    box.innerHTML = `
+      <div class="card-box ${isFlipped ? "flipped" : ""}" id="activeCard">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge">${escapeHtml(card.part)}</span>
+            <span class="${typeClass}">${typeLabel}</span>
+            ${card.tag ? `<span class="badge tag">${escapeHtml(card.tag)}</span>` : ""}
+          </div>
+          ${statusBadge}
+        </div>
+        <div class="card-body">${bodyHtml}</div>
+      </div>
+    `;
+    document.getElementById("activeCard").addEventListener("click", () => {
+      isFlipped = !isFlipped;
+      renderFlashcard();
+    });
+    document.getElementById("flipBtn").textContent = isFlipped ? "문제 보기" : "뒤집기";
+    document.getElementById("prevBtn").disabled = list.length <= 1;
+    document.getElementById("nextBtn").disabled = list.length <= 1;
+  }
+
+  function renderOx() {
+    const list = getFilteredOx();
+    const wrap = document.getElementById("oxContainer");
+    const navRow = document.getElementById("oxNavRow");
+
+    if (list.length === 0) {
+      wrap.innerHTML = `<div class="empty-state">조건에 맞는 O/X 문제가 없습니다.<br>필터를 조정해 보세요.</div>`;
+      navRow.classList.add("hidden");
+      return;
+    }
+    navRow.classList.remove("hidden");
+    if (oxIndex >= list.length) oxIndex = 0;
+    if (oxIndex < 0) oxIndex = list.length - 1;
+    const card = list[oxIndex];
+    const saved = state.oxAnswers[card.id];
+
+    let oClass = "ox-btn o-btn";
+    let xClass = "ox-btn x-btn";
+    let feedbackHtml = "";
+    if (saved) {
+      if (saved.choice === true) oClass += saved.correct ? " selected-correct" : " selected-wrong";
+      if (saved.choice === false) xClass += saved.correct ? " selected-correct" : " selected-wrong";
+      const cls = saved.correct ? "correct" : "wrong";
+      const ansWord = card.a ? "O" : "X";
+      feedbackHtml = `
+        <div class="ox-feedback ${cls}">
+          <strong>${saved.correct ? "정답입니다!" : `오답입니다. 정답은 ${ansWord}입니다.`}</strong><br>
+          ${escapeHtml(card.exp || "")}
+        </div>
+      `;
+    }
+
+    wrap.innerHTML = `
+      <div class="ox-card">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge">${escapeHtml(card.part)}</span>
+            <span class="badge type-ox">O/X ${oxIndex + 1} / ${list.length}</span>
+            ${card.tag ? `<span class="badge tag">${escapeHtml(card.tag)}</span>` : ""}
+          </div>
+          ${saved ? `<button class="chip" id="oxRetryOne">다시 풀기</button>` : ""}
+        </div>
+        <div class="q-text" style="margin:10px 0 6px;">${escapeHtml(card.q)}</div>
+        <div class="ox-buttons">
+          <button class="${oClass}" id="chooseO" ${saved ? "disabled" : ""}>O</button>
+          <button class="${xClass}" id="chooseX" ${saved ? "disabled" : ""}>X</button>
+        </div>
+        ${feedbackHtml}
+      </div>
+    `;
+
+    if (!saved) {
+      document.getElementById("chooseO").addEventListener("click", () => answerOx(card, true));
+      document.getElementById("chooseX").addEventListener("click", () => answerOx(card, false));
+    } else {
+      document.getElementById("oxRetryOne").addEventListener("click", () => {
+        delete state.oxAnswers[card.id];
+        saveState();
+        renderAll();
+      });
+    }
+    document.getElementById("oxPrevBtn").disabled = list.length <= 1;
+    document.getElementById("oxNextBtn").disabled = list.length <= 1;
+  }
+
+  function answerOx(card, choice) {
+    const correct = (choice === card.a);
+    state.oxAnswers[card.id] = { choice, correct };
+    if (!correct) state.ratings[card.id] = "again";
+    else if (state.ratings[card.id] !== "easy") state.ratings[card.id] = "good";
+    saveState();
+    renderAll();
+  }
+
+  function renderSummary() {
+    const q = (document.getElementById("summarySearch").value || "").trim().toLowerCase();
+    const tbody = document.getElementById("summaryBody");
+    const rows = SUMMARY.filter(r => {
+      if (partFilter !== "전체" && r.part !== partFilter) return false;
+      if (!q) return true;
+      return (r.part + " " + r.topic + " " + r.text).toLowerCase().includes(q);
+    });
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td><span class="pill">${escapeHtml(r.part)}</span></td>
+        <td><strong>${escapeHtml(r.topic)}</strong></td>
+        <td>${escapeHtml(r.text)}</td>
+      </tr>
+    `).join("") || `<tr><td colspan="3" style="text-align:center;color:#64748b;padding:24px;">검색 결과가 없습니다.</td></tr>`;
+  }
+
+  function renderAll() {
+    document.getElementById("tabFlashcard").classList.toggle("hidden", activeTab !== "flashcard");
+    document.getElementById("tabOx").classList.toggle("hidden", activeTab !== "ox");
+    document.getElementById("tabSummary").classList.toggle("hidden", activeTab !== "summary");
+    document.getElementById("typeFilterGroup").classList.toggle("hidden", activeTab !== "flashcard");
+
+    if (activeTab === "flashcard") renderFlashcard();
+    else if (activeTab === "ox") renderOx();
+    else renderSummary();
+
+    updateStats();
+    if (typeof syncStatActive === "function") syncStatActive();
+  }
+
+  // Tab events
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeTab = btn.dataset.tab;
+      renderAll();
+    });
+  });
+
+  // Type chips
+  document.querySelectorAll("[data-type]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-type]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      typeFilter = btn.dataset.type;
+      curIndex = 0; isFlipped = false;
+      renderAll();
+    });
+  });
+
+  document.getElementById("reviewOnlyBtn").addEventListener("click", (e) => {
+    reviewOnly = !reviewOnly;
+    if (reviewOnly) masteredOnly = false;
+    e.currentTarget.classList.toggle("active", reviewOnly);
+    curIndex = 0; oxIndex = 0; isFlipped = false;
+    renderAll();
+  });
+
+  document.getElementById("shuffleBtn").addEventListener("click", () => {
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    for (let i = oxOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [oxOrder[i], oxOrder[j]] = [oxOrder[j], oxOrder[i]];
+    }
+    curIndex = 0; oxIndex = 0; isFlipped = false;
+    renderAll();
+  });
+
+  // Rating buttons
+  document.querySelectorAll("[data-rate]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      const card = list[curIndex];
+      state.ratings[card.id] = btn.dataset.rate;
+      saveState();
+      if (curIndex < list.length - 1) curIndex++;
+      isFlipped = false;
+      renderAll();
+    });
+  });
+
+  // Nav buttons
+  document.getElementById("flipBtn").addEventListener("click", () => { isFlipped = !isFlipped; renderFlashcard(); });
+  document.getElementById("prevBtn").addEventListener("click", () => { curIndex--; isFlipped = false; renderAll(); });
+  document.getElementById("nextBtn").addEventListener("click", () => { curIndex++; isFlipped = false; renderAll(); });
+  document.getElementById("oxPrevBtn").addEventListener("click", () => { oxIndex--; renderAll(); });
+  document.getElementById("oxNextBtn").addEventListener("click", () => { oxIndex++; renderAll(); });
+  document.getElementById("summarySearch").addEventListener("input", renderSummary);
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if (confirm("저장된 학습 기록(암기 상태·O/X 정답률)을 모두 초기화할까요?")) {
+      state = { ratings: {}, oxAnswers: {} };
+      saveState();
+      curIndex = 0; oxIndex = 0; isFlipped = false;
+      renderAll();
+    }
+  });
+
+  renderPartChips();
+  renderAll();
+})();
+</script>
+</body>
+</html>
