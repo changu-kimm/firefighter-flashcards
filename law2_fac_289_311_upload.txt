@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>법규2 (소방시설법 p.289~311) 복습 플래시카드</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --accent: #0f172a;
+    --good: #16a34a;
+    --good-soft: #f0fdf4;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --bad: #dc2626;
+    --bad-soft: #fef2f2;
+    --easy: #0284c7;
+    --easy-soft: #f0f9ff;
+    --radius: 14px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 40px;
+  }
+  .container { max-width: 780px; margin: 0 auto; padding: 16px 14px; }
+  header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 18px 20px;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.22);
+    margin-bottom: 14px;
+  }
+  header h1 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+  header p { margin: 0; font-size: 0.84rem; opacity: 0.9; }
+  .header-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .btn-reset {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-reset:hover { background: rgba(255,255,255,0.26); }
+
+  /* 4 Counters */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    font: inherit;
+    width: 100%;
+    transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .stat-card:hover { border-color: #94a3b8; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1); }
+  .stat-card:active { transform: scale(0.97); }
+  .stat-card.stat-active { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18); }
+  .stat-card.stat-active-good { border-color: var(--good); background: var(--good-soft); box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2); }
+  .stat-card.stat-active-bad { border-color: var(--bad); background: var(--bad-soft); box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2); }
+  .stat-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+  .stat-val { font-size: 1.08rem; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; }
+  .stat-val.good { color: var(--good); }
+  .stat-val.bad { color: var(--bad); }
+  .stat-val.blue { color: var(--primary); }
+
+  /* 3 Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #e2e8f0;
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    gap: 4px;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    padding: 9px 6px;
+    border-radius: 9px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+  }
+
+  /* Filter Panel */
+  .filters {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .filter-group { margin-bottom: 8px; }
+  .filter-group:last-child { margin-bottom: 0; }
+  .filter-title { font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; display: block; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chip {
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: #334155;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .chip.toggle-review.active {
+    background: var(--bad);
+    border-color: var(--bad);
+    color: #fff;
+  }
+  .chip.shuffle-btn {
+    background: #f1f5f9;
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  .chip.shuffle-btn:active { transform: scale(0.96); }
+
+  /* Card Area */
+  .progress-wrap {
+    height: 6px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #16a34a);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .card-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    min-height: 270px;
+    padding: 20px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .card-box:hover { border-color: #cbd5e1; }
+  .card-box.flipped { background: #fcfdff; border-color: #93c5fd; }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .badge.type-ox { background: #f3e8ff; color: #7e22ce; }
+  .badge.status-done { background: var(--good-soft); color: var(--good); }
+  .badge.status-review { background: var(--bad-soft); color: var(--bad); }
+  .badge.tag { background: #f1f5f9; color: #475569; }
+  .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    padding: 6px 0 12px;
+  }
+  .q-text {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.65;
+    word-break: keep-all;
+  }
+  .blank {
+    display: inline-block;
+    min-width: 68px;
+    padding: 0 8px;
+    margin: 0 2px;
+    border-bottom: 2.5px solid var(--primary);
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 4px 4px 0 0;
+    font-weight: 800;
+    text-align: center;
+  }
+  .answer-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--good-soft);
+    border: 1px solid #bbf7d0;
+  }
+  .answer-label { font-size: 0.72rem; font-weight: 800; color: var(--good); margin-bottom: 4px; text-transform: uppercase; }
+  .answer-text { font-size: 1.02rem; font-weight: 800; color: #14532d; word-break: keep-all; }
+  .explain-text {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #334155;
+    background: #f8fafc;
+    border-left: 3px solid var(--primary);
+    padding: 8px 10px;
+    border-radius: 0 8px 8px 0;
+    word-break: keep-all;
+  }
+  .tap-hint {
+    text-align: center;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* Rating Buttons */
+  .rate-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .rate-btn {
+    border: 1px solid transparent;
+    border-radius: 11px;
+    padding: 10px 4px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+  }
+  .rate-btn:active { transform: scale(0.96); }
+  .rate-btn small { display: block; font-size: 0.68rem; font-weight: 600; opacity: 0.85; margin-top: 2px; }
+  .rate-again { background: var(--bad-soft); color: var(--bad); border-color: #fecaca; }
+  .rate-hard { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
+  .rate-good { background: var(--good-soft); color: var(--good); border-color: #bbf7d0; }
+  .rate-easy { background: var(--easy-soft); color: var(--easy); border-color: #bae6fd; }
+
+  /* Nav Buttons */
+  .nav-row {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .nav-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 11px;
+    padding: 11px 8px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .nav-btn.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* O/X Quiz */
+  .ox-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+  }
+  .ox-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .ox-btn {
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 10px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.15s ease;
+  }
+  .ox-btn.o-btn { color: var(--primary); border-color: #bfdbfe; background: #eff6ff; }
+  .ox-btn.x-btn { color: var(--bad); border-color: #fecaca; background: #fef2f2; }
+  .ox-btn.selected-correct { background: var(--good); color: #fff; border-color: var(--good); }
+  .ox-btn.selected-wrong { background: var(--bad); color: #fff; border-color: var(--bad); }
+  .ox-btn:disabled { cursor: default; opacity: 0.92; }
+  .ox-feedback {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    word-break: keep-all;
+  }
+  .ox-feedback.correct { background: var(--good-soft); border: 1px solid #bbf7d0; color: #14532d; }
+  .ox-feedback.wrong { background: var(--bad-soft); border: 1px solid #fecaca; color: #7f1d1d; }
+
+  /* Summary Table */
+  .search-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 0.88rem;
+    margin-bottom: 10px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); }
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    box-shadow: var(--shadow);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 520px; }
+  th, td { padding: 10px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: #f8fafc; font-weight: 800; color: #334155; position: sticky; top: 0; }
+  tr:last-child td { border-bottom: none; }
+  .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: #eef2ff; color: #3730a3; white-space: nowrap; }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 16px;
+    background: var(--surface);
+    border: 1px dashed #cbd5e1;
+    border-radius: 16px;
+    color: var(--muted);
+  }
+  .hidden { display: none !important; }
+  @media (max-width: 480px) {
+    .stats { gap: 6px; }
+    .stat-label { font-size: 0.67rem; }
+    .stat-val { font-size: 0.96rem; }
+    .q-text { font-size: 1rem; }
+    .card-box { padding: 16px; min-height: 245px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="header-row">
+      <div>
+        <h1>법규2 (소방시설법 p.289~311) 복습 플래시카드</h1>
+        <p>제2장(법 제11조~제14조) · 별표 2·4·5·6·7 (스캔 23쪽 전원 포함: p.289~311)</p>
+      </div>
+      <button class="btn-reset" id="resetBtn">초기화</button>
+    </div>
+  </header>
+
+  <section class="stats">
+    <button type="button" class="stat-card" id="statCardCurrent" title="전체 카드 보기">
+      <div class="stat-label">현재 카드</div>
+      <div class="stat-val blue" id="statCurrent">0 / 0</div>
+    </button>
+    <button type="button" class="stat-card" id="statCardMastered" title="암기 완료 카드만 보기">
+      <div class="stat-label">암기 완료</div>
+      <div class="stat-val good" id="statMastered">0</div>
+    </button>
+    <button type="button" class="stat-card" id="statCardReview" title="복습 필요 카드만 보기">
+      <div class="stat-label">복습 필요</div>
+      <div class="stat-val bad" id="statReview">0</div>
+    </button>
+    <button type="button" class="stat-card" id="statCardOx" title="O/X 퀴즈 탭으로 이동">
+      <div class="stat-label">O/X 정답률</div>
+      <div class="stat-val" id="statOxRate">-</div>
+    </button>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="flashcard">플래시카드</button>
+    <button class="tab-btn" data-tab="ox">O/X 퀴즈</button>
+    <button class="tab-btn" data-tab="summary">전체 요약표</button>
+  </nav>
+
+  <section class="filters" id="filterPanel">
+    <div class="filter-group">
+      <span class="filter-title">파트 필터</span>
+      <div class="chip-row" id="partChips"></div>
+    </div>
+    <div class="filter-group" id="typeFilterGroup">
+      <span class="filter-title">유형 및 보기</span>
+      <div class="chip-row">
+        <button class="chip active" data-type="all">전체 유형</button>
+        <button class="chip" data-type="cloze">빈칸(Cloze)</button>
+        <button class="chip" data-type="ox">O/X</button>
+        <button class="chip toggle-review" id="reviewOnlyBtn">복습 필요만</button>
+        <button class="chip shuffle-btn" id="shuffleBtn">순서 섞기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1: Flashcards -->
+  <main id="tabFlashcard">
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div id="cardContainer"></div>
+    <div class="rate-row" id="rateRow">
+      <button class="rate-btn rate-again" data-rate="again">다시<small>복습 필요</small></button>
+      <button class="rate-btn rate-hard" data-rate="hard">어려움<small>복습 필요</small></button>
+      <button class="rate-btn rate-good" data-rate="good">좋음<small>암기 완료</small></button>
+      <button class="rate-btn rate-easy" data-rate="easy">쉬움<small>암기 완료</small></button>
+    </div>
+    <div class="nav-row" id="navRow">
+      <button class="nav-btn" id="prevBtn">이전</button>
+      <button class="nav-btn primary" id="flipBtn">뒤집기</button>
+      <button class="nav-btn" id="nextBtn">다음</button>
+    </div>
+  </main>
+
+  <!-- TAB 2: O/X Quiz -->
+  <main id="tabOx" class="hidden">
+    <div id="oxContainer"></div>
+    <div class="nav-row" id="oxNavRow" style="grid-template-columns: 1fr 1fr;">
+      <button class="nav-btn" id="oxPrevBtn">이전 문제</button>
+      <button class="nav-btn primary" id="oxNextBtn">다음 문제</button>
+    </div>
+  </main>
+
+  <!-- TAB 3: Summary Table -->
+  <main id="tabSummary" class="hidden">
+    <input type="text" class="search-input" id="summarySearch" placeholder="키워드 검색 (예: 30일, 소방청장, 과태료, 방염...)">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">파트</th>
+            <th style="width:24%;">주제</th>
+            <th style="width:58%;">핵심 정리</th>
+          </tr>
+        </thead>
+        <tbody id="summaryBody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = "law2_fac_289_311_v1";
+  const CARDS = [
+  {
+    "id": "c01",
+    "part": "차량용 소화기",
+    "type": "cloze",
+    "tag": "설치 대상 · p.289",
+    "q": "차량용 소화기 설치·비치 대상 자동차는 {{5인승 이상의 승용자동차}}, 승합자동차, 화물자동차, 특수자동차이다.",
+    "a": "5인승 이상의 승용자동차",
+    "exp": "법 제11조. 5인승 이상 승용·승합·화물·특수자동차를 제작·조립·수입·판매하려는 자 또는 해당 자동차의 소유자는 차량용 소화기를 설치·비치해야 한다. 이륜자동차는 제외(날개 38번 확인)."
+  },
+  {
+    "id": "c02",
+    "part": "차량용 소화기",
+    "type": "cloze",
+    "tag": "위임·주체 · p.289",
+    "q": "차량용 소화기의 설치 또는 비치 기준은 {{행정안전부령}}으로 정한다.",
+    "a": "행정안전부령",
+    "exp": "법 제11조 제1항 ②. 시행규칙 [별표 2]에서 차종별 능력단위와 수량을 정한다."
+  },
+  {
+    "id": "c03",
+    "part": "차량용 소화기",
+    "type": "cloze",
+    "tag": "설치 확인·통보 · p.289",
+    "q": "{{국토교통부장관}}은 자동차검사 시 차량용 소화기의 설치·비치 여부 등을 확인하고, 그 결과를 매년 {{12월 31일}}까지 {{소방청장}}에게 통보하여야 한다.",
+    "a": "국토교통부장관 / 12월 31일 / 소방청장",
+    "exp": "법 제11조 제2항. 확인권자(국토교통부장관), 기한(매년 12월 31일), 통보대상(소방청장) 구분 필수!"
+  },
+  {
+    "id": "c04",
+    "part": "차량용 소화기",
+    "type": "cloze",
+    "tag": "별표 2 · p.290",
+    "q": "승용자동차 및 경형승합자동차는 능력단위 {{1}} 이상의 소화기 {{1개 이상}}을 사용하기 쉬운 곳에 설치 또는 비치한다.",
+    "a": "1 / 1개 이상",
+    "exp": "시행규칙 [별표 2]. 승용자동차와 경형승합자동차는 모두 능력단위 1 이상 1개 이상."
+  },
+  {
+    "id": "c05",
+    "part": "차량용 소화기",
+    "type": "cloze",
+    "tag": "별표 2 · p.290",
+    "q": "승차정원 15인 이하 승합자동차는 능력단위 {{2}} 이상 소화기 1개 이상 또는 능력단위 {{1}} 이상 소화기 {{2개 이상}}을 설치한다.",
+    "a": "2 / 1 / 2개 이상",
+    "exp": "시행규칙 [별표 2]. 비고: 승차정원 11인 이상 승합자동차는 운전석 또는 운전석과 옆으로 나란한 좌석 주위에 1개 이상 설치."
+  },
+  {
+    "id": "c06",
+    "part": "차량용 소화기",
+    "type": "cloze",
+    "tag": "별표 2 · p.290",
+    "q": "승차정원 16인~35인 승합자동차는 능력단위 {{2}} 이상 소화기 {{2개 이상}}을 설치한다.",
+    "a": "2 / 2개 이상",
+    "exp": "시행규칙 [별표 2]. 승차정원 23인 초과·너비 2.3m 초과 시 운전자 좌석 부근에 가로 600mm, 세로 200mm 이상 공간 확보 후 1개 이상 설치."
+  },
+  {
+    "id": "c07",
+    "part": "차량용 소화기",
+    "type": "cloze",
+    "tag": "별표 2 · p.290",
+    "q": "승차정원 36인 이상 승합자동차는 능력단위 {{3}} 이상 1개 이상 및 능력단위 {{2}} 이상 1개 이상을 설치한다. (2층 대형은 위층에 능력단위 {{3}} 이상 1개 이상 추가)",
+    "a": "3 / 2 / 3",
+    "exp": "시행규칙 [별표 2]. '또는'이 아니라 '및'으로 총 2개 이상(2층 대형은 위층 차실에 3 이상 1개 추가)."
+  },
+  {
+    "id": "c08",
+    "part": "차량용 소화기",
+    "type": "cloze",
+    "tag": "별표 2 · p.290",
+    "q": "화물·특수자동차(피견인 제외) 중 {{중형 이하}}는 능력단위 1 이상 1개 이상, {{대형 이상}}은 능력단위 2 이상 1개 이상 또는 능력단위 1 이상 2개 이상을 설치한다.",
+    "a": "중형 이하 / 대형 이상",
+    "exp": "시행규칙 [별표 2]. 25년 공개·경력 기출(날개 39번) ㄱ~ㄹ 모두 옳음 확인."
+  },
+  {
+    "id": "c09",
+    "part": "차량용 소화기",
+    "type": "cloze",
+    "tag": "위험물·고압가스 · p.290",
+    "q": "지정수량 이상 위험물·고압가스 운송 특수자동차는 이동탱크저장소 기준에 따라 {{2개 이상}} 설치한다. (이산화탄소 {{3.2kg}} 이상, 소화분말 {{3.3kg}} 이상, 강화액 {{8L}} 이상)",
+    "a": "2개 이상 / 3.2kg / 3.3kg / 8L",
+    "exp": "시행규칙 [별표 2]. 그 외 CF₂ClBr 2L 이상, CF₃Br 2L 이상, C₂F₄Br₂ 1L 이상."
+  },
+  {
+    "id": "c10",
+    "part": "관리·폐쇄·정보시스템",
+    "type": "cloze",
+    "tag": "장애인등 소방시설 · p.291",
+    "q": "관계인이 장애인등에 적합하게 설치·관리해야 하는 소방시설은 {{경보설비}} 및 {{피난구조설비}}를 말한다.",
+    "a": "경보설비 / 피난구조설비",
+    "exp": "법 제12조 제1항. 소화설비나 소화활동설비가 아니라 경보설비 및 피난구조설비이다."
+  },
+  {
+    "id": "c11",
+    "part": "관리·폐쇄·정보시스템",
+    "type": "cloze",
+    "tag": "조치명령 · p.291",
+    "q": "소방시설이 화재안전기준에 따라 설치·관리되지 않을 때 관계인에게 필요한 조치를 명할 수 있는 자는 {{소방본부장}}이나 {{소방서장}}이다.",
+    "a": "소방본부장 / 소방서장",
+    "exp": "법 제12조 제2항. 소방청장·시도지사가 아니라 소방본부장이나 소방서장."
+  },
+  {
+    "id": "c12",
+    "part": "관리·폐쇄·정보시스템",
+    "type": "cloze",
+    "tag": "폐쇄·차단 예외 · p.291",
+    "q": "관계인은 소방시설의 폐쇄(잠금 포함)·차단 행위를 하여서는 안 되나, 소방시설의 {{점검·정비}}를 위하여 필요한 경우 폐쇄·차단은 할 수 있다. 이때 안전 행동요령 지침은 {{소방청장}}이 마련하여 고시한다.",
+    "a": "점검·정비 / 소방청장",
+    "exp": "법 제12조 제3항."
+  },
+  {
+    "id": "c13",
+    "part": "관리·폐쇄·정보시스템",
+    "type": "cloze",
+    "tag": "벌칙 비교 · p.291",
+    "q": "소방시설 미설치·미관리는 {{300만원 이하 과태료}}, 조치명령 위반은 {{3년 이하 징역 또는 3천만원 이하 벌금}}이다.",
+    "a": "300만원 이하 과태료 / 3년 이하 징역 또는 3천만원 이하 벌금",
+    "exp": "법 제12조 관련 벌칙. 미설치 자체는 과태료, 조치명령 불이행부터 징역/벌금."
+  },
+  {
+    "id": "c14",
+    "part": "관리·폐쇄·정보시스템",
+    "type": "cloze",
+    "tag": "폐쇄·차단 벌칙 · p.291",
+    "q": "소방시설 폐쇄·차단 행위로 위험발생 시 {{5년/5천만원}}, 사람 상해 시 {{7년/7천만원}}, 사람 사망 시 {{10년/1억원}} 이하의 징역 또는 벌금에 처한다.",
+    "a": "5년/5천만원 / 7년/7천만원 / 10년/1억원",
+    "exp": "기출 단골 숫자: 5·5 → 7·7 → 10·1."
+  },
+  {
+    "id": "c15",
+    "part": "관리·폐쇄·정보시스템",
+    "type": "cloze",
+    "tag": "정보관리시스템 · p.292",
+    "q": "소방시설정보관리시스템 구축·운영권자는 {{소방청장, 소방본부장 또는 소방서장}}이며, 작동정보를 해당 특정소방대상물 관계인에게 {{통보하여야 한다}}.",
+    "a": "소방청장, 소방본부장 또는 소방서장 / 통보하여야 한다",
+    "exp": "법 제12조. 시스템 구축·운영은 임의('할 수 있다'), 작동정보 통보는 의무('하여야 한다')."
+  },
+  {
+    "id": "c16",
+    "part": "관리·폐쇄·정보시스템",
+    "type": "cloze",
+    "tag": "시스템 대상 · p.293",
+    "q": "소방시설정보관리시스템 구축·운영 대상은 대통령령(영 제12조)으로 정하는 문화·종교·판매·의료·노유자·숙박가능 수련·업무·숙박·공장·창고·위험물·지하상가·터널·지하구 등이다. ({{근린생활시설}}은 기본 열거 대상 아님)",
+    "a": "근린생활시설",
+    "exp": "영 제12조 및 날개 40번 정답 ③ 확인."
+  },
+  {
+    "id": "c17",
+    "part": "관리·폐쇄·정보시스템",
+    "type": "cloze",
+    "tag": "시스템 운영 · p.293",
+    "q": "소방시설정보관리시스템으로 고장 등 {{비정상적인 작동정보}}를 수집한 경우 관계인에게 그 사실을 {{알려주어야 한다}}. 개선사항 정보는 제공할 {{수 있다}}.",
+    "a": "비정상적인 작동정보 / 알려주어야 한다 / 수 있다",
+    "exp": "시행규칙 제15조. 전담인력은 둘 '수 있다', 세부 사항은 '소방청장'이 정한다."
+  },
+  {
+    "id": "c18",
+    "part": "특례·면제·예외",
+    "type": "cloze",
+    "tag": "적용 원칙 · p.294",
+    "q": "소방본부장·소방서장은 기준이 변경되어 강화되는 경우 기존 특정소방대상물의 소방시설에 대하여 {{변경 전}}의 대통령령 또는 화재안전기준을 적용한다.",
+    "a": "변경 전",
+    "exp": "법 제13조. 기존에는 건축물의 신축·개축·재축·이전 및 대수선 중인 특정소방대상물을 포함한다."
+  },
+  {
+    "id": "c19",
+    "part": "특례·면제·예외",
+    "type": "cloze",
+    "tag": "강화기준 소급 · p.295",
+    "q": "변경으로 강화된 기준을 적용할 수 있는 5대 소방시설은 {{소화기구, 비상경보설비, 자동화재탐지설비, 자동화재속보설비, 피난구조설비}}이다.",
+    "a": "소화기구, 비상경보설비, 자동화재탐지설비, 자동화재속보설비, 피난구조설비",
+    "exp": "법 제13조. 암기법: 소비자자피."
+  },
+  {
+    "id": "c20",
+    "part": "특례·면제·예외",
+    "type": "cloze",
+    "tag": "강화기준 대상 · p.295",
+    "q": "강화된 기준을 적용하는 특정소방대상물 중 {{노유자시설}}은 간이스프링클러·자탐·단독경보형 감지기, {{의료시설}}은 스프링클러·간이스프링클러·자탐·자속이다.",
+    "a": "노유자시설 / 의료시설",
+    "exp": "영 제13조. 날개 41번(19년 경력): 노유자시설 비상방송설비는 소급 적용 대상이 아님!"
+  },
+  {
+    "id": "c21",
+    "part": "특례·면제·예외",
+    "type": "cloze",
+    "tag": "강화기준 대상 · p.295",
+    "q": "공동구 및 전력·통신사업용 지하구에 강화된 기준을 적용하는 설비는 소화기, 자동소화장치, {{자동화재탐지설비}}, 통합감시시설, {{유도등}} 및 {{연소방지설비}}이다.",
+    "a": "자동화재탐지설비 / 유도등 / 연소방지설비",
+    "exp": "영 제13조. 암기법: 지공(자유연 탐소통)."
+  },
+  {
+    "id": "c22",
+    "part": "특례·면제·예외",
+    "type": "cloze",
+    "tag": "유사면제 별표5 · p.296",
+    "q": "자동소화장치(주거용·상업용 주방자동소화장치 제외) 대신 {{물분무등소화설비}}를 적법 설치하면 유효범위에서 면제된다.",
+    "a": "물분무등소화설비",
+    "exp": "영 [별표 5] ①. 주거용·상업용 주방자동소화장치는 제외된다는 점 주의."
+  },
+  {
+    "id": "c23",
+    "part": "특례·면제·예외",
+    "type": "cloze",
+    "tag": "유사면제 별표5 · p.296",
+    "q": "옥내소화전설비 설치가 곤란하다고 인정되는 경우 {{호스릴 방식의 미분무소화설비}} 또는 {{옥외소화전설비}}를 적법 설치하면 유효범위에서 면제된다.",
+    "a": "호스릴 방식의 미분무소화설비 / 옥외소화전설비",
+    "exp": "영 [별표 5] ②. 권한자: 소방본부장 또는 소방서장."
+  },
+  {
+    "id": "c24",
+    "part": "특례·면제·예외",
+    "type": "cloze",
+    "tag": "유사면제 별표5 · p.296",
+    "q": "간이스프링클러설비를 설치해야 할 대상에 {{스프링클러설비, 물분무소화설비 또는 미분무소화설비}}를 적법 설치하면 유효범위에서 면제된다.",
+    "a": "스프링클러설비, 물분무소화설비 또는 미분무소화설비",
+    "exp": "영 [별표 5] ④. 날개 42·43번 기출: 분말소화설비나 포소화설비는 면제 사유가 아님!"
+  },
+  {
+    "id": "c25",
+    "part": "특례·면제·예외",
+    "type": "cloze",
+    "tag": "유사면제 별표5 · p.297",
+    "q": "비상경보설비를 설치해야 할 대상에 {{단독경보형 감지기}}를 {{2개 이상}}의 단독경보형 감지기와 {{연동}}하여 설치하면 유효범위에서 면제된다.",
+    "a": "단독경보형 감지기 / 2개 이상 / 연동",
+    "exp": "영 [별표 5] ⑦ 기출. 또한 자탐 또는 화재알림설비를 설치해도 비상경보·단독경보형 감지기 면제(⑧)."
+  },
+  {
+    "id": "c26",
+    "part": "특례·면제·예외",
+    "type": "cloze",
+    "tag": "유사면제 별표5 · p.297",
+    "q": "누전경보기 대신 {{아크경보기}} 또는 전기 관련 법령에 따른 {{지락차단장치}}를 설치하면 유효범위에서 면제된다.",
+    "a": "아크경보기 / 지락차단장치",
+    "exp": "영 [별표 5] ⑬ 기출. 비상조명등은 피난구유도등·통로유도등 설치 시 면제(⑭)."
+  },
+  {
+    "id": "c27",
+    "part": "특례·면제·예외",
+    "type": "cloze",
+    "tag": "유사면제 별표5 · p.298",
+    "q": "상수도소화용수설비 대상물의 각 부분으로부터 수평거리 {{140m}} 이내에 공공의 소방을 위한 {{소화전}}이 설치되어 있으면 설치가 면제된다.",
+    "a": "140m / 소화전",
+    "exp": "영 [별표 5] ⑯. 또한 설치 곤란 인정 시 소화수조·저수조 설치로도 면제."
+  },
+  {
+    "id": "c28",
+    "part": "특례·면제·예외",
+    "type": "cloze",
+    "tag": "유사면제 별표5 · p.298",
+    "q": "연결송수관설비는 옥외 연결송수구·옥내 방수구 부설 옥내소화전·스프링클러 등 설치 시 면제되나, 지표면에서 최상층 방수구 높이가 {{70m 이상}}이면 반드시 설치해야 한다.",
+    "a": "70m 이상",
+    "exp": "영 [별표 5] ⑱. 기출 함정 숫자!"
+  },
+  {
+    "id": "c29",
+    "part": "특례·면제·예외",
+    "type": "cloze",
+    "tag": "유사면제 별표5 · p.298",
+    "q": "제연설비 면제(자연배출): 직접 외부 공기와 통하는 배출구 면적 합계가 제연구역 바닥면적의 {{1/100 이상}}이고, 배출구부터 각 부분 수평거리가 {{30m 이내}}이며 공기유입구 크기가 배출구 크기 이상일 것.",
+    "a": "1/100 이상 / 30m 이내",
+    "exp": "영 [별표 5] ⑰. 노대와 연결된 특별피난계단, 노대 설치 비상용 승강기 승강장, 배연설비 설치 피난용 승강기 승강장도 면제."
+  },
+  {
+    "id": "c30",
+    "part": "특례·면제·예외",
+    "type": "cloze",
+    "tag": "유사면제 별표5 · p.298",
+    "q": "연결살수설비 가스 법령 물분무장치 면제 조건 중 수원은 {{6시간 이상}} 공급할 수 있어야 한다.",
+    "a": "6시간 이상",
+    "exp": "영 [별표 5] ⑲ ㉡."
+  },
+  {
+    "id": "c31",
+    "part": "특례·면제·예외",
+    "type": "cloze",
+    "tag": "증축 특례 · p.299~300",
+    "q": "특정소방대상물 증축 시 원칙적으로 {{기존 부분을 포함한 전체}}에 대하여 {{증축 당시}} 기준을 적용한다. 다만, 내화구조 바닥·벽, 자동방화셔터, {{60분+ 또는 60분 방화문}}으로 구획되거나 연면적 {{33㎡ 이하}} 직원 휴게실·캐노피(3면 이상 벽 없음)는 기존 부분에 적용하지 않는다.",
+    "a": "기존 부분을 포함한 전체 / 증축 당시 / 60분+ 또는 60분 방화문 / 33㎡ 이하",
+    "exp": "영 제15조. 날개 44번(20년 공개) 정답 ④ 확인."
+  },
+  {
+    "id": "c32",
+    "part": "특례·면제·예외",
+    "type": "cloze",
+    "tag": "용도변경 특례 · p.300~301",
+    "q": "용도변경 시 원칙적으로 {{용도변경되는 부분}}에 대해서만 {{용도변경 당시}} 기준을 적용하나, 연소확대 요인 감소·피난 용이·가연성 물질량 감소 시 {{전체}}에 대하여 {{용도변경 전}} 기준을 적용한다.",
+    "a": "용도변경되는 부분 / 용도변경 당시 / 전체 / 용도변경 전",
+    "exp": "영 제15조. 날개 45번(22년 경력) 정답 ④ 확인."
+  },
+  {
+    "id": "c33",
+    "part": "특례·면제·예외",
+    "type": "cloze",
+    "tag": "설치 제외 · p.301~302",
+    "q": "공법이 특수한 설계로 인정된 소방시설 설치 시 {{중앙소방기술심의위원회}}의 심의를 거쳐 화재안전기준을 적용하지 않을 수 있다.",
+    "a": "중앙소방기술심의위원회",
+    "exp": "법 제13조. 지방위원회가 아니라 중앙소방기술심의위원회!"
+  },
+  {
+    "id": "c34",
+    "part": "특례·면제·예외",
+    "type": "cloze",
+    "tag": "별표 6 면제 · p.302",
+    "q": "별표 6 설치면제: ① 화재위험 낮음(석재·불연금속 등) → {{옥외소화전·연결살수}} ② 원자력·중저준위 → {{연결송수관·연결살수}} ③ 자체소방대 부속 사무실 → {{옥내소화전·소화용수·연결살수·연결송수관}}.",
+    "a": "옥외소화전·연결살수 / 연결송수관·연결살수 / 옥내소화전·소화용수·연결살수·연결송수관",
+    "exp": "영 [별표 6]. 정수장·수영장·목욕장·농예·축산·어류양식은 자동화재탐지·상수도소화용수·연결살수 면제(날개 47번 정답 ③)."
+  },
+  {
+    "id": "c35",
+    "part": "정비·수용인원",
+    "type": "cloze",
+    "tag": "규정 정비 · p.303",
+    "q": "대통령령으로 소방시설을 정할 때 고려사항 4가지는 {{규모·용도·수용인원·이용자 특성}}이며, 소방청장은 소방시설 규정을 {{3년에 1회 이상}} 정비해야 한다.",
+    "a": "규모·용도·수용인원·이용자 특성 / 3년에 1회 이상",
+    "exp": "법 제14조 및 날개 48번(21년 경력) 정답 ①."
+  },
+  {
+    "id": "c36",
+    "part": "정비·수용인원",
+    "type": "cloze",
+    "tag": "수용인원 별표7 · p.304",
+    "q": "침대가 있는 숙박시설의 수용인원은 종사자 수 + {{침대 수(2인용 침대는 2개)}}이며, 침대가 없는 숙박시설은 종사자 수 + (바닥면적 합계 ÷ {{3㎡}})이다.",
+    "a": "침대 수(2인용 침대는 2개) / 3㎡",
+    "exp": "영 [별표 7]. 소수점 이하 수는 반올림."
+  },
+  {
+    "id": "c37",
+    "part": "정비·수용인원",
+    "type": "cloze",
+    "tag": "수용인원 별표7 · p.304",
+    "q": "강의실·교무실·상담실·실습실·휴게실은 바닥면적 합계 ÷ {{1.9㎡}}, 강당·문화 및 집회·운동·종교시설은 ÷ {{4.6㎡}}(긴 의자 정면너비 ÷ {{0.45m}}), 그 밖은 ÷ {{3㎡}}이다.",
+    "a": "1.9㎡ / 4.6㎡ / 0.45m / 3㎡",
+    "exp": "영 [별표 7]. 복도(준불연재료 이상 바닥~천장 벽 구획)·계단·화장실 바닥면적은 제외. 날개 50번: 460÷4.6 + (57×10+38)÷1.9 = 100+320 = 420명(정답 ③)."
+  },
+  {
+    "id": "c38",
+    "part": "소방시설 설치대상",
+    "type": "cloze",
+    "tag": "소화기구 · p.304",
+    "q": "소화기구 설치대상은 연면적 {{33㎡ 이상}}인 것(노유자시설은 투척용 소화용구 등을 산정 수량의 {{1/2 이상}} 설치 가능)과 가스시설, 전기저장시설, 국가유산, 터널, 지하구이다.",
+    "a": "33㎡ 이상 / 1/2 이상",
+    "exp": "영 [별표 4] 1)."
+  },
+  {
+    "id": "c39",
+    "part": "소방시설 설치대상",
+    "type": "cloze",
+    "tag": "자동소화장치 · p.305",
+    "q": "주거용 주방자동소화장치는 {{아파트등 및 오피스텔의 모든 층}}에, 상업용 주방자동소화장치는 대규모점포 입점 {{일반음식점}}과 {{집단급식소}}의 후드·덕트 설치 주방에 설치한다.",
+    "a": "아파트등 및 오피스텔의 모든 층 / 일반음식점 / 집단급식소",
+    "exp": "영 [별표 4] 2). 날개 55번 정답 ②."
+  },
+  {
+    "id": "c40",
+    "part": "소방시설 설치대상",
+    "type": "cloze",
+    "tag": "옥내소화전 · p.305",
+    "q": "옥내소화전 일반 대상은 연면적 {{3천㎡}} 이상 또는 지하·무창·4층 이상 층 바닥면적 {{600㎡}} 이상이며, 근린생활·판매·운수 등 완화 용도는 연면적 {{1천5백㎡}} 이상 또는 지하·무창·4층 이상 바닥면적 {{300㎡}} 이상이다.",
+    "a": "3천㎡ / 600㎡ / 1천5백㎡ / 300㎡",
+    "exp": "영 [별표 4] 3). 제외: 가스시설, 지하구, 원격조정 무인변전소."
+  },
+  {
+    "id": "c41",
+    "part": "소방시설 설치대상",
+    "type": "cloze",
+    "tag": "옥내소화전 · p.305~306",
+    "q": "옥내소화전: 옥상 차고·주차장은 면적 {{200㎡ 이상}}, 터널은 길이 {{1천m 이상}}, 공장·창고 특수가연물은 수량의 {{750배 이상}}이다.",
+    "a": "200㎡ 이상 / 1천m 이상 / 750배 이상",
+    "exp": "영 [별표 4] 3) ③~⑤."
+  },
+  {
+    "id": "c42",
+    "part": "소방시설 설치대상",
+    "type": "cloze",
+    "tag": "스프링클러 · p.306",
+    "q": "스프링클러설비는 층수가 {{6층 이상}}인 특정소방대상물의 모든 층에 설치한다. 기숙사(학생 수용) 또는 복합건축물은 연면적 {{5천㎡ 이상}}이면 모든 층에 설치한다.",
+    "a": "6층 이상 / 5천㎡ 이상",
+    "exp": "영 [별표 4] 4) ①·②. 리모델링(연면적·층 높이 미변경) 및 일부 용도변경 제외."
+  },
+  {
+    "id": "c43",
+    "part": "소방시설 설치대상",
+    "type": "cloze",
+    "tag": "스프링클러 · p.306~307",
+    "q": "문화·집회·종교·운동시설 스프링클러: 수용인원 {{100명}} 이상, 영화상영관 지하·무창 {{500㎡}}/그밖 {{1천㎡}} 이상, 무대부 지하·무창·4층↑ {{300㎡}}/그밖 {{500㎡}} 이상.",
+    "a": "100명 / 500㎡ / 1천㎡ / 300㎡ / 500㎡",
+    "exp": "영 [별표 4] 4) ③. 암기법: 문종운 수영무대 15135. 날개 51번(17년 경력) 정답 ④ 확인."
+  },
+  {
+    "id": "c44",
+    "part": "소방시설 설치대상",
+    "type": "cloze",
+    "tag": "스프링클러 · p.307",
+    "q": "판매·운수·창고(물류터미널 한정)는 바닥면적 합계 {{5천㎡ 이상}} 또는 수용인원 {{500명 이상}}, 일반 창고(물류터미널 제외)는 바닥면적 합계 {{5천㎡ 이상}}이면 모든 층에 설치한다.",
+    "a": "5천㎡ 이상 / 500명 이상 / 5천㎡ 이상",
+    "exp": "영 [별표 4] 4) ④·⑥."
+  },
+  {
+    "id": "c45",
+    "part": "소방시설 설치대상",
+    "type": "cloze",
+    "tag": "스프링클러 · p.307",
+    "q": "조산원·산후조리원, 정신의료기관, 종합병원·병원·요양병원, 노유자시설, 숙박가능 수련시설, 숙박시설은 바닥면적 합계 {{600㎡ 이상}}이면 모든 층에 설치한다.",
+    "a": "600㎡ 이상",
+    "exp": "영 [별표 4] 4) ⑤. 600㎡ 미만은 간이스프링클러 경계선과 연결됨."
+  },
+  {
+    "id": "c46",
+    "part": "소방시설 설치대상",
+    "type": "cloze",
+    "tag": "스프링클러 · p.307~308",
+    "q": "랙식 창고 스프링클러는 천장 높이 {{10m 초과}} + 랙 바닥면적 {{1천5백㎡ 이상}}, 공장·창고 특수가연물은 {{1천 배 이상}}이다. (지붕·외벽이 불연재료·내화구조 아닌 경우 각각 {{750㎡}} 이상, {{500배}} 이상)",
+    "a": "10m 초과 / 1천5백㎡ 이상 / 1천 배 이상 / 750㎡ / 500배",
+    "exp": "영 [별표 4] 4) ⑧~⑩."
+  },
+  {
+    "id": "c47",
+    "part": "소방시설 설치대상",
+    "type": "cloze",
+    "tag": "스프링클러 · p.308",
+    "q": "지하상가는 연면적 {{1천㎡ 이상}}인 것, 발전시설 중 {{전기저장시설}}에도 스프링클러설비를 설치해야 한다.",
+    "a": "1천㎡ 이상 / 전기저장시설",
+    "exp": "영 [별표 4] 4) ⑪·⑬. 전기저장시설(ESS) 필수 3종: 소화기구·스프링클러·자동화재탐지."
+  },
+  {
+    "id": "c48",
+    "part": "소방시설 설치대상",
+    "type": "cloze",
+    "tag": "간이스프링클러 · p.309",
+    "q": "간이스프링클러: 근린생활시설 부분 바닥면적 합계 {{1천㎡ 이상}}, 의원·치과·한의원 중 {{입원실 또는 인공신장실}} 있는 곳, 조산·산후 {{600㎡ 미만}}, 교육연구 합숙소 연면적 {{100㎡ 이상}}, 복합건축물 연면적 {{1천㎡ 이상}}.",
+    "a": "1천㎡ 이상 / 입원실 또는 인공신장실 / 600㎡ 미만 / 100㎡ 이상 / 1천㎡ 이상",
+    "exp": "영 [별표 4] 5). 날개 53·54번 기출 핵심."
+  },
+  {
+    "id": "c49",
+    "part": "소방시설 설치대상",
+    "type": "cloze",
+    "tag": "간이스프링클러 · p.309",
+    "q": "간이스프링클러: 정신의료·의료재활·기타 노유자시설은 바닥면적 {{300~600㎡ 미만}}이거나 {{300㎡ 미만 + 창살}} 설치 시설, 숙박시설은 {{300㎡ 이상 600㎡ 미만}}, 공동주택 중 {{연립주택·다세대주택}}(주택전용)이다.",
+    "a": "300~600㎡ 미만 / 300㎡ 미만 + 창살 / 300㎡ 이상 600㎡ 미만 / 연립주택·다세대주택",
+    "exp": "영 [별표 4] 5). 화재 시 자동으로 열리는 창살은 제외."
+  },
+  {
+    "id": "c50",
+    "part": "소방시설 설치대상",
+    "type": "cloze",
+    "tag": "물분무등 · p.310",
+    "q": "물분무등소화설비: 차고·주차용 건축물 연면적 {{800㎡ 이상}}, 건축물 내부 차고·주차장 {{200㎡ 이상}}(50세대 미만 연립·다세대 제외), 기계식 주차 {{20대 이상}}, 전기·발전·변전·축전지·통신기기·전산실 바닥면적 {{300㎡ 이상}}.",
+    "a": "800㎡ 이상 / 200㎡ 이상 / 20대 이상 / 300㎡ 이상",
+    "exp": "영 [별표 4] 6). 제외: 가스시설, UPS실(전기저장시설 중), 지하구. 날개 56번 정답 ②(600㎡→800㎡)."
+  },
+  {
+    "id": "c51",
+    "part": "소방시설 설치대상",
+    "type": "cloze",
+    "tag": "옥외소화전 · p.311",
+    "q": "옥외소화전설비: 지상 1층 및 2층 바닥면적 합계 {{9천㎡ 이상}}, 공장·창고 특수가연물 {{750배 이상}}, 문화유산 중 보물·국보 {{목조건축물}}.",
+    "a": "9천㎡ 이상 / 750배 이상 / 목조건축물",
+    "exp": "영 [별표 4] 7). 제외: 아파트등, 가스시설, 지하구, 터널."
+  },
+  {
+    "id": "c52",
+    "part": "소방시설 설치대상",
+    "type": "cloze",
+    "tag": "연소우려 구조 · p.311",
+    "q": "옥외소화전 '연소 우려가 있는 구조' 요건 중 수평거리는 1층의 경우 {{6m 이하}}, 2층 이상의 층은 {{10m 이하}}이고, 개구부가 다른 건축물을 향하여 설치되어 있어야 한다.",
+    "a": "6m 이하 / 10m 이하",
+    "exp": "시행규칙 제17조. 날개 57번(11년 통합) 정답 ③ 확인."
+  },
+  {
+    "id": "x01",
+    "part": "차량용 소화기",
+    "type": "ox",
+    "tag": "설치 대상 · p.289",
+    "q": "이륜자동차도 차량용 소화기를 설치하거나 비치해야 하는 대상에 포함된다.",
+    "a": false,
+    "exp": "법 제11조. 대상은 5인승 이상 승용, 승합, 화물, 특수자동차이며 이륜자동차는 제외된다."
+  },
+  {
+    "id": "x02",
+    "part": "차량용 소화기",
+    "type": "ox",
+    "tag": "통보 기한 · p.289",
+    "q": "국토교통부장관은 자동차검사 시 차량용 소화기 설치 여부를 확인하여 매년 12월 31일까지 소방청장에게 통보하여야 한다.",
+    "a": true,
+    "exp": "법 제11조 제2항. 정확한 기한과 주체이다."
+  },
+  {
+    "id": "x03",
+    "part": "차량용 소화기",
+    "type": "ox",
+    "tag": "별표 2 · p.290",
+    "q": "승차정원 36인 이상 승합자동차는 능력단위 3 이상 1개 이상 또는 능력단위 2 이상 1개 이상을 설치하면 된다.",
+    "a": false,
+    "exp": "시행규칙 [별표 2]. '또는'이 아니라 '및'이므로 능력단위 3 이상 1개와 2 이상 1개를 모두 설치해야 한다."
+  },
+  {
+    "id": "x04",
+    "part": "차량용 소화기",
+    "type": "ox",
+    "tag": "별표 2 · p.290",
+    "q": "승차정원 15인 이하 승합자동차는 능력단위 2 이상 1개 이상 또는 능력단위 1 이상 2개 이상을 설치한다.",
+    "a": true,
+    "exp": "시행규칙 [별표 2]. 11인 이상은 운전석 또는 옆좌석 주위에 1개 이상 설치."
+  },
+  {
+    "id": "x05",
+    "part": "차량용 소화기",
+    "type": "ox",
+    "tag": "위험물·고압가스 · p.290",
+    "q": "고압가스를 운송하는 특수자동차는 이동탱크저장소 기준 소화기 1개 이상을 설치하면 된다.",
+    "a": false,
+    "exp": "시행규칙 [별표 2]. 2개 이상 설치해야 한다."
+  },
+  {
+    "id": "x06",
+    "part": "관리·폐쇄·정보시스템",
+    "type": "ox",
+    "tag": "장애인등 · p.291",
+    "q": "관계인이 장애인등에 적합하게 설치·관리해야 하는 소방시설은 경보설비 및 피난구조설비이다.",
+    "a": true,
+    "exp": "법 제12조 제1항 ②."
+  },
+  {
+    "id": "x07",
+    "part": "관리·폐쇄·정보시스템",
+    "type": "ox",
+    "tag": "조치명령권자 · p.291",
+    "q": "화재안전기준 미준수 시 관계인에게 조치명령을 할 수 있는 자는 소방청장, 소방본부장 또는 소방서장이다.",
+    "a": false,
+    "exp": "법 제12조 제2항. 조치명령권자는 소방본부장이나 소방서장이다(소방청장 제외)."
+  },
+  {
+    "id": "x08",
+    "part": "관리·폐쇄·정보시스템",
+    "type": "ox",
+    "tag": "폐쇄·차단 벌칙 · p.291",
+    "q": "소방시설을 폐쇄·차단하여 사람을 사망에 이르게 한 자는 10년 이하의 징역 또는 1억원 이하의 벌금에 처한다.",
+    "a": true,
+    "exp": "위험발생 5년/5천, 상해 7년/7천, 사망 10년/1억."
+  },
+  {
+    "id": "x09",
+    "part": "관리·폐쇄·정보시스템",
+    "type": "ox",
+    "tag": "조치명령 위반 · p.291",
+    "q": "정당한 사유 없이 소방시설 설치·관리에 관한 조치명령을 위반한 자는 300만원 이하의 과태료에 처한다.",
+    "a": false,
+    "exp": "300만원 이하 과태료는 단순 미설치·미관리이고, 조치명령 위반은 3년 이하 징역 또는 3천만원 이하 벌금이다."
+  },
+  {
+    "id": "x10",
+    "part": "관리·폐쇄·정보시스템",
+    "type": "ox",
+    "tag": "정보관리시스템 · p.293",
+    "q": "근린생활시설은 대통령령상 소방시설정보관리시스템 구축·운영 대상에 명시적으로 열거되어 있다.",
+    "a": false,
+    "exp": "영 제12조 및 날개 40번 정답 ③. 근린생활시설은 열거 대상이 아니다."
+  },
+  {
+    "id": "x11",
+    "part": "관리·폐쇄·정보시스템",
+    "type": "ox",
+    "tag": "시스템 통보 · p.293",
+    "q": "소방시설정보관리시스템을 통해 고장 등 비정상적인 작동정보를 수집한 경우에는 관계인에게 그 사실을 알려주어야 한다.",
+    "a": true,
+    "exp": "시행규칙 제15조 제2항. 의무 규정이다."
+  },
+  {
+    "id": "x12",
+    "part": "특례·면제·예외",
+    "type": "ox",
+    "tag": "강화기준 소급 · p.295",
+    "q": "노유자시설에 설치하는 비상방송설비는 기준이 강화된 경우 강화된 기준을 소급 적용할 수 있는 소방시설이다.",
+    "a": false,
+    "exp": "영 제13조 및 날개 41번 정답 ②. 노유자시설은 간이스프링클러, 자탐, 단독경보형 감지기만 해당."
+  },
+  {
+    "id": "x13",
+    "part": "특례·면제·예외",
+    "type": "ox",
+    "tag": "강화기준 소급 · p.295",
+    "q": "의료시설에 설치하는 스프링클러설비, 간이스프링클러설비, 자동화재탐지설비 및 자동화재속보설비는 강화된 기준을 적용할 수 있다.",
+    "a": true,
+    "exp": "영 제13조."
+  },
+  {
+    "id": "x14",
+    "part": "특례·면제·예외",
+    "type": "ox",
+    "tag": "유사면제 · p.296",
+    "q": "간이스프링클러설비를 설치해야 할 대상에 분말소화설비를 화재안전기준에 적합하게 설치하면 설치가 면제된다.",
+    "a": false,
+    "exp": "영 [별표 5] ④, 날개 43번 정답 ①. 스프링클러, 물분무, 미분무소화설비만 면제 사유이다."
+  },
+  {
+    "id": "x15",
+    "part": "특례·면제·예외",
+    "type": "ox",
+    "tag": "유사면제 · p.297",
+    "q": "화재알림설비를 설치해야 하는 특정소방대상물에 자동화재탐지설비를 적법하게 설치하면 설치가 면제된다.",
+    "a": true,
+    "exp": "영 [별표 5] ⑩."
+  },
+  {
+    "id": "x16",
+    "part": "특례·면제·예외",
+    "type": "ox",
+    "tag": "유사면제 · p.298",
+    "q": "옥외에 연결송수구와 옥내 방수구가 부설된 스프링클러설비가 설치된 경우, 최상층 방수구 높이가 70m 이상이더라도 연결송수관설비 설치가 면제된다.",
+    "a": false,
+    "exp": "영 [별표 5] ⑱. 지표면에서 최상층 방수구 높이가 70m 이상인 경우에는 반드시 설치해야 한다."
+  },
+  {
+    "id": "x17",
+    "part": "특례·면제·예외",
+    "type": "ox",
+    "tag": "증축 특례 · p.299",
+    "q": "특정소방대상물이 증축되는 경우 원칙적으로 기존 부분은 증축 전 기준, 증축 부분은 증축 당시 기준을 적용한다.",
+    "a": false,
+    "exp": "영 제15조, 날개 44번 정답 ④. 원칙은 기존 부분을 포함한 '전체'에 대하여 '증축 당시' 기준 적용!"
+  },
+  {
+    "id": "x18",
+    "part": "특례·면제·예외",
+    "type": "ox",
+    "tag": "증축 예외 · p.300",
+    "q": "기존 부분과 증축 부분이 60분+ 방화문 또는 60분 방화문으로 구획된 경우 기존 부분에는 증축 당시 기준을 적용하지 않는다.",
+    "a": true,
+    "exp": "영 제15조 제2항."
+  },
+  {
+    "id": "x19",
+    "part": "특례·면제·예외",
+    "type": "ox",
+    "q": "용도변경으로 천장·바닥·벽 등에 고정된 가연성 물질량이 줄어드는 경우에는 용도변경되는 부분에만 변경 당시 기준을 적용한다.",
+    "tag": "용도변경 예외 · p.300~301",
+    "a": false,
+    "exp": "영 제15조 제4항, 날개 45번 정답 ④. 가연성 물질량이 줄어드는 경우 '전체'에 대하여 '용도변경 전' 기준을 적용한다."
+  },
+  {
+    "id": "x20",
+    "part": "특례·면제·예외",
+    "type": "ox",
+    "tag": "특수설계 심의 · p.301",
+    "q": "공법이 특수한 설계로 인정된 소방시설을 설치하는 경우 지방소방기술심의위원회의 심의를 거쳐 화재안전기준을 적용하지 않을 수 있다.",
+    "a": false,
+    "exp": "법 제13조. 중앙소방기술심의위원회의 심의를 거쳐야 한다."
+  },
+  {
+    "id": "x21",
+    "part": "정비·수용인원",
+    "type": "ox",
+    "tag": "정비 주기 · p.303",
+    "q": "소방청장은 소방시설 규정을 3년에 1회 이상 정비하여야 한다.",
+    "a": true,
+    "exp": "법 제14조 및 날개 48번 정답 ①."
+  },
+  {
+    "id": "x22",
+    "part": "정비·수용인원",
+    "type": "ox",
+    "tag": "수용인원 · p.304",
+    "q": "문화 및 집회시설의 수용인원은 해당 용도 바닥면적의 합계를 3㎡로 나누어 얻은 수로 산정한다.",
+    "a": false,
+    "exp": "영 [별표 7], 날개 49번 정답 ④. 강당·문화 및 집회·운동·종교시설은 4.6㎡로 나눈다."
+  },
+  {
+    "id": "x23",
+    "part": "정비·수용인원",
+    "type": "ox",
+    "tag": "수용인원 비고 · p.304",
+    "q": "수용인원 산정 시 바닥면적을 계산할 때 계단 및 화장실의 바닥면적은 포함하지 않으며, 소수점 이하의 수는 반올림한다.",
+    "a": true,
+    "exp": "영 [별표 7] 비고 ①·②."
+  },
+  {
+    "id": "x24",
+    "part": "소방시설 설치대상",
+    "type": "ox",
+    "tag": "소화기구 · p.304",
+    "q": "연면적 33㎡ 이상 노유자시설의 경우 투척용 소화용구 등을 산정된 소화기 수량의 2분의 1 이상으로 설치할 수 있다.",
+    "a": true,
+    "exp": "영 [별표 4] 1) ①."
+  },
+  {
+    "id": "x25",
+    "part": "소방시설 설치대상",
+    "type": "ox",
+    "tag": "옥내소화전 · p.306",
+    "q": "길이가 500m인 터널에는 옥내소화전설비를 설치해야 한다.",
+    "a": false,
+    "exp": "영 [별표 4] 3) ④, 날개 55번 정답 ② 확인. 옥내소화전 터널 기준은 길이 1천m 이상이다."
+  },
+  {
+    "id": "x26",
+    "part": "소방시설 설치대상",
+    "type": "ox",
+    "tag": "스프링클러 · p.307",
+    "q": "물류터미널을 제외한 창고시설로 바닥면적 합계가 3천㎡인 경우 모든 층에 스프링클러설비를 설치해야 한다.",
+    "a": false,
+    "exp": "영 [별표 4] 4) ⑥, 날개 55번 보기 ③. 일반 창고시설은 바닥면적 합계 5천㎡ 이상이어야 한다(불연·내화 아닌 경우 2,500㎡)."
+  },
+  {
+    "id": "x27",
+    "part": "소방시설 설치대상",
+    "type": "ox",
+    "tag": "스프링클러 · p.306",
+    "q": "교육연구시설 내에 있는 합숙소로서 연면적 100㎡인 경우 스프링클러설비를 설치해야 한다.",
+    "a": false,
+    "exp": "영 [별표 4] 5) 및 날개 52번(23년 공개·경력) 정답 ②. 연면적 100㎡ 이상 합숙소는 간이스프링클러 대상이다."
+  },
+  {
+    "id": "x28",
+    "part": "소방시설 설치대상",
+    "type": "ox",
+    "tag": "간이스프링클러 · p.309",
+    "q": "숙박시설로 사용되는 바닥면적의 합계가 300㎡ 미만인 시설은 간이스프링클러설비를 설치해야 한다.",
+    "a": false,
+    "exp": "영 [별표 4] 5), 날개 53번 정답 ④. 숙박시설은 300㎡ 이상 600㎡ 미만일 때 간이스프링클러 대상."
+  },
+  {
+    "id": "x29",
+    "part": "소방시설 설치대상",
+    "type": "ox",
+    "tag": "간이스프링클러 · p.309",
+    "q": "근린생활시설 중 한의원으로서 입원실이 있는 시설은 간이스프링클러설비를 설치해야 한다.",
+    "a": true,
+    "exp": "영 [별표 4] 5), 날개 54번 보기 ①."
+  },
+  {
+    "id": "x30",
+    "part": "소방시설 설치대상",
+    "type": "ox",
+    "tag": "물분무등 · p.310",
+    "q": "연면적 600㎡ 이상인 주차용 건축물은 물분무등소화설비 설치 대상이다.",
+    "a": false,
+    "exp": "영 [별표 4] 6) ②, 날개 56번 정답 ②. 주차용 건축물·차고·철골조립식 주차시설은 연면적 800㎡ 이상이어야 한다."
+  },
+  {
+    "id": "x31",
+    "part": "소방시설 설치대상",
+    "type": "ox",
+    "tag": "물분무등 · p.310",
+    "q": "기계장치에 의한 주차시설을 이용하여 20대 이상의 차량을 주차할 수 있는 시설은 물분무등소화설비 설치 대상이다.",
+    "a": true,
+    "exp": "영 [별표 4] 6) ④."
+  },
+  {
+    "id": "x32",
+    "part": "소방시설 설치대상",
+    "type": "ox",
+    "tag": "옥외소화전 · p.311",
+    "q": "문화유산 중 보물 또는 국보로 지정된 목조건축물은 면적과 관계없이 옥외소화전설비 설치 대상이다.",
+    "a": true,
+    "exp": "영 [별표 4] 7) ③."
+  }
+];
+  const SUMMARY = [
+  {
+    "part": "차량용 소화기",
+    "topic": "설치 대상·확인 (p.289)",
+    "text": "5인승 이상 승용·승합·화물·특수 (이륜 제외) · 기준: 행안부령 · 확인: 국토교통부장관(자동차검사 시) → 매년 12.31까지 소방청장 통보"
+  },
+  {
+    "part": "차량용 소화기",
+    "topic": "별표 2 기준 (p.290)",
+    "text": "승용/경형승합 1↑1개 · 15인↓ 2↑1개 또는 1↑2개 (11인↑ 운전석 주위) · 16~35인 2↑2개 · 36인↑ 3↑1개 및 2↑1개 (2층 위층 3↑1개 추가) · 위험물·고압가스 2개↑"
+  },
+  {
+    "part": "관리·폐쇄·정보시스템",
+    "topic": "의무·조치명령·벌칙 (p.291)",
+    "text": "장애인등(경보·피난구조) · 조치명령(본부장·서장→관계인) · 미설치 과태료 300만 · 명령위반 3년/3천 · 폐쇄·차단 위험 5/5, 상해 7/7, 사망 10/1"
+  },
+  {
+    "part": "관리·폐쇄·정보시스템",
+    "topic": "정보관리시스템 (p.292~293)",
+    "text": "청장·본부장·서장 구축·운영(임의) / 작동정보·비정상 통보(의무) · 근린생활시설 제외 · 전담인력(임의) · 세부사항(소방청장)"
+  },
+  {
+    "part": "특례·면제·예외",
+    "topic": "강화기준 소급 (p.294~295)",
+    "text": "원칙: 변경 전 기준 · 예외 5대(소비자자피) · 지공(자유연 탐소통) · 노유자(간스·자탐·단독 / 비상방송 X) · 의료(스프·간스·자탐·자속)"
+  },
+  {
+    "part": "특례·면제·예외",
+    "topic": "유사면제 ①~⑩ (p.296~297)",
+    "text": "자동소화←물분무등(주방 제외) · 옥내←호스릴 미분무/옥외 · 간스←스프/물분무/미분무(분말 X) · 비상경보←연동 2개↑ 단독/자탐/화재알림 · 자탐↔화재알림"
+  },
+  {
+    "part": "특례·면제·예외",
+    "topic": "유사면제 ⑪~㉑ (p.297~299)",
+    "text": "누전←아크/지락차단 · 비상조명←유도등 · 상수도←140m 소화전/저수조 · 제연←1/100·30m·노대 · 연결송수관(70m↑ 의무) · 연결살수(6시간 수원)"
+  },
+  {
+    "part": "특례·면제·예외",
+    "topic": "증축·용도변경 (p.299~301)",
+    "text": "증축 원칙: 전체 증축 당시 (예외: 내화구획·방화셔터·60분+/60분 방화문·33㎡↓ 휴게실·캐노피) · 용도변경 원칙: 변경부분 당시 (예외: 위험·가연물 감소→전체 전 기준)"
+  },
+  {
+    "part": "특례·면제·예외",
+    "topic": "별표 6 면제 (p.301~302)",
+    "text": "특수설계(중앙소방기술심의위원회) · 낮은위험(석불 외살) · 어려운(펄프·정수·수영 등 살/상/자) · 달리(원·중 송살) · 자체소방대(내용 송살)"
+  },
+  {
+    "part": "정비·수용인원",
+    "topic": "정비 주기·수용인원 (p.303~304)",
+    "text": "고려: 규모·용도·수용인원·이용자특성 · 정비: 소방청장 3년 1회↑ · 침대숙박(종+침, 2인용2) · 무침대(종+÷3) · 강의/휴게 ÷1.9 · 강당/문종운 ÷4.6(긴의자 0.45m) · 기타 ÷3"
+  },
+  {
+    "part": "소방시설 설치대상",
+    "topic": "소화기구·자동소화장치 (p.304~305)",
+    "text": "소화기구: 33㎡↑(노유자 투척용 1/2↑)·가스·전기저장·국가유산·터널·지하구 · 주거용 주방(아파트·오피스텔 전층) · 상업용(대규모점포 일반음식점·집단급식소)"
+  },
+  {
+    "part": "소방시설 설치대상",
+    "topic": "옥내소화전 (p.305~306)",
+    "text": "제외: 가스·지하구·원격무인변전소 · 일반 3,000/600/600 · 완화 1,500/300/300 · 옥상주차 200㎡↑ · 터널 1,000m↑ · 특수 750배↑"
+  },
+  {
+    "part": "소방시설 설치대상",
+    "topic": "스프링클러 (p.306~308)",
+    "text": "6층↑ · 기숙사/복합 5,000 · 문종운 100명/영화 500·1,000/무대 300·500 · 판매/운수/물류 5,000·500명 · 노숙조산 600 · 창고 5,000 · 랙 10m초과 1,500 · 특수 1,000배 · 지하상가 1,000 · 전기저장"
+  },
+  {
+    "part": "소방시설 설치대상",
+    "topic": "간이스프링클러 (p.309)",
+    "text": "근린 1,000 · 의원 입원/인공신장 · 조산/산후 600↓ · 종합병원 600↓ · 정신/기타노유자 300~600·300↓창살 · 숙박 300~600 · 연립·다세대 · 합숙소 100 · 복합 1,000"
+  },
+  {
+    "part": "소방시설 설치대상",
+    "topic": "물분무등 (p.310)",
+    "text": "제외: 가스·UPS·지하구 · 항공기격납고 · 주차용 800 · 내부주차 200(50세대↓연립·다세대 제외) · 기계식 20대↑ · 전기/통신/전산실 300㎡↑ · 중저준위(CO2·할론·할로겐)"
+  },
+  {
+    "part": "소방시설 설치대상",
+    "topic": "옥외소화전·연소우려 (p.311)",
+    "text": "제외: 아파트·가스·지하구·터널 · 지상1·2층 9,000㎡↑ · 공장/창고 특수 750배↑ · 보물·국보 목조 · 연소우려: 수평 1층 6m↓ / 2층↑ 10m↓ + 개구부 마주봄"
+  }
+];
+
+  const PARTS = ["전체", "차량용 소화기", "관리·폐쇄·정보시스템", "특례·면제·예외", "정비·수용인원", "소방시설 설치대상"];
+
+  let state = loadState();
+  let activeTab = "flashcard";
+  let partFilter = "전체";
+  let typeFilter = "all";
+  let reviewOnly = false;
+  let masteredOnly = false;
+  let order = CARDS.map(c => c.id);
+  let curIndex = 0;
+  let isFlipped = false;
+
+  let oxOrder = CARDS.filter(c => c.type === "ox").map(c => c.id);
+  let oxIndex = 0;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return { ratings: {}, oxAnswers: {} };
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function renderBlankText(text) {
+    return escapeHtml(text).replace(/\{\{([^}]+)\}\}/g, '<span class="blank">?</span>');
+  }
+  function renderRevealedText(text) {
+    return escapeHtml(text).replace(/\{\{([^}]+)\}\}/g, '<strong style="color:#15803d;background:#dcfce7;padding:0 5px;border-radius:4px;">$1</strong>');
+  }
+
+  function isReviewNeeded(id) {
+    const r = state.ratings[id];
+    const ox = state.oxAnswers[id];
+    if (r === "again" || r === "hard") return true;
+    if (ox && ox.correct === false && r !== "good" && r !== "easy") return true;
+    return false;
+  }
+  function isMastered(id) {
+    const r = state.ratings[id];
+    return r === "good" || r === "easy";
+  }
+
+  function getFilteredCards() {
+    const byId = new Map(CARDS.map(c => [c.id, c]));
+    return order
+      .map(id => byId.get(id))
+      .filter(c => {
+        if (!c) return false;
+        if (partFilter !== "전체" && c.part !== partFilter) return false;
+        if (typeFilter !== "all" && c.type !== typeFilter) return false;
+        if (reviewOnly && !isReviewNeeded(c.id)) return false;
+        if (masteredOnly && !isMastered(c.id)) return false;
+        return true;
+      });
+  }
+
+  function getFilteredOx() {
+    const byId = new Map(CARDS.map(c => [c.id, c]));
+    return oxOrder
+      .map(id => byId.get(id))
+      .filter(c => {
+        if (!c || c.type !== "ox") return false;
+        if (partFilter !== "전체" && c.part !== partFilter) return false;
+        if (reviewOnly && !isReviewNeeded(c.id)) return false;
+        return true;
+      });
+  }
+
+  function updateStats() {
+    const list = activeTab === "ox" ? getFilteredOx() : getFilteredCards();
+    const idx = activeTab === "ox" ? oxIndex : curIndex;
+    document.getElementById("statCurrent").textContent = list.length ? `${Math.min(idx + 1, list.length)} / ${list.length}` : "0 / 0";
+
+    const mastered = CARDS.filter(c => isMastered(c.id)).length;
+    const review = CARDS.filter(c => isReviewNeeded(c.id)).length;
+    document.getElementById("statMastered").textContent = mastered;
+    document.getElementById("statReview").textContent = review;
+
+    const oxEntries = Object.values(state.oxAnswers);
+    if (oxEntries.length === 0) {
+      document.getElementById("statOxRate").textContent = "-";
+    } else {
+      const ok = oxEntries.filter(x => x.correct).length;
+      document.getElementById("statOxRate").textContent = `${Math.round(ok / oxEntries.length * 100)}%`;
+    }
+  }
+
+  function renderPartChips() {
+    const wrap = document.getElementById("partChips");
+    wrap.innerHTML = "";
+    PARTS.forEach(p => {
+      const btn = document.createElement("button");
+      btn.className = "chip" + (partFilter === p ? " active" : "");
+      btn.textContent = p;
+      btn.addEventListener("click", () => {
+        partFilter = p;
+        curIndex = 0; oxIndex = 0; isFlipped = false;
+              renderPartChips();
+        renderAll();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function renderFlashcard() {
+    const list = getFilteredCards();
+    const box = document.getElementById("cardContainer");
+    const rateRow = document.getElementById("rateRow");
+    const navRow = document.getElementById("navRow");
+
+    if (list.length === 0) {
+      document.getElementById("progressBar").style.width = "0%";
+      box.innerHTML = `<div class="empty-state">조건에 맞는 카드가 없습니다.<br>필터를 조정하거나 복습 필요만 보기를 해제해 보세요.</div>`;
+      rateRow.classList.add("hidden");
+      navRow.classList.add("hidden");
+      return;
+    }
+
+    if (curIndex >= list.length) curIndex = 0;
+    if (curIndex < 0) curIndex = list.length - 1;
+    const card = list[curIndex];
+    const pct = ((curIndex + 1) / list.length) * 100;
+    document.getElementById("progressBar").style.width = pct + "%";
+
+    rateRow.classList.remove("hidden");
+    navRow.classList.remove("hidden");
+
+    let statusBadge = "";
+    if (isMastered(card.id)) statusBadge = `<span class="badge status-done">암기 완료</span>`;
+    else if (isReviewNeeded(card.id)) statusBadge = `<span class="badge status-review">복습 필요</span>`;
+
+    const typeLabel = card.type === "ox" ? "O/X" : "빈칸(Cloze)";
+    const typeClass = card.type === "ox" ? "badge type-ox" : "badge";
+
+    let bodyHtml = "";
+    if (!isFlipped) {
+      const qHtml = card.type === "cloze" ? renderBlankText(card.q) : escapeHtml(card.q);
+      bodyHtml = `
+        <div class="q-text">${qHtml}</div>
+        <div class="tap-hint">카드를 탭하거나 [뒤집기]를 눌러 정답 확인</div>
+      `;
+    } else {
+      const qHtml = card.type === "cloze" ? renderRevealedText(card.q) : escapeHtml(card.q);
+      const ansText = card.type === "ox" ? (card.a ? "O (맞음)" : "X (틀림)") : escapeHtml(card.a);
+      bodyHtml = `
+        <div class="q-text">${qHtml}</div>
+        <div class="answer-box">
+          <div class="answer-label">정답</div>
+          <div class="answer-text">${ansText}</div>
+        </div>
+        ${card.exp ? `<div class="explain-text">${escapeHtml(card.exp)}</div>` : ""}
+      `;
+    }
+
+    box.innerHTML = `
+      <div class="card-box ${isFlipped ? "flipped" : ""}" id="activeCard">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge">${escapeHtml(card.part)}</span>
+            <span class="${typeClass}">${typeLabel}</span>
+            ${card.tag ? `<span class="badge tag">${escapeHtml(card.tag)}</span>` : ""}
+          </div>
+          ${statusBadge}
+        </div>
+        <div class="card-body">${bodyHtml}</div>
+      </div>
+    `;
+    document.getElementById("activeCard").addEventListener("click", () => {
+      isFlipped = !isFlipped;
+      renderFlashcard();
+    });
+    document.getElementById("flipBtn").textContent = isFlipped ? "문제 보기" : "뒤집기";
+    document.getElementById("prevBtn").disabled = list.length <= 1;
+    document.getElementById("nextBtn").disabled = list.length <= 1;
+  }
+
+  function renderOx() {
+    const list = getFilteredOx();
+    const wrap = document.getElementById("oxContainer");
+    const navRow = document.getElementById("oxNavRow");
+
+    if (list.length === 0) {
+      wrap.innerHTML = `<div class="empty-state">조건에 맞는 O/X 문제가 없습니다.<br>필터를 조정해 보세요.</div>`;
+      navRow.classList.add("hidden");
+      return;
+    }
+    navRow.classList.remove("hidden");
+    if (oxIndex >= list.length) oxIndex = 0;
+    if (oxIndex < 0) oxIndex = list.length - 1;
+    const card = list[oxIndex];
+    const saved = state.oxAnswers[card.id];
+
+    let oClass = "ox-btn o-btn";
+    let xClass = "ox-btn x-btn";
+    let feedbackHtml = "";
+    if (saved) {
+      if (saved.choice === true) oClass += saved.correct ? " selected-correct" : " selected-wrong";
+      if (saved.choice === false) xClass += saved.correct ? " selected-correct" : " selected-wrong";
+      const cls = saved.correct ? "correct" : "wrong";
+      const ansWord = card.a ? "O" : "X";
+      feedbackHtml = `
+        <div class="ox-feedback ${cls}">
+          <strong>${saved.correct ? "정답입니다!" : `오답입니다. 정답은 ${ansWord}입니다.`}</strong><br>
+          ${escapeHtml(card.exp || "")}
+        </div>
+      `;
+    }
+
+    wrap.innerHTML = `
+      <div class="ox-card">
+        <div class="card-meta">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="badge">${escapeHtml(card.part)}</span>
+            <span class="badge type-ox">O/X ${oxIndex + 1} / ${list.length}</span>
+            ${card.tag ? `<span class="badge tag">${escapeHtml(card.tag)}</span>` : ""}
+          </div>
+          ${saved ? `<button class="chip" id="oxRetryOne">다시 풀기</button>` : ""}
+        </div>
+        <div class="q-text" style="margin:10px 0 6px;">${escapeHtml(card.q)}</div>
+        <div class="ox-buttons">
+          <button class="${oClass}" id="chooseO" ${saved ? "disabled" : ""}>O</button>
+          <button class="${xClass}" id="chooseX" ${saved ? "disabled" : ""}>X</button>
+        </div>
+        ${feedbackHtml}
+      </div>
+    `;
+
+    if (!saved) {
+      document.getElementById("chooseO").addEventListener("click", () => answerOx(card, true));
+      document.getElementById("chooseX").addEventListener("click", () => answerOx(card, false));
+    } else {
+      document.getElementById("oxRetryOne").addEventListener("click", () => {
+        delete state.oxAnswers[card.id];
+        saveState();
+        renderAll();
+      });
+    }
+    document.getElementById("oxPrevBtn").disabled = list.length <= 1;
+    document.getElementById("oxNextBtn").disabled = list.length <= 1;
+  }
+
+  function answerOx(card, choice) {
+    const correct = (choice === card.a);
+    state.oxAnswers[card.id] = { choice, correct };
+    if (!correct) state.ratings[card.id] = "again";
+    else if (state.ratings[card.id] !== "easy") state.ratings[card.id] = "good";
+    saveState();
+    renderAll();
+  }
+
+  function renderSummary() {
+    const q = (document.getElementById("summarySearch").value || "").trim().toLowerCase();
+    const tbody = document.getElementById("summaryBody");
+    const rows = SUMMARY.filter(r => {
+      if (partFilter !== "전체" && r.part !== partFilter) return false;
+      if (!q) return true;
+      return (r.part + " " + r.topic + " " + r.text).toLowerCase().includes(q);
+    });
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td><span class="pill">${escapeHtml(r.part)}</span></td>
+        <td><strong>${escapeHtml(r.topic)}</strong></td>
+        <td>${escapeHtml(r.text)}</td>
+      </tr>
+    `).join("") || `<tr><td colspan="3" style="text-align:center;color:#64748b;padding:24px;">검색 결과가 없습니다.</td></tr>`;
+  }
+
+  function renderAll() {
+    document.getElementById("tabFlashcard").classList.toggle("hidden", activeTab !== "flashcard");
+    document.getElementById("tabOx").classList.toggle("hidden", activeTab !== "ox");
+    document.getElementById("tabSummary").classList.toggle("hidden", activeTab !== "summary");
+    document.getElementById("typeFilterGroup").classList.toggle("hidden", activeTab !== "flashcard");
+
+    if (activeTab === "flashcard") renderFlashcard();
+    else if (activeTab === "ox") renderOx();
+    else renderSummary();
+
+    updateStats();
+    if (typeof syncStatActive === "function") syncStatActive();
+  }
+
+  // Tab events
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeTab = btn.dataset.tab;
+      renderAll();
+    });
+  });
+
+  // Type chips
+  document.querySelectorAll("[data-type]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-type]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      typeFilter = btn.dataset.type;
+      curIndex = 0; isFlipped = false;
+      renderAll();
+    });
+  });
+
+  document.getElementById("reviewOnlyBtn").addEventListener("click", (e) => {
+    reviewOnly = !reviewOnly;
+    if (reviewOnly) masteredOnly = false;
+    e.currentTarget.classList.toggle("active", reviewOnly);
+    curIndex = 0; oxIndex = 0; isFlipped = false;
+    renderAll();
+  });
+
+  document.getElementById("shuffleBtn").addEventListener("click", () => {
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    for (let i = oxOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [oxOrder[i], oxOrder[j]] = [oxOrder[j], oxOrder[i]];
+    }
+    curIndex = 0; oxIndex = 0; isFlipped = false;
+    renderAll();
+  });
+
+  // Rating buttons
+  document.querySelectorAll("[data-rate]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      const card = list[curIndex];
+      state.ratings[card.id] = btn.dataset.rate;
+      saveState();
+      if (curIndex < list.length - 1) curIndex++;
+      isFlipped = false;
+      renderAll();
+    });
+  });
+
+  // Nav buttons
+  document.getElementById("flipBtn").addEventListener("click", () => { isFlipped = !isFlipped; renderFlashcard(); });
+  document.getElementById("prevBtn").addEventListener("click", () => { curIndex--; isFlipped = false; renderAll(); });
+  document.getElementById("nextBtn").addEventListener("click", () => { curIndex++; isFlipped = false; renderAll(); });
+  document.getElementById("oxPrevBtn").addEventListener("click", () => { oxIndex--; renderAll(); });
+  document.getElementById("oxNextBtn").addEventListener("click", () => { oxIndex++; renderAll(); });
+  document.getElementById("summarySearch").addEventListener("input", renderSummary);
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if (confirm("저장된 학습 기록(암기 상태·O/X 정답률)을 모두 초기화할까요?")) {
+      state = { ratings: {}, oxAnswers: {} };
+      saveState();
+      curIndex = 0; oxIndex = 0; isFlipped = false;
+      renderAll();
+    }
+  });
+
+  function syncStatActive() {
+    const cAll = document.getElementById("statCardCurrent");
+    const cMst = document.getElementById("statCardMastered");
+    const cRev = document.getElementById("statCardReview");
+    const cOx = document.getElementById("statCardOx");
+    if (cAll) cAll.classList.toggle("stat-active", activeTab === "flashcard" && !reviewOnly && !masteredOnly);
+    if (cMst) cMst.classList.toggle("stat-active-good", activeTab === "flashcard" && masteredOnly);
+    if (cRev) cRev.classList.toggle("stat-active-bad", activeTab === "flashcard" && reviewOnly);
+    if (cOx) cOx.classList.toggle("stat-active", activeTab === "ox");
+    const revBtn = document.getElementById("reviewOnlyBtn");
+    if (revBtn) revBtn.classList.toggle("active", reviewOnly);
+  }
+  function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  }
+  document.getElementById("statCardCurrent").addEventListener("click", () => {
+    switchTab("flashcard");
+    reviewOnly = false;
+    masteredOnly = false;
+    curIndex = 0; isFlipped = false;
+    renderAll();
+  });
+  document.getElementById("statCardMastered").addEventListener("click", () => {
+    switchTab("flashcard");
+    masteredOnly = !masteredOnly;
+    if (masteredOnly) reviewOnly = false;
+    curIndex = 0; isFlipped = false;
+    renderAll();
+  });
+  document.getElementById("statCardReview").addEventListener("click", () => {
+    switchTab("flashcard");
+    reviewOnly = !reviewOnly;
+    if (reviewOnly) masteredOnly = false;
+    curIndex = 0; isFlipped = false;
+    renderAll();
+  });
+  document.getElementById("statCardOx").addEventListener("click", () => {
+    masteredOnly = false;
+    switchTab("ox");
+    oxIndex = 0;
+    renderAll();
+  });
+  renderPartChips();
+  renderAll();
+})();
+</script>
+</body>
+</html>
